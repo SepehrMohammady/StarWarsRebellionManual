@@ -8,6 +8,10 @@
 /Probe Deck sheet.pdf
 /Battle Mat.jpg
 
+# Shared drop folder between the user and Claude; never published
+# (phone photos there can carry location data).
+/Temp/
+
 # Tool installs and temporary files
 node_modules/
 field-manual/zz-test.html

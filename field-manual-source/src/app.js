@@ -1,4 +1,4 @@
-/* Rebellion Field Manual — shared shell: settings, navigation, icons, bilingual helpers, quick reference. */
+/* Star Wars: Rebellion Manual — shared shell: settings, navigation, icons, bilingual helpers, quick reference. */
 (function () {
   "use strict";
   var D = window.SWR_DATA || {}, G = D.G || {};
@@ -225,7 +225,7 @@
   var header = function () {
     return '<a class="skip" href="#main">' + bi("Skip to content", "پرش به محتوا") + "</a>" +
       '<header class="topbar"><div class="topbar-in">' +
-      '<a class="brand" href="index.html"><img class="brandmark" src="' + IMG + 'brand-vader.png" alt="" width="34" height="34">' + "<b>Rebellion<small>" + bi("Field Manual", "راهنمای میدانی") + "</small></b></a>" +
+      '<a class="brand" href="index.html"><img class="brandmark" src="' + IMG + 'brand-vader.png" alt="" width="34" height="34">' + '<b><small class="pre">Star Wars</small>Rebellion<small>' + bi("Manual", "راهنما") + "</small></b></a>" +
       '<nav class="mainnav" aria-label="Main">' + navLinks(true) + "</nav>" +
       '<div class="tb-tools">' +
       '<button class="seat" id="seatBtn" type="button"></button>' +
@@ -369,7 +369,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     document.body.insertAdjacentHTML("beforeend", dock() +
       '<footer class="site"><p>' + bi("Unofficial fan-made play aid for Star Wars: Rebellion, written from the Learn to Play booklet and the Rules Reference. If anything here disagrees with your rulebooks, the Rules Reference wins. Game artwork, icons and card images are taken from the rulebooks and are © &amp; ™ Lucasfilm Ltd. and Fantasy Flight Games; they are included for personal use at your own table.",
-        "راهنمای غیررسمی هواداری برای Star Wars: Rebellion، نوشته‌شده از روی دفترچهٔ Learn to Play و Rules Reference. اگر چیزی در اینجا با دفترچه‌های شما تناقض داشت، Rules Reference ملاک است. تصاویر، نمادها و کارت‌ها از دفترچه‌های بازی برداشته شده‌اند و © و ™ متعلق به Lucasfilm Ltd. و Fantasy Flight Games هستند و فقط برای استفادهٔ شخصی سر میز بازی آمده‌اند.") + "</p></footer>" +
+        "راهنمای غیررسمی هواداری برای <bdi>Star Wars: Rebellion</bdi>، نوشته‌شده از روی دفترچهٔ Learn to Play و Rules Reference. اگر چیزی در اینجا با دفترچه‌های شما تناقض داشت، Rules Reference ملاک است. تصاویر، نمادها و کارت‌ها از دفترچه‌های بازی برداشته شده‌اند و © و ™ متعلق به Lucasfilm Ltd. و Fantasy Flight Games هستند و فقط برای استفادهٔ شخصی سر میز بازی آمده‌اند.") + "</p></footer>" +
       '<a class="backtop" href="#top" aria-label="Back to top">' + ic("u-up", "ic") + '</a><div class="tip-pop" id="tipPop" role="tooltip" hidden></div>');
     tip = $("#tipPop");
     /* Static Farsi text gets its English terms linked and glossed once. Everything else (tool output)

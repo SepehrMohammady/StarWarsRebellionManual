@@ -77,7 +77,7 @@ const shell = ({ title, cls = "", body, scripts = [], desc = "" }) => `<!doctype
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${title} · Rebellion Field Manual</title>
+<title>${title} · Star Wars: Rebellion Manual</title>
 <meta name="description" content="${desc || "Bilingual (English / Farsi) play aid for the Star Wars: Rebellion board game."}">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">

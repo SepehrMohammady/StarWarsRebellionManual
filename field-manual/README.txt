@@ -1,5 +1,5 @@
-Rebellion Field Manual
-======================
+Star Wars: Rebellion Manual
+===========================
 
 Open index.html in Microsoft Edge or Google Chrome. No internet connection is needed.
 

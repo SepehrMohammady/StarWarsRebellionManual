@@ -81,7 +81,7 @@
     else if (b.id === "lgExport") {
       if (!games.length) { S.toast(L("Nothing to save yet.", "هنوز چیزی برای ذخیره نیست.")); return; }
       var a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "rebellion-field-manual", games: games }, null, 1)], { type: "application/json" }));
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "star-wars-rebellion-manual", games: games }, null, 1)], { type: "application/json" }));
       a.download = "rebellion-logbook.json"; document.body.appendChild(a); a.click(); a.remove();
     }
   });

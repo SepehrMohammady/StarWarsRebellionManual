@@ -1,4 +1,4 @@
-# Rebellion Field Manual: source
+# Star Wars: Rebellion Manual — source
 
 Everything needed to change and rebuild the site in `..\field-manual`.
 

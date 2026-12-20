@@ -1,4 +1,4 @@
-/* Rebellion Field Manual — shared styles.
+/* Star Wars: Rebellion Manual — shared styles.
    Layout: a console frame around the game's own artwork. Top bar with the two seats (Rebel / Empire),
    one working column, and dark notched panels for tools (echoing the example boxes in the rulebook). */
 @font-face{font-family:"Saira";font-weight:600;font-style:normal;font-display:swap;src:url("fonts/saira-latin-600-normal.woff2") format("woff2")}

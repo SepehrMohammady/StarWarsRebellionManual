@@ -43,6 +43,8 @@ async function run() {
     });
   });
   log(masked.length === 0, "no CSS mask images (normal browsers refuse them when the site is opened from disk)", masked.join(", "));
+  var pdfLinks = function (sel) { return ["rulebooks/learn-to-play.pdf", "rulebooks/rules-reference.pdf"].every(function (h) { return !!q(d, sel + ' a[href="' + h + '"][target="_blank"]'); }); };
+  log(pdfLinks("footer.site") && pdfLinks(".card.rulebooks"), "rulebooks: the footer and the home card link both PDFs");
   var fav = q(d, 'link[rel="icon"]'), favImg = new Image();
   favImg.src = fav ? fav.getAttribute("href") : ""; await wait(150);
   log(!!fav && /favicon-sw-32\.png$/.test(fav.getAttribute("href")) && favImg.naturalWidth === 32, "tab icon: the Star Wars logo", fav ? fav.getAttribute("href") : "none");
@@ -254,6 +256,7 @@ async function run() {
   log(!q(d, "#sheet").hidden && qa(d, "#sheet a").length === 10, "menu sheet opens with 10 links");
   click(d, "#menuBtn"); await wait(40);
   d = await load("rules.html#team"); errHook(d);
+  log(qa(d, '.page-head .rulebook-links a[href$=".pdf"]').length === 2, "rules: buttons open both rulebook PDFs");
   broken = qa(d, ".topic.on img").filter(function (im) { return im.complete && im.naturalWidth === 0; }).map(function (im) { return im.getAttribute("src"); });
   log(!!q(d, '.topic.on img[src$="sheet-imperial-team.jpg"]') && !!q(d, '.topic.on img[src$="sheet-rebel-team.jpg"]') && broken.length === 0, "rules: team topic shows both team-game sheets", broken.join(","));
 

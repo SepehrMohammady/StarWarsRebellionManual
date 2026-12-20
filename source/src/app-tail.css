@@ -547,6 +547,12 @@ h1 bdi.l,h2 bdi.l,h3 bdi.l,h4 bdi.l,h5 bdi.l,.sysname bdi.l,.card h3 bdi.l{font-
 /* home title: the Star Wars logo above "Rebellion Manual". A plain image (black), turned light in the dark themes.
    Not a CSS mask: browsers refuse mask images when the site is opened from disk. */
 .swlogo{display:block;width:13rem;max-width:62%;height:auto;margin-bottom:.5rem;filter:var(--logo-filter)}
+/* official rulebooks (PDF): a full-width card on the home page and buttons under the rules page heading */
+.hub .card.rulebooks{grid-column:1/-1}
+.card.rulebooks .row,.rulebook-links{display:flex;flex-wrap:wrap;gap:.5rem}
+.card.rulebooks .row{margin-top:.35rem}
+.rulebook-links{margin-top:.9rem}
+.card.rulebooks .button small{font-size:.72rem;font-weight:500;color:var(--muted)}
 
 /* =====================================================================  PHONES  */
 /* back-to-top appears only once the page has been scrolled (app.js sets .show) */

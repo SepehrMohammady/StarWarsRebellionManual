@@ -14,6 +14,9 @@ $a = @("--headless=new", "--disable-gpu", "--no-first-run", "--user-data-dir=$wo
 Start-Process -FilePath $edge -ArgumentList $a -NoNewWindow -Wait -RedirectStandardError $err -RedirectStandardOutput (Join-Path $work "edge-dom.txt") | Out-Null
 Remove-Item -LiteralPath $driver -Confirm:$false
 $lines = Select-String -Path $err -Pattern '"T (PASS|FAIL|DONE)' | ForEach-Object { (($_.Line -replace '^.*CONSOLE[^"]*"', '') -replace '", source:.*$', '') }
+# the PDFs the manual links to must be there
+$lines = @($lines) + @("rulebooks\learn-to-play.pdf", "rulebooks\rules-reference.pdf" | ForEach-Object {
+  if (Test-Path -LiteralPath (Join-Path $site $_)) { "T PASS rulebook file present: $_" } else { "T FAIL rulebook file missing: $_" } })
 $fail = @($lines | Where-Object { $_ -match '^T FAIL' })
 "passed: " + @($lines | Where-Object { $_ -match '^T PASS' }).Count
 "failed: " + $fail.Count

@@ -98,6 +98,7 @@ ${sec[id].h}
   <div class="eyebrow">${bi("Rules by topic", "قوانین به تفکیک موضوع")}</div>
   <h1>${bi("Rules", "قوانین")}</h1>
   <p class="lede">${bi("Everything from the Learn to Play booklet and the Rules Reference, one topic at a time, with the original figures.", "همهٔ مطالب دفترچهٔ Learn to Play و Rules Reference، هر بار یک موضوع، همراه با تصاویر اصلی.")}</p>
+  <div class="row rulebook-links"><a class="button sm" href="rulebooks/learn-to-play.pdf" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#u-ref"/></svg>${bi("Learn to Play booklet (PDF)", "دفترچهٔ Learn to Play (PDF)")}</a><a class="button sm" href="rulebooks/rules-reference.pdf" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#u-ref"/></svg>${bi("Rules Reference (PDF)", "Rules Reference (PDF)")}</a></div>
 </div>
 <div class="rules">
 <ol class="topics" id="topics">

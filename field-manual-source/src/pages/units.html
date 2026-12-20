@@ -1,0 +1,30 @@
+<!--{"title":"Units","scripts":["units"]}-->
+<div class="page-head">
+  <div class="eyebrow"><span class="en">The faction sheets, explained</span><span class="fa">Faction sheetها، با توضیح</span></div>
+  <h1><span class="en">Units</span><span class="fa">یگان‌ها</span></h1>
+  <p class="lede"><span class="en">The rows below are cut from the real faction sheets. Each one is followed by what it means in play: dice rolled, what can damage it, how it moves and where it is built.</span><span class="fa">ردیف‌های زیر از Faction sheetهای واقعی بریده شده‌اند. پس از هر کدام معنایش در بازی آمده است: تاس‌هایی که می‌اندازد، آنچه به آن آسیب می‌زند، نحوهٔ حرکت و محل ساخت.</span></p>
+  <div class="optrow">
+    <div class="seg" role="group" aria-label="Faction" id="unF"><button type="button" data-v="all"><span class="en">Both</span><span class="fa">هر دو</span></button><button type="button" data-v="emp">Empire</button><button type="button" data-v="reb">Rebels</button></div>
+    <div class="seg" role="group" aria-label="Theater" id="unT"><button type="button" data-v="all"><span class="en">All</span><span class="fa">همه</span></button><button type="button" data-v="space"><span class="en">Space</span><span class="fa">فضا</span></button><button type="button" data-v="ground"><span class="en">Ground</span><span class="fa">زمین</span></button></div>
+  </div>
+</div>
+
+<div class="g2" id="unSheets">
+  <figure class="fig" data-f="emp" style="margin:0"><img class="sheetimg zoomable" src="assets/img/sheet-imperial.jpg" alt="Galactic Empire faction sheet" width="1394" height="721"><figcaption><span class="en">Galactic Empire faction sheet. Tap to enlarge.</span><span class="fa">Faction sheet امپراتوری. برای بزرگ‌نمایی بزنید.</span></figcaption></figure>
+  <figure class="fig" data-f="reb" style="margin:0"><img class="sheetimg zoomable" src="assets/img/sheet-rebel.jpg" alt="Rebel Alliance faction sheet" width="1385" height="715"><figcaption><span class="en">Rebel Alliance faction sheet. Tap to enlarge.</span><span class="fa">Faction sheet شورشیان. برای بزرگ‌نمایی بزنید.</span></figcaption></figure>
+</div>
+
+<div class="sec-title"><h2><span class="en">How to read a row</span><span class="fa">خواندن یک ردیف</span></h2></div>
+<div class="g4">
+  <div class="tile" style="display:flex;gap:.7rem;align-items:center"><img src="assets/img/stat-black.png" alt="" width="46"><div><strong><span class="en">Black attack</span><span class="fa">حملهٔ مشکی</span></strong><br><span class="small"><span class="en">black dice rolled</span><span class="fa">تعداد تاس مشکی</span></span></div></div>
+  <div class="tile" style="display:flex;gap:.7rem;align-items:center"><img src="assets/img/stat-red.png" alt="" width="46"><div><strong><span class="en">Red attack</span><span class="fa">حملهٔ قرمز</span></strong><br><span class="small"><span class="en">red dice rolled</span><span class="fa">تعداد تاس قرمز</span></span></div></div>
+  <div class="tile" style="display:flex;gap:.7rem;align-items:center"><img src="assets/img/stat-health-black.png" alt="" width="46"><img src="assets/img/stat-health-red.png" alt="" width="46"><div><strong>Health</strong><br><span class="small"><span class="en">colour decides which Hit works</span><span class="fa">رنگ تعیین می‌کند کدام Hit اثر دارد</span></span></div></div>
+  <div class="tile" style="display:flex;gap:.7rem;align-items:center"><img src="assets/img/icon-capacity.png" alt="" width="34"><img src="assets/img/icon-restricted.png" alt="" width="34"><img src="assets/img/icon-immobile.png" alt="" width="34"><div class="small"><span class="en">carries · needs a carrier · never moves</span><span class="fa">حمل می‌کند · به حامل نیاز دارد · حرکت نمی‌کند</span></div></div>
+</div>
+
+<div class="sec-title"><h2><span class="en">Every unit</span><span class="fa">همهٔ یگان‌ها</span></h2></div>
+<div class="units" id="unGrid" style="grid-template-columns:repeat(auto-fill,minmax(310px,1fr))"></div>
+
+<div class="sec-title"><h2><span class="en">What each resource icon builds</span><span class="fa">هر Resource icon چه می‌سازد</span></h2></div>
+<div class="tbl"><table><thead><tr><th><span class="en">Icon</span><span class="fa">نماد</span></th><th>Empire</th><th>Rebels <span class="en">(choose one)</span><span class="fa">(یکی را انتخاب کنید)</span></th><th><span class="en">Systems with this icon</span><span class="fa">منظومه‌های دارای این نماد</span></th></tr></thead><tbody id="unBuilds"></tbody></table></div>
+<p><a class="button" href="rules.html#units"><span class="en">Unit types and limits</span><span class="fa">انواع یگان و محدودیت‌ها</span></a> <a class="button" href="combat.html"><span class="en">Battle helper</span><span class="fa">دستیار نبرد</span></a> <a class="button" href="galaxy.html#build"><span class="en">Build list</span><span class="fa">فهرست ساخت</span></a></p>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Battle helper · Rebellion Field Manual</title>
+<meta name="description" content="Bilingual (English / Farsi) play aid for the Star Wars: Rebellion board game.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<script>(function(){try{var r=document.documentElement;r.classList.add("js");var l=localStorage.getItem("swr.lang");if(l==="fa"){r.setAttribute("data-lang","fa");r.setAttribute("dir","rtl");r.setAttribute("lang","fa")}var t=localStorage.getItem("swr.theme");if(t==="dark"||t==="light")r.setAttribute("data-theme",t)}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body id="top">
+<script src="assets/icons.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<main class="page " id="main">
+<div class="page-head">
+  <div class="eyebrow"><span class="en">When units meet</span><span class="fa">وقتی یگان‌ها روبه‌رو می‌شوند</span></div>
+  <h1><span class="en">Battle helper</span><span class="fa">دستیار نبرد</span></h1>
+  <p class="lede"><span class="en">Count the units in the system for both sides. The helper tells you which battles happen, how many dice and tactic cards each side gets, what can be hit, and which special rules apply. Update the counts as units are destroyed.</span><span class="fa">یگان‌های هر دو طرف را در منظومه بشمارید. دستیار می‌گوید کدام نبردها رخ می‌دهد، هر طرف چند تاس و Tactic card دارد، به چه چیزی می‌شود آسیب زد و کدام قوانین خاص اعمال می‌شود. با نابود شدن یگان‌ها تعدادها را به‌روز کنید.</span></p>
+</div>
+
+<div class="console" style="margin-top:0" id="cbHost" aria-live="polite"></div>
+
+<div class="sec-title"><h2><span class="en">More tools</span><span class="fa">ابزارهای دیگر</span></h2></div>
+<div class="console" id="dmgTool">
+        <div class="console-title"><span class="console-kind"><span class="en">Tool</span><span class="fa">ابزار</span></span><h4><span class="en">Which units can this die hit?</span><span class="fa">این تاس به کدام یگان‌ها می‌خورد؟</span></h4></div>
+        <div class="ctrl-row"><span class="ctrl-label"><span class="en">Attacker</span><span class="fa">مهاجم</span></span>
+          <div class="seg" role="group" aria-label="Attacker"><button type="button" data-dx="att" data-v="emp" aria-pressed="true"><span class="en">Empire</span><span class="fa">امپراتوری</span></button><button type="button" data-dx="att" data-v="reb" aria-pressed="false"><span class="en">Rebels</span><span class="fa">شورشیان</span></button></div>
+          <span class="ctrl-label"><span class="en">Theater</span><span class="fa"><bdi class="t" data-k="Theater">theater</bdi></span></span>
+          <div class="seg" role="group" aria-label="Theater"><button type="button" data-dx="th" data-v="space" aria-pressed="true"><span class="en">Space</span><span class="fa">فضا</span></button><button type="button" data-dx="th" data-v="ground" aria-pressed="false"><span class="en">Ground</span><span class="fa">زمین</span></button></div>
+        </div>
+        <div class="ctrl-row"><span class="ctrl-label"><span class="en">Die</span><span class="fa">تاس</span></span>
+          <div class="seg" role="group" aria-label="Die colour"><button type="button" data-dx="col" data-v="b" aria-pressed="true"><span class="en">Black</span><span class="fa">مشکی</span></button><button type="button" data-dx="col" data-v="r" aria-pressed="false"><span class="en">Red</span><span class="fa">قرمز</span></button></div>
+          <span class="ctrl-label"><span class="en">Result</span><span class="fa">نتیجه</span></span>
+          <div class="seg" role="group" aria-label="Die face"><button type="button" data-dx="face" data-v="hit" aria-pressed="true"><span class="en">Hit</span><span class="fa"><bdi class="t" data-k="Hit">Hit</bdi></span></button><button type="button" data-dx="face" data-v="dir" aria-pressed="false"><span class="en">Direct</span><span class="fa"><bdi class="t" data-k="Direct Hit">Direct Hit</bdi></span></button><button type="button" data-dx="face" data-v="spe" aria-pressed="false"><span class="en">Special</span><span class="fa"><bdi class="t" data-k="Special">Special</bdi></span></button></div>
+        </div>
+        <div class="out" aria-live="polite"><div id="dHead" style="display:flex;gap:.6rem;align-items:center"></div><div class="targets" id="dTargets"></div></div>
+      </div>
+<div class="console" id="transportTool">
+        <div class="console-title"><span class="console-kind"><span class="en">Tool</span><span class="fa">ابزار</span></span><h4><span class="en">Transport check</span><span class="fa">بررسی <bdi class="t" data-k="Transport capacity">Transport capacity</bdi></span></h4></div>
+        <p class="small muted"><span class="en">Count the ships leaving one system and the units that need a ride from that same system.</span><span class="fa">ناوهایی که از یک منظومه خارج می‌شوند و یگان‌هایی که از همان منظومه به حمل نیاز دارند را بشمارید.</span></p>
+        <div class="ctrl-row"><span class="ctrl-label"><span class="en">Faction</span><span class="fa">جناح</span></span>
+          <div class="seg" role="group" aria-label="Faction"><button type="button" data-tf="emp" aria-pressed="true"><span class="en">Empire</span><span class="fa">امپراتوری</span></button><button type="button" data-tf="reb" aria-pressed="false"><span class="en">Rebels</span><span class="fa">شورشیان</span></button></div>
+        </div>
+        <div id="tShips"></div>
+        <div class="face-row"><span class="fl"><img class="gi" src="assets/img/icon-restricted.png" alt="transport restriction icon"><span class="en">Units needing transport</span><span class="fa">یگان‌های نیازمند حمل</span></span>
+          <span class="counter"><button type="button" data-tc="need" data-d="-1" aria-label="minus">−</button><output id="tNeed">0</output><button type="button" data-tc="need" data-d="1" aria-label="plus">+</button></span>
+        </div>
+        <div class="out" id="tOut" aria-live="polite"></div>
+      </div>
+
+<p style="margin-top:1rem"><a class="button" href="rules.html#combat"><span class="en">Full combat rules</span><span class="fa">قوانین کامل نبرد</span></a> <a class="button" href="units.html"><span class="en">Units</span><span class="fa">یگان‌ها</span></a></p>
+</main>
+<script src="assets/js/combat.js"></script>
+<script src="assets/js/tools-legacy.js"></script>
+</body>
+</html>

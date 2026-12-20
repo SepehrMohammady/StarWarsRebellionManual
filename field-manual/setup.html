@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Setup · Rebellion Field Manual</title>
+<meta name="description" content="Bilingual (English / Farsi) play aid for the Star Wars: Rebellion board game.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<script>(function(){try{var r=document.documentElement;r.classList.add("js");var l=localStorage.getItem("swr.lang");if(l==="fa"){r.setAttribute("data-lang","fa");r.setAttribute("dir","rtl");r.setAttribute("lang","fa")}var t=localStorage.getItem("swr.theme");if(t==="dark"||t==="light")r.setAttribute("data-theme",t)}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body id="top">
+<script src="assets/icons.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<main class="page " id="main">
+<div class="page-head">
+  <div class="eyebrow"><span class="en">Before you play</span><span class="fa">پیش از بازی</span></div>
+  <h1><span class="en">Setup wizard</span><span class="fa">راهنمای چیدمان</span></h1>
+  <p class="lede"><span class="en">Ten steps, one at a time. Your side's jobs are highlighted; tick each step as you finish it.</span><span class="fa">ده مرحله، یکی‌یکی. کارهای طرف شما برجسته شده‌اند؛ هر مرحله را پس از انجام تیک بزنید.</span></p>
+  <div class="optrow">
+    <span><span class="en">Game</span><span class="fa">نوع بازی</span></span>
+    <div class="seg" role="group" aria-label="Game type" id="suMode"><button type="button" data-v="first"><span class="en">First game</span><span class="fa">بازی اول</span></button><button type="button" data-v="adv"><span class="en">Advanced setup</span><span class="fa">چیدمان پیشرفته</span></button></div>
+    <span><span class="en">Show</span><span class="fa">نمایش برای</span></span>
+    <div class="seg" role="group" aria-label="Side" id="suSide"><button type="button" data-v="both"><span class="en">Both sides</span><span class="fa">هر دو</span></button><button type="button" data-v="reb">Rebels</button><button type="button" data-v="emp">Empire</button></div>
+    <button class="button sm ghost" type="button" id="suReset"><span class="en">Start over</span><span class="fa">از نو</span></button>
+  </div>
+</div>
+
+<div class="wiz">
+  <aside class="wiz-rail">
+    <div class="wiz-prog" aria-hidden="true"><i id="suBar"></i></div>
+    <ol class="wiz-steps" id="suSteps"></ol>
+  </aside>
+  <section class="stage" id="suStage" aria-live="polite"></section>
+</div>
+</main>
+<script src="assets/js/setup.js"></script>
+</body>
+</html>

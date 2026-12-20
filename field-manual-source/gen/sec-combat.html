@@ -1,0 +1,142 @@
+<p class="en">There are two <strong>theaters</strong>: <span class="tag sp">space</span> (ships) and <span class="tag gr">ground</span> (ground units). Units only fight, and can only be damaged, in their own theater. If the Empire has only ships and the Rebels only ground units in a system, there is no combat.</p>
+      <p class="fa">دو <strong><bdi class="t" data-k="Theater">theater</bdi></strong> وجود دارد: <span class="tag sp">فضا</span> (ناوها) و <span class="tag gr">زمین</span> (یگان‌های زمینی). یگان‌ها فقط در <bdi class="t" data-k="Theater">theater</bdi> خودشان می‌جنگند و آسیب می‌بینند. اگر در منظومه‌ای امپراتوری فقط ناو و شورشیان فقط یگان زمینی داشته باشند، نبردی رخ نمی‌دهد.</p>
+
+      <div class="diagram" dir="ltr">
+        <svg viewBox="0 0 720 300" width="720" role="img" aria-label="Combat sequence diagram">
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+          <rect class="dg-box" x="10" y="20" width="150" height="56"/>
+          <text class="dg-text" x="85" y="44" text-anchor="middle" font-weight="700"><tspan class="en">1 · Add leader</tspan><tspan class="fa">1 · Add leader</tspan></text>
+          <text class="dg-muted" x="85" y="63" text-anchor="middle"><tspan class="en">current player first</tspan><tspan class="fa">افزودن رهبر · اول Current player</tspan></text>
+          <rect class="dg-box" x="200" y="20" width="160" height="56"/>
+          <text class="dg-text" x="280" y="44" text-anchor="middle" font-weight="700"><tspan class="en">2 · Draw tactic cards</tspan><tspan class="fa">2 · Draw tactic cards</tspan></text>
+          <text class="dg-muted" x="280" y="63" text-anchor="middle"><tspan class="en">highest blue / orange value</tspan><tspan class="fa">کشیدن Tactic card · بالاترین ارزش</tspan></text>
+          <path class="dg-line" d="M160 48H198" marker-end="url(#ar)"/>
+          <path class="dg-line" d="M360 48H398" marker-end="url(#ar)"/>
+          <rect x="400" y="8" width="310" height="230" fill="none" stroke="var(--accent)" stroke-dasharray="4 4"/>
+          <text class="dg-muted" x="412" y="26"><tspan class="en">3 · COMBAT ROUND (repeat)</tspan><tspan class="fa">3 · Combat round (دور نبرد، تکرار)</tspan></text>
+          <rect x="420" y="38" width="270" height="40" fill="var(--space-soft)" stroke="var(--space)"/>
+          <text class="dg-text" x="555" y="63" text-anchor="middle"><tspan class="en">I · Space battle (if both have ships)</tspan><tspan class="fa">I · Space battle (نبرد فضایی)</tspan></text>
+          <rect x="420" y="92" width="270" height="40" fill="var(--ground-soft)" stroke="var(--ground)"/>
+          <text class="dg-text" x="555" y="117" text-anchor="middle"><tspan class="en">II · Ground battle (if both have ground)</tspan><tspan class="fa">II · Ground battle (نبرد زمینی)</tspan></text>
+          <rect class="dg-box" x="420" y="146" width="270" height="36"/>
+          <text class="dg-text" x="555" y="169" text-anchor="middle"><tspan class="en">III · Retreat? (current player first)</tspan><tspan class="fa">III · Retreat؟ (عقب‌نشینی)</tspan></text>
+          <rect class="dg-box" x="420" y="196" width="270" height="36"/>
+          <text class="dg-text" x="555" y="219" text-anchor="middle"><tspan class="en">IV · Still facing each other?</tspan><tspan class="fa">IV · Next round؟ (هنوز روبه‌رو؟)</tspan></text>
+          <path class="dg-line" d="M555 78V90" marker-end="url(#ar)"/>
+          <path class="dg-line" d="M555 132V144" marker-end="url(#ar)"/>
+          <path class="dg-line" d="M555 182V194" marker-end="url(#ar)"/>
+          <path class="dg-line" d="M690 214H704V58H692" marker-end="url(#ar)"/>
+          <text class="dg-muted" x="700" y="140" text-anchor="end" transform="rotate(-90 700 140)"><tspan class="en">yes</tspan><tspan class="fa">بله</tspan></text>
+          <path class="dg-line" d="M420 214H250V256" marker-end="url(#ar)"/>
+          <text class="dg-muted" x="330" y="208" text-anchor="middle"><tspan class="en">no</tspan><tspan class="fa">خیر</tspan></text>
+          <rect class="dg-box" x="110" y="258" width="290" height="36"/>
+          <text class="dg-text" x="255" y="281" text-anchor="middle"><tspan class="en">End: discard tactic cards, remove damage</tspan><tspan class="fa">پایان: دور ریختن Tactic cards، حذف Damage</tspan></text>
+        </svg>
+      </div>
+
+      <h3><span class="en">1 · Add leader</span><span class="fa">۱ · افزودن رهبر</span></h3>
+      <p class="en">A player who has <strong>no leader with tactic values</strong> in the system may place one from their leader pool there (even after passing). The current player (the one whose turn it is) decides first. Then, starting with the current player, each player may use “Start of Combat” action cards.</p>
+      <p class="fa">بازیکنی که در منظومه <strong>هیچ رهبرِ دارای <bdi class="t" data-k="Tactic value">Tactic value</bdi></strong> ندارد می‌تواند یکی را از <bdi class="t" data-k="Leader Pool">Leader Pool</bdi> خودش آنجا بگذارد (حتی پس از پاس). <bdi class="t" data-k="Current player">Current player</bdi> (کسی که نوبت اوست) اول تصمیم می‌گیرد. سپس، با شروع از <bdi class="t" data-k="Current player">Current player</bdi>، هر بازیکن می‌تواند <bdi class="t" data-k="Action card">Action cards</bdi> «Start of Combat» را استفاده کند.</p>
+
+      <h3><span class="en">2 · Draw tactic cards</span><span class="fa">۲ · کشیدن <bdi class="t" data-k="Tactic card">Tactic card</bdi></span></h3>
+      <ul class="en">
+        <li>Draw <span class="tag sp">space</span> tactic cards equal to your leader's blue value, and <span class="tag gr">ground</span> tactic cards equal to the orange value.</li>
+        <li>With several leaders in the system, use the <strong>highest</strong> value for each theater (they don't add up).</li>
+        <li>Draw space cards only if both sides have ships there; ground cards only if both sides have ground units there.</li>
+        <li>The current player draws first. Tactic cards stay secret until played.</li>
+      </ul>
+      <ul class="fa">
+        <li>به اندازهٔ ارزش آبی رهبرتان <bdi class="t" data-k="Tactic card">Tactic card</bdi> <span class="tag sp">فضایی</span> و به اندازهٔ ارزش نارنجی <bdi class="t" data-k="Tactic card">Tactic card</bdi> <span class="tag gr">زمینی</span> بکشید.</li>
+        <li>اگر چند رهبر در منظومه دارید، برای هر <bdi class="t" data-k="Theater">theater</bdi> <strong>بالاترین</strong> ارزش را بگیرید (جمع نمی‌شوند).</li>
+        <li>کارت فضایی فقط وقتی کشیده می‌شود که هر دو طرف آنجا ناو داشته باشند؛ کارت زمینی فقط وقتی هر دو طرف یگان زمینی داشته باشند.</li>
+        <li>اول <bdi class="t" data-k="Current player">Current player</bdi> می‌کشد. <bdi class="t" data-k="Tactic card">Tactic cards</bdi> تا وقتی بازی نشوند مخفی می‌مانند.</li>
+      </ul>
+
+      <h3><span class="en">3 · Combat round</span><span class="fa">۳ · دور نبرد</span></h3>
+      <p class="en">In the <strong>space battle</strong> the current player makes one attack with all their ships, then the opponent makes one attack with all theirs. The <strong>ground battle</strong> works the same way with ground units. Each step happens only if both sides have units in that theater.</p>
+      <p class="fa">در <strong>نبرد فضایی</strong> <bdi class="t" data-k="Current player">Current player</bdi> با همهٔ ناوهایش یک حمله انجام می‌دهد، سپس حریف با همهٔ ناوهای خودش یک حمله. <strong>نبرد زمینی</strong> هم به همین شکل با یگان‌های زمینی است. هر مرحله فقط وقتی انجام می‌شود که هر دو طرف در آن <bdi class="t" data-k="Theater">theater</bdi> یگان داشته باشند.</p>
+
+      <h4><span class="en">Resolving one attack</span><span class="fa">حل کردن یک حمله</span></h4>
+      <ol class="steps">
+        <li><div><span class="step-t en">Roll dice.</span><span class="step-t fa">تاس بیندازید.</span> <span class="en">Add up the black and red attack values of all your participating units and roll that many dice of each colour. <strong>Maximum 5 black and 5 red</strong> per attack. Abilities that reduce dice apply before the cap.</span><span class="fa">ارزش حملهٔ مشکی و قرمز همهٔ یگان‌های شرکت‌کننده را جمع بزنید و به همان تعداد از هر رنگ تاس بیندازید. <strong>حداکثر ۵ مشکی و ۵ قرمز</strong> در هر حمله. توانایی‌هایی که تاس کم می‌کنند پیش از اعمال سقف حساب می‌شوند.</span></div></li>
+        <li><div><span class="step-t en">Combat actions</span><span class="step-t fa"><bdi class="t" data-k="Combat actions">Combat actions</bdi></span> <span class="en">(any number, any order):</span><span class="fa">(هر تعداد، به هر ترتیب):</span>
+          <ul class="en small"><li><strong>Draw a tactic card</strong>: spend a die showing <svg class="ic" aria-hidden="true"><use href="#i-special"/></svg> special to draw 1 card from this theater's deck. You can play it right away or save it for later in this combat.</li><li><strong>Play a tactic card</strong> of this theater and discard it. Cards marked with the special icon also cost one die showing <svg class="ic" aria-hidden="true"><use href="#i-special"/></svg> (any colour).</li><li>Rerolls reroll all of that ability's dice together; dice can be rerolled again by another ability. Damage from a card that doesn't name targets goes to any units you choose in that theater.</li></ul>
+          <ul class="fa small"><li><strong>کشیدن <bdi class="t" data-k="Tactic card">Tactic card</bdi></strong>: یک تاس با نتیجهٔ <svg class="ic" aria-hidden="true"><use href="#i-special"/></svg> <bdi class="t" data-k="Special">Special</bdi> را خرج کنید تا ۱ کارت از دستهٔ این <bdi class="t" data-k="Theater">theater</bdi> بکشید. می‌توانید همان لحظه بازی‌اش کنید یا برای ادامهٔ همین نبرد نگه دارید.</li><li><strong>بازی کردن <bdi class="t" data-k="Tactic card">Tactic card</bdi></strong> همین <bdi class="t" data-k="Theater">theater</bdi> و دور انداختنش. کارت‌هایی که نماد <bdi class="t" data-k="Special">Special</bdi> دارند یک تاس با نتیجهٔ <svg class="ic" aria-hidden="true"><use href="#i-special"/></svg> (هر رنگی) هم هزینه دارند.</li><li>پرتاب مجدد، همهٔ تاس‌های آن توانایی را با هم دوباره می‌اندازد؛ توانایی دیگری می‌تواند دوباره آن‌ها را بیندازد. آسیبِ کارتی که هدف را مشخص نکرده به هر یگانی که شما در آن <bdi class="t" data-k="Theater">theater</bdi> بخواهید می‌رسد.</li></ul>
+        </div></li>
+        <li><div><span class="step-t en">Assign damage.</span><span class="step-t fa">تخصیص آسیب.</span> <span class="en">Put each die next to an enemy unit in this theater. A <strong>hit</strong> only goes to a unit whose health circle is the <strong>same colour as the die</strong>. A <strong>direct hit</strong> goes to any unit. You must assign every die you can, and you may pile more damage on a unit than it needs.</span><span class="fa">هر تاس را کنار یک یگان دشمن در همین <bdi class="t" data-k="Theater">theater</bdi> بگذارید. <strong><bdi class="t" data-k="Hit">Hit</bdi></strong> فقط به یگانی می‌رسد که دایرهٔ <bdi class="t" data-k="Health">Health</bdi> آن <strong>هم‌رنگ تاس</strong> باشد. <strong><bdi class="t" data-k="Direct Hit">Direct Hit</bdi></strong> به هر یگانی می‌رسد. باید هر تاسی را که می‌توانید تخصیص دهید و می‌توانید بیش از نیاز روی یک یگان آسیب بگذارید.</span></div></li>
+        <li><div><span class="step-t en">Block damage.</span><span class="step-t fa"><bdi class="t" data-k="Block">Block damage</bdi>.</span> <span class="en">The defender may play <em>block</em> tactic cards of this theater. Each blocked point removes 1 assigned damage (from a die or a card). “Block 2” can cancel 2 on one unit or 1 on two units. Damage markers already on units can't be blocked.</span><span class="fa">مدافع می‌تواند <bdi class="t" data-k="Tactic card">Tactic cards</bdi> <em><bdi class="t" data-k="Block">Block</bdi></em> همین <bdi class="t" data-k="Theater">theater</bdi> را بازی کند. هر امتیاز <bdi class="t" data-k="Block">Block</bdi> ۱ آسیب تخصیص‌یافته (از تاس یا کارت) را حذف می‌کند. «<bdi class="t" data-k="Block">Block</bdi> 2» می‌تواند ۲ آسیب از یک یگان یا ۱ آسیب از دو یگان را لغو کند. نشانگرهای آسیبی که از قبل روی یگان‌اند قابل <bdi class="t" data-k="Block">Block</bdi> نیستند.</span></div></li>
+        <li><div><span class="step-t en">Destroy units.</span><span class="step-t fa">نابودی یگان‌ها.</span> <span class="en">A unit with damage ≥ its health is placed on its owner's faction sheet and destroyed at the <strong>end of this step</strong> (space or ground battle). Until then it still attacks this round. Smaller damage is tracked with damage markers under the miniature; they last until the end of the combat.</span><span class="fa">یگانی که آسیبش ≥ <bdi class="t" data-k="Health">Health</bdi> آن است روی <bdi class="t" data-k="Faction sheet">Faction sheet</bdi> صاحبش گذاشته می‌شود و در <strong>پایان همین مرحله</strong> (نبرد فضایی یا زمینی) نابود می‌شود. تا آن موقع در این دور هنوز حمله می‌کند. آسیب کمتر با <bdi class="t" data-k="Damage marker">Damage marker</bdi> زیر مینیاتور ثبت می‌شود و تا پایان نبرد باقی می‌ماند.</span></div></li>
+      </ol>
+
+      <div class="console" id="dmgTool">
+        <div class="console-title"><span class="console-kind"><span class="en">Tool</span><span class="fa">ابزار</span></span><h4><span class="en">Which units can this die hit?</span><span class="fa">این تاس به کدام یگان‌ها می‌خورد؟</span></h4></div>
+        <div class="ctrl-row"><span class="ctrl-label"><span class="en">Attacker</span><span class="fa">مهاجم</span></span>
+          <div class="seg" role="group" aria-label="Attacker"><button type="button" data-dx="att" data-v="emp" aria-pressed="true"><span class="en">Empire</span><span class="fa">امپراتوری</span></button><button type="button" data-dx="att" data-v="reb" aria-pressed="false"><span class="en">Rebels</span><span class="fa">شورشیان</span></button></div>
+          <span class="ctrl-label"><span class="en">Theater</span><span class="fa"><bdi class="t" data-k="Theater">theater</bdi></span></span>
+          <div class="seg" role="group" aria-label="Theater"><button type="button" data-dx="th" data-v="space" aria-pressed="true"><span class="en">Space</span><span class="fa">فضا</span></button><button type="button" data-dx="th" data-v="ground" aria-pressed="false"><span class="en">Ground</span><span class="fa">زمین</span></button></div>
+        </div>
+        <div class="ctrl-row"><span class="ctrl-label"><span class="en">Die</span><span class="fa">تاس</span></span>
+          <div class="seg" role="group" aria-label="Die colour"><button type="button" data-dx="col" data-v="b" aria-pressed="true"><span class="en">Black</span><span class="fa">مشکی</span></button><button type="button" data-dx="col" data-v="r" aria-pressed="false"><span class="en">Red</span><span class="fa">قرمز</span></button></div>
+          <span class="ctrl-label"><span class="en">Result</span><span class="fa">نتیجه</span></span>
+          <div class="seg" role="group" aria-label="Die face"><button type="button" data-dx="face" data-v="hit" aria-pressed="true"><span class="en">Hit</span><span class="fa"><bdi class="t" data-k="Hit">Hit</bdi></span></button><button type="button" data-dx="face" data-v="dir" aria-pressed="false"><span class="en">Direct</span><span class="fa"><bdi class="t" data-k="Direct Hit">Direct Hit</bdi></span></button><button type="button" data-dx="face" data-v="spe" aria-pressed="false"><span class="en">Special</span><span class="fa"><bdi class="t" data-k="Special">Special</bdi></span></button></div>
+        </div>
+        <div class="out" aria-live="polite"><div id="dHead" style="display:flex;gap:.6rem;align-items:center"></div><div class="targets" id="dTargets"></div></div>
+      </div>
+
+      <h3 id="retreat"><span class="en">Retreat</span><span class="fa">عقب‌نشینی</span></h3>
+      <p class="en">In step III, starting with the current player, each player may retreat once per combat:</p>
+      <p class="fa">در مرحلهٔ III، با شروع از <bdi class="t" data-k="Current player">Current player</bdi>، هر بازیکن می‌تواند در هر نبرد یک بار عقب‌نشینی کند:</p>
+      <ol class="steps">
+        <li><div><span class="en">Move one of your leaders from the system to an <strong>adjacent</strong> system (any of your leaders there, even one with no tactic values). No leader in the system = no retreat.</span><span class="fa">یکی از رهبرانتان را از منظومه به یک منظومهٔ <strong>مجاور</strong> ببرید (هر رهبری که آنجا دارید، حتی بدون <bdi class="t" data-k="Tactic value">Tactic value</bdi>). رهبر در منظومه نیست = عقب‌نشینی ممکن نیست.</span></div></li>
+        <li><div><span class="en">Move units to that leader's system with normal movement and transport rules. <strong>All ships must go</strong>; you may leave ground units and TIE Fighters behind. Immobile units stay.</span><span class="fa">یگان‌ها را با قوانین عادی حرکت و حمل به منظومهٔ آن رهبر ببرید. <strong>همهٔ ناوها باید بروند</strong>؛ می‌توانید یگان‌های زمینی و <bdi class="t" data-k="TIE Fighter">TIE Fighters</bdi> را جا بگذارید. یگان‌های <bdi class="t" data-k="Immobile">Immobile</bdi> می‌مانند.</span></div></li>
+      </ol>
+      <div class="g2">
+        <div class="tile"><h4><span class="en">Where to</span><span class="fa">به کجا</span></h4>
+          <ul class="small en"><li>Must be a system with your units or your loyalty marker, if one is adjacent.</li><li>If none is, any adjacent system with no units.</li><li>Never a system with enemy units, and never the system the enemy moved in from to start this combat.</li><li>Rebels retreat to systems only, never to the “Rebel Base” space.</li></ul>
+          <ul class="small fa"><li>اگر منظومهٔ مجاوری با یگان یا <bdi class="t" data-k="Loyalty marker">Loyalty marker</bdi> خودتان هست، باید به آنجا بروید.</li><li>اگر نیست، به هر منظومهٔ مجاور بدون یگان.</li><li>هرگز منظومهٔ دارای یگان دشمن، و هرگز منظومه‌ای که دشمن برای شروع این نبرد از آن وارد شده.</li><li>شورشیان فقط به منظومه‌ها عقب‌نشینی می‌کنند، هرگز به <bdi class="t" data-k="Rebel Base space">Rebel Base space</bdi>.</li></ul>
+        </div>
+        <div class="tile"><h4><span class="en">Can't retreat when…</span><span class="fa">عقب‌نشینی ممکن نیست وقتی…</span></h4>
+          <ul class="small en"><li>The Empire has a Death Star or Death Star Under Construction in the combat: no Imperial unit may retreat.</li><li>The opponent has no units in the system.</li><li>You are not moving any units (a leader can't retreat alone).</li><li>Captured leaders can't be moved by a retreat.</li></ul>
+          <ul class="small fa"><li>امپراتوری در نبرد <bdi class="t" data-k="Death Star">Death Star</bdi> یا <bdi class="t" data-k="Death Star Under Construction">Death Star Under Construction</bdi> دارد: هیچ یگان امپراتوری عقب‌نشینی نمی‌کند.</li><li>حریف در منظومه یگانی ندارد.</li><li>هیچ یگانی را جابه‌جا نمی‌کنید (رهبر به تنهایی عقب‌نشینی نمی‌کند).</li><li>رهبران اسیر با عقب‌نشینی جابه‌جا نمی‌شوند.</li></ul>
+        </div>
+      </div>
+
+      <h3><span class="en">4 · Next round, and edge cases</span><span class="fa">۴ · دور بعد و حالت‌های خاص</span></h3>
+      <ul class="en">
+        <li>If both factions still have units in the same theater, play another combat round starting again with the space battle. Otherwise the combat ends.</li>
+        <li>Retreat step: if the only Rebel ships left are <strong>Rebel Transports</strong>, they must retreat or are destroyed.</li>
+        <li>If the only Rebel ground units left are <strong>structures</strong> and Imperial ground units remain, the structures are destroyed.</li>
+        <li>If the Empire's only ship left is the <strong>Death Star Under Construction</strong> and Rebel ships remain, it is destroyed.</li>
+        <li>End of combat: everyone discards their tactic cards, both tactic decks are reshuffled, and all damage markers are removed.</li>
+      </ul>
+      <ul class="fa">
+        <li>اگر هر دو جناح هنوز در یک <bdi class="t" data-k="Theater">theater</bdi> یگان دارند، یک دور نبرد دیگر از نبرد فضایی شروع می‌شود. وگرنه نبرد تمام است.</li>
+        <li>مرحلهٔ عقب‌نشینی: اگر تنها ناوهای شورشیِ باقی‌مانده <strong><bdi class="t" data-k="Rebel Transport">Rebel Transport</bdi></strong> باشند، باید عقب‌نشینی کنند وگرنه نابود می‌شوند.</li>
+        <li>اگر تنها یگان‌های زمینی شورشیِ باقی‌مانده <strong><bdi class="t" data-k="Structure">Structures</bdi></strong> باشند و یگان زمینی امپراتوری باقی بماند، <bdi class="t" data-k="Structure">Structures</bdi> نابود می‌شوند.</li>
+        <li>اگر تنها ناو باقی‌ماندهٔ امپراتوری <strong><bdi class="t" data-k="Death Star Under Construction">Death Star Under Construction</bdi></strong> باشد و ناو شورشی باقی بماند، نابود می‌شود.</li>
+        <li>پایان نبرد: همه <bdi class="t" data-k="Tactic card">Tactic cards</bdi> دستشان را دور می‌ریزند، هر دو <bdi class="t" data-k="Tactic card">Tactic deck</bdi> دوباره بُر می‌خورند و همهٔ <bdi class="t" data-k="Damage marker">Damage markers</bdi> برداشته می‌شوند.</li>
+      </ul>
+
+      <h4><span class="en">Who “wins a battle”?</span><span class="fa">چه کسی «نبرد را می‌برد»؟</span></h4>
+      <p class="en">Some cards care about winning a battle. You win the space (or ground) battle if your opponent has no units of that theater left in the system, for example when their last ship is destroyed or when they retreat everything in that theater. One player can win the space battle while the other wins the ground battle. If both sides are wiped out in a theater, nobody wins it, and you can't win a battle in a theater where the opponent had no units at the start of the combat. Destroying the last enemy ship still counts as winning the space battle even if you retreat after the ground battle.</p>
+      <p class="fa">برخی کارت‌ها به بردن نبرد اهمیت می‌دهند. شما نبرد فضایی (یا زمینی) را می‌برید اگر حریف دیگر در آن <bdi class="t" data-k="Theater">theater</bdi> از منظومه یگانی نداشته باشد؛ مثلاً آخرین ناوش نابود شود یا همه‌چیزش را در آن <bdi class="t" data-k="Theater">theater</bdi> عقب بکشد. ممکن است یک بازیکن نبرد فضایی و دیگری نبرد زمینی را ببرد. اگر هر دو طرف در یک <bdi class="t" data-k="Theater">theater</bdi> کاملاً نابود شوند، کسی برنده نیست؛ و در <bdi class="t" data-k="Theater">theater</bdi>ی که حریف در شروع نبرد یگانی نداشته، نمی‌توانید نبرد را ببرید. نابود کردن آخرین ناو دشمن همچنان بردن نبرد فضایی است، حتی اگر پس از نبرد زمینی عقب‌نشینی کنید.</p>
+
+      <div class="console" id="walk">
+        <div class="console-title"><span class="console-kind"><span class="en">Walkthrough</span><span class="fa">گام‌به‌گام</span></span><h4><span class="en">Battle over Yavin</span><span class="fa">نبرد بر فراز <bdi class="t" data-k="Yavin">Yavin</bdi></span></h4></div>
+        <div class="wt">
+          <div class="wt-board">
+            <div class="fleet"><div class="fh"><span><span class="en">Empire · Darth Vader</span><span class="fa">امپراتوری · <bdi class="t" data-k="Darth Vader">Darth Vader</bdi></span></span><span class="tag emp" style="font-size:.65rem">2 / 3</span></div><div id="wtEmp"></div></div>
+            <div class="fleet"><div class="fh"><span><span class="en">Dice / cards in play</span><span class="fa">تاس / کارت‌های در جریان</span></span></div><div class="dicebar" id="wtDice"></div></div>
+            <div class="fleet"><div class="fh"><span><span class="en">Rebels · Jan Dodonna</span><span class="fa">شورشیان · <bdi class="t" data-k="Jan Dodonna">Jan Dodonna</bdi></span></span><span class="tag reb" style="font-size:.65rem">2 / 1</span></div><div id="wtReb"></div></div>
+          </div>
+          <div class="wt-text">
+            <div class="wt-step" id="wtNum"></div>
+            <p id="wtTxt" aria-live="polite" style="margin-top:.3rem"></p>
+            <div class="wt-nav">
+              <button class="btn" type="button" id="wtPrev"><span class="en">Back</span><span class="fa">قبلی</span></button>
+              <button class="btn primary" type="button" id="wtNext"><span class="en">Next step</span><span class="fa">مرحلهٔ بعد</span></button>
+              <div class="pips" id="wtPips" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>

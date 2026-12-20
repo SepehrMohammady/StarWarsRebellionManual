@@ -1,0 +1,2 @@
+# Keep text files with LF line endings everywhere, as the build writes them.
+* text=auto eol=lf

@@ -1,0 +1,47 @@
+<!--{"title":"Home","scripts":["home"]}-->
+<div class="page-head">
+  <div class="eyebrow"><span class="en">Star Wars: Rebellion · play aid for 2 to 4 players</span><span class="fa">Star Wars: Rebellion · راهنمای بازی برای ۲ تا ۴ نفر</span></div>
+  <h1><span class="en">Rebellion Field Manual</span><span class="fa">راهنمای میدانی Rebellion</span></h1>
+  <p class="lede"><span class="en">Set up, play each round and settle rules questions with the game's own pictures and icons. Tell it which side you play and every page shows your part first.</span><span class="fa">بازی را بچینید، هر دور را قدم‌به‌قدم بازی کنید و سؤال‌های قوانین را با تصاویر و نمادهای خود بازی حل کنید. بگویید کدام طرف را بازی می‌کنید تا هر صفحه اول سهم شما را نشان دهد.</span></p>
+</div>
+
+<div class="art-band"><img src="assets/img/hero-empire.jpg" alt="Emperor Palpatine with the Imperial fleet: TIE Fighters, a Star Destroyer and an AT-AT" width="1313" height="520"></div>
+
+<div class="sec-title"><h2><span class="en">Your seat</span><span class="fa">جایگاه شما</span></h2></div>
+<div class="seats" id="seats">
+  <button class="seatcard" type="button" data-side="reb"><img src="assets/img/mk-rebel-loyalty.png" alt=""><b>Rebel Alliance</b><span><span class="en">Stay hidden, win reputation</span><span class="fa">پنهان بمانید و Reputation جمع کنید</span></span></button>
+  <button class="seatcard" type="button" data-side="emp"><img src="assets/img/mk-imperial-loyalty.png" alt=""><b>Galactic Empire</b><span><span class="en">Find and conquer the base</span><span class="fa">پایگاه را پیدا و تسخیر کنید</span></span></button>
+  <button class="seatcard" type="button" data-side="both"><img src="assets/img/comp-rulebooks.png" alt=""><b><span class="en">Both sides</span><span class="fa">هر دو طرف</span></b><span><span class="en">Shared screen, or teaching the game</span><span class="fa">صفحهٔ مشترک یا آموزش بازی</span></span></button>
+</div>
+<div class="optrow">
+  <span><span class="en">Players</span><span class="fa">تعداد بازیکنان</span></span>
+  <div class="seg" role="group" aria-label="Players" id="optPlayers"><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div>
+  <span class="team-only"><span class="en">Your role</span><span class="fa">نقش شما</span></span>
+  <div class="seg team-only" role="group" aria-label="Role" id="optRole"><button type="button" data-v="admiral">Admiral</button><button type="button" data-v="general">General</button><button type="button" data-v="both"><span class="en">Both</span><span class="fa">هر دو</span></button></div>
+  <span><span class="en">Game</span><span class="fa">نوع بازی</span></span>
+  <div class="seg" role="group" aria-label="Game type" id="optMode"><button type="button" data-v="first"><span class="en">First game</span><span class="fa">بازی اول</span></button><button type="button" data-v="adv"><span class="en">Advanced rules</span><span class="fa">قوانین پیشرفته</span></button></div>
+</div>
+<p class="small muted" id="seatNote"></p>
+
+<div class="sec-title"><h2><span class="en">Game in progress</span><span class="fa">بازی در جریان</span></h2></div>
+<div class="statusbar" id="status"></div>
+
+<div class="sec-title"><h2><span class="en">At the table</span><span class="fa">سر میز بازی</span></h2><span><span class="en">step by step</span><span class="fa">قدم‌به‌قدم</span></span></div>
+<div class="hub three">
+  <a class="card" href="setup.html"><div class="thumb"><img src="assets/img/su8.png" alt=""></div><span class="k"><span class="en">Before you play</span><span class="fa">پیش از بازی</span></span><h3><span class="en">Setup wizard</span><span class="fa">راهنمای چیدمان</span></h3><p><span class="en">Ten steps, one screen each, with the official pictures. First game or advanced setup.</span><span class="fa">ده مرحله، هر کدام در یک صفحه، با تصاویر رسمی. برای بازی اول یا چیدمان پیشرفته.</span></p></a>
+  <a class="card" href="play.html"><div class="thumb"><img src="assets/img/mk-time.png" alt=""><img src="assets/img/mk-reputation.png" alt=""></div><span class="k"><span class="en">Every round</span><span class="fa">هر دور</span></span><h3><span class="en">Round companion</span><span class="fa">همراه دور بازی</span></h3><p><span class="en">Assignment, Command and Refresh in order, on the real time track. Tells you when to recruit and build.</span><span class="fa">Assignment، Command و Refresh به ترتیب، روی Time track واقعی. می‌گوید کِی Recruit و Build دارید.</span></p></a>
+  <a class="card" href="mission.html"><div class="thumb"><img src="assets/img/comp-missions.png" alt=""></div><span class="k"><span class="en">When a card is revealed</span><span class="fa">وقتی کارتی آشکار می‌شود</span></span><h3><span class="en">Mission helper</span><span class="fa">دستیار Mission</span></h3><p><span class="en">Attempt or resolve, opposition, dice and result.</span><span class="fa">Attempt یا Resolve، مقابله، تاس‌ها و نتیجه.</span></p></a>
+  <a class="card" href="combat.html"><div class="thumb"><img src="assets/img/comp-dice.png" alt=""></div><span class="k"><span class="en">When units meet</span><span class="fa">وقتی یگان‌ها روبه‌رو می‌شوند</span></span><h3><span class="en">Battle helper</span><span class="fa">دستیار نبرد</span></h3><p><span class="en">Enter the units; get dice, tactic cards, legal targets and the special cases.</span><span class="fa">یگان‌ها را وارد کنید؛ تاس‌ها، Tactic cardها، هدف‌های مجاز و حالت‌های خاص را بگیرید.</span></p></a>
+  <a class="card" href="galaxy.html"><div class="thumb"><img src="assets/img/comp-probes.png" alt=""></div><span class="k"><span class="en">All game long</span><span class="fa">در تمام بازی</span></span><h3><span class="en">Galaxy map</span><span class="fa">نقشهٔ کهکشان</span></h3><p><span class="en">The real board: probe tracker, loyalty and subjugation, and your build list.</span><span class="fa">صفحهٔ واقعی بازی: ردیاب Probe، Loyalty و Subjugation و فهرست ساخت شما.</span></p></a>
+  <a class="card" href="logbook.html"><div class="thumb"><img src="assets/img/comp-rulebooks.png" alt=""></div><span class="k"><span class="en">After the game</span><span class="fa">پس از بازی</span></span><h3><span class="en">Logbook</span><span class="fa">دفتر بازی</span></h3><p><span class="en">Record who won, when, where the base was and which leaders joined.</span><span class="fa">ثبت کنید چه کسی، کِی برد، پایگاه کجا بود و کدام رهبران وارد شدند.</span></p></a>
+</div>
+
+<div class="sec-title"><h2><span class="en">Learn and look up</span><span class="fa">یادگیری و مرجع</span></h2></div>
+<div class="hub">
+  <a class="card" href="rules.html"><div class="thumb"><img src="assets/img/comp-leaders.png" alt=""></div><span class="k"><span class="en">19 topics</span><span class="fa">۱۹ موضوع</span></span><h3><span class="en">Rules</span><span class="fa">قوانین</span></h3><p><span class="en">The whole rulebook by topic, with examples and the original figures.</span><span class="fa">کل دفترچه به تفکیک موضوع، با مثال‌ها و تصاویر اصلی.</span></p></a>
+  <a class="card" href="pieces.html"><div class="thumb"><img src="assets/img/comp-imp-markers.png" alt=""><img src="assets/img/res-blue-triangle.png" alt=""></div><span class="k"><span class="en">Know what you are looking at</span><span class="fa">بدانید به چه نگاه می‌کنید</span></span><h3><span class="en">Pieces and icons</span><span class="fa">قطعات و نمادها</span></h3><p><span class="en">Every icon, marker, card and token with its English name and Farsi meaning.</span><span class="fa">هر نماد، نشانگر، کارت و ژتون با نام انگلیسی و معنی فارسی.</span></p></a>
+  <a class="card" href="units.html"><div class="thumb"><img src="assets/img/comp-minis.png" alt=""></div><span class="k"><span class="en">18 unit types</span><span class="fa">۱۸ نوع یگان</span></span><h3><span class="en">Units</span><span class="fa">یگان‌ها</span></h3><p><span class="en">The real faction sheets, row by row: dice, health, transport and where each unit is built.</span><span class="fa">Faction sheetهای واقعی، ردیف به ردیف: تاس، Health، حمل و محل ساخت هر یگان.</span></p></a>
+  <a class="card" href="lookup.html"><div class="thumb"><img src="assets/img/comp-objectives.png" alt=""></div><span class="k"><span class="en">Mid-game questions</span><span class="fa">سؤال‌های وسط بازی</span></span><h3><span class="en">Rulings and glossary</span><span class="fa">احکام و واژه‌نامه</span></h3><p><span class="en">Search about 50 rulings and every game term, in English or Farsi.</span><span class="fa">در حدود ۵۰ حکم و همهٔ اصطلاحات بازی، به انگلیسی یا فارسی جست‌وجو کنید.</span></p></a>
+</div>
+
+<div class="note tip" style="margin-top:2rem"><span class="lab"><span class="en">Always at hand</span><span class="fa">همیشه در دسترس</span></span><p><span class="en">The <strong>Quick ref</strong> button at the top of every page opens the dice faces, round steps, combat steps and all unit rows without leaving what you are doing. Press <kbd>?</kbd> on a keyboard.</span><span class="fa">دکمهٔ <strong>مرجع سریع</strong> در بالای هر صفحه، روهای تاس، مراحل دور، مراحل نبرد و ردیف همهٔ یگان‌ها را بدون ترک کاری که می‌کنید باز می‌کند. روی صفحه‌کلید کلید <kbd>?</kbd> را بزنید.</span></p></div>

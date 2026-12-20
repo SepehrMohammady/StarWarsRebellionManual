@@ -1,0 +1,11 @@
+# Rebuilds ..\..\field-manual from this source folder, then syntax-checks the site's scripts.
+# Usage (PowerShell):  .\tools\rebuild.ps1
+$root = Split-Path -Parent $PSScriptRoot
+$site = Join-Path (Split-Path -Parent $root) "field-manual"
+node (Join-Path $root "build\build.mjs") ($root -replace '\\', '/') ($site -replace '\\', '/')
+$bad = 0
+Get-ChildItem (Join-Path $site "assets\*.js"), (Join-Path $site "assets\js\*.js") | ForEach-Object {
+  node --check $_.FullName
+  if (-not $?) { $bad++; "SYNTAX ERROR " + $_.Name }
+}
+"syntax errors: $bad"

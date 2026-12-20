@@ -1,0 +1,272 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>driver</title>
+<body style="margin:0">
+<iframe id="f" style="width:1200px;height:900px;border:0"></iframe>
+<script>
+/* Click-through checks for the built site. Results are written to the console as "T ..." lines. */
+var f = document.getElementById("f"), results = [], fails = 0;
+function log(ok, name, extra) { if (!ok) fails++; console.log("T " + (ok ? "PASS " : "FAIL ") + name + (extra ? " :: " + extra : "")); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function load(page) {
+  return new Promise(function (res) {
+    f.onload = function () { setTimeout(function () { res(f.contentDocument); }, 150); };
+    f.src = page + (page.indexOf("#") < 0 ? "" : "");
+  });
+}
+function q(d, s) { return d.querySelector(s); }
+function qa(d, s) { return Array.prototype.slice.call(d.querySelectorAll(s)); }
+function click(d, sel, n) { var els = typeof sel === "string" ? qa(d, sel) : [sel]; var el = els[n || 0]; if (!el) { log(false, "click target missing", String(sel)); return false; } el.click(); return true; }
+function byText(d, sel, txt) { return qa(d, sel).filter(function (e) { return e.textContent.indexOf(txt) >= 0 && e.offsetParent !== null; })[0]; }
+function text(d, sel) { var e = q(d, sel); return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; }
+function errHook(d) { f.contentWindow.onerror = function (m) { log(false, "script error", m); }; }
+
+async function run() {
+  localStorage.clear();
+  var d;
+
+  /* ---- home ---- */
+  d = await load("index.html"); errHook(d);
+  log(qa(d, ".mainnav a").length === 10, "home: 10 nav links", String(qa(d, ".mainnav a").length));
+  click(d, '.seatcard[data-side="emp"]'); await wait(60);
+  log(d.documentElement.getAttribute("data-side") === "emp", "home: seat set to Empire");
+  click(d, '#optPlayers button[data-v="4"]'); await wait(60);
+  log(d.documentElement.hasAttribute("data-team"), "home: 4 players enables team mode");
+  click(d, '#optPlayers button[data-v="2"]'); await wait(60);
+  click(d, "#qrBtn"); await wait(80);
+  log(!!q(d, ".qr") && !q(d, ".qr").hidden, "quick ref opens");
+  click(d, '.qr-tabs button[data-tab="units"]'); await wait(80);
+  log(qa(d, ".qr-units img").length === 18, "quick ref: 18 unit rows", String(qa(d, ".qr-units img").length));
+  click(d, '.qr-tabs button[data-tab="find"]'); await wait(80);
+  var inp = q(d, "#qrFind"); inp.value = "probe"; inp.dispatchEvent(new Event("input", { bubbles: true })); await wait(60);
+  log(qa(d, ".qr-term").length >= 3, "quick ref: glossary search finds probe terms", String(qa(d, ".qr-term").length));
+  click(d, "#qrClose"); await wait(60);
+  click(d, '[data-setlang="fa"]'); await wait(200);
+  log(d.documentElement.getAttribute("dir") === "rtl", "language: Farsi sets RTL");
+  log(qa(d, "bdi.t").length >= 3 && qa(d, "bdi.l").length > 20, "Farsi: English terms are marked", qa(d, "bdi.t").length + " terms, " + qa(d, "bdi.l").length + " isolated runs");
+  click(d, "bdi.t"); await wait(80);
+  log(!!q(d, "#tipPop") && !q(d, "#tipPop").hidden && text(d, "#tipPop").length > 10, "Farsi: tapping a term shows its explanation");
+  click(d, '[data-setlang="en"]'); await wait(120);
+
+  /* ---- setup ---- */
+  d = await load("setup.html"); errHook(d);
+  log(qa(d, "#suSteps button").length === 10, "setup: 10 steps");
+  for (var i = 0; i < 7; i++) { click(d, "#suNext"); await wait(40); }
+  log(text(d, ".stage-head h2").indexOf("Starting units") >= 0, "setup: step 8 reached", text(d, ".stage-head h2"));
+  log(qa(d, "input[data-place]").length === 11, "setup: 11 first-game placements", String(qa(d, "input[data-place]").length));
+  qa(d, "input[data-place]").forEach(function (c) { c.click(); }); await wait(120);
+  log(q(d, '#suSteps button[data-step="7"]').classList.contains("done"), "setup: step 8 marked done after all placements");
+  click(d, '#suMode button[data-v="adv"]'); await wait(80);
+  log(text(d, ".stage-body").indexOf("3 Rebel systems") >= 0, "setup: advanced step 8 text");
+  click(d, '#suMode button[data-v="first"]'); await wait(60);
+  click(d, '#suSteps button[data-step="8"]'); await wait(60);
+  log(qa(d, ".stage-body .sysname").length === 10, "setup: 10 safe base systems listed", String(qa(d, ".stage-body .sysname").length) + " " + qa(d, ".stage-body .sysname").map(function (e) { return e.textContent; }).join(","));
+
+  /* ---- play ---- */
+  d = await load("play.html"); errHook(d);
+  log(text(d, "#plTitle").indexOf("Round 1") >= 0 && text(d, "#plTitle").indexOf("Assignment") >= 0, "play: starts at round 1 assignment", text(d, "#plTitle"));
+  click(d, '.stage-foot [data-go="1"]'); await wait(60);
+  log(text(d, ".stage-head h2") === "Command Phase", "play: command phase", text(d, ".stage-head h2"));
+  log(qa(d, ".turn.active").length === 1 && text(d, ".turn.active h4").indexOf("Rebel") >= 0, "play: Rebel turn first", text(d, ".turn.active h4"));
+  click(d, '[data-act="done"]'); await wait(60);
+  log(text(d, ".turn.active h4").indexOf("Imperial") >= 0, "play: turn passes to Empire", text(d, ".turn.active h4"));
+  click(d, '[data-act="pass"]'); await wait(60);
+  log(text(d, ".turn.active h4").indexOf("Rebel") >= 0, "play: after Empire passes, Rebel acts", text(d, ".turn.active h4"));
+  click(d, '[data-act="done"]'); await wait(60);
+  log(text(d, ".turn.active h4").indexOf("Rebel") >= 0, "play: Empire is skipped after passing");
+  click(d, '[data-act="pass"]'); await wait(60);
+  log(!!byText(d, ".banner", "Everyone has passed"), "play: all passed banner");
+  click(d, '.banner [data-go="2"]'); await wait(60);
+  log(text(d, ".stage-head h2") === "Refresh Phase", "play: refresh phase");
+  click(d, "#plAdvance"); await wait(60);
+  log(text(d, "#plRound") === "2", "play: time marker on 2", text(d, "#plRound"));
+  log(!!byText(d, ".task", "Recruit.") && !!byText(d, ".task", "Build."), "play: space 2 gives recruit and build");
+  click(d, "#plNextRound"); await wait(60);
+  log(text(d, "#plTitle").indexOf("Round 2") >= 0 && text(d, "#plTitle").indexOf("Assignment") >= 0, "play: round 2 begins", text(d, "#plTitle"));
+  click(d, '.stage-foot [data-go="1"]'); await wait(40); click(d, '.stage-foot [data-go="2"]'); await wait(40); click(d, "#plAdvance"); await wait(60);
+  log(!!byText(d, ".task", "Recruit.") && !byText(d, ".task", "Build."), "play: space 3 gives recruit only");
+  for (var k = 0; k < 11; k++) { click(d, "#plGain"); await wait(20); }
+  log(text(d, "#plRep") === "3" && !!q(d, ".banner.win"), "play: Rebels win when reputation meets time", text(d, "#plRep"));
+  click(d, "#plUndoOver"); await wait(40);
+
+  /* ---- mission ---- */
+  d = await load("mission.html"); errHook(d);
+  log(text(d, ".verdict").length > 0, "mission: renders a verdict", text(d, ".verdict"));
+  click(d, '[data-inc="a.spe"][data-d="1"]'); await wait(40);
+  log(text(d, ".verdict") === "Success", "mission: 1 special (2) beats 0", text(d, ".verdict"));
+  click(d, '[data-inc="d.hit"][data-d="1"]'); click(d, '[data-inc="d.dir"][data-d="1"]'); await wait(40);
+  log(text(d, ".verdict") === "Failed", "mission: tie fails", text(d, ".verdict"));
+  click(d, '[data-set="opp"][data-v="no"]'); await wait(40);
+  log(text(d, ".verdict") === "Success", "mission: unopposed succeeds");
+  click(d, '[data-inc="req"][data-d="1"]'); click(d, '[data-inc="req"][data-d="1"]'); await wait(40);
+  log(text(d, ".verdict") === "Cannot be revealed", "mission: requirement above icons blocks reveal", text(d, ".verdict"));
+
+  /* ---- combat ---- */
+  d = await load("combat.html"); errHook(d); await wait(400);
+  var statImgs = qa(d, "#cbHost .ustat img");
+  log(statImgs.length === 18 && statImgs.every(function (im) { return im.complete && im.naturalWidth > 0; }), "combat: all 18 units show their printed attack and health boxes", String(statImgs.length));
+  var plus = function (name) { var b = qa(d, '[data-unit="' + name + '"][data-d="1"]')[0]; if (b) b.click(); else log(false, "combat: unit button missing", name); };
+  plus("TIE Fighter"); await wait(30); plus("Star Destroyer"); await wait(30);
+  log(text(d, ".verdict") === "No combat", "combat: one side only = no combat", text(d, ".verdict"));
+  plus("X-wing"); await wait(30); plus("Y-wing"); await wait(30);
+  log(text(d, ".verdict") === "Space battle only", "combat: space battle detected", text(d, ".verdict"));
+  var pools = qa(d, ".bsteps .poolbox").map(function (p) { return p.textContent.replace(/\s+/g, " "); });
+  log(pools.length === 2 && pools[0].indexOf("×2") >= 0, "combat: Empire rolls 2 black and 2 red", pools[0] ? pools[0].slice(0, 60) : "");
+  plus("Death Star"); await wait(40);
+  log(!!byText(d, ".alert", "No Imperial unit may retreat"), "combat: Death Star blocks retreat");
+  log(!!byText(d, ".alert", "Death Star Plans"), "combat: Death Star Plans hint");
+  click(d, "#cbClear"); await wait(40);
+  log(qa(d, "#dTargets .target").length > 0, "combat: die explorer present");
+
+  /* ---- galaxy ---- */
+  d = await load("galaxy.html"); errHook(d);
+  log(qa(d, ".hs").length === 32, "galaxy: 32 systems on the map", String(qa(d, ".hs").length));
+  click(d, '.hs[data-sys="catoneimoidia"]'); await wait(60);
+  log(text(d, ".syspanel").indexOf("SULLUST") >= 0 || text(d, ".syspanel").indexOf("Sullust") >= 0, "galaxy: Cato Neimoidia borders Sullust");
+  log(text(d, ".syspanel p").indexOf("Coruscant") < 0, "galaxy: Cato Neimoidia does not border Coruscant");
+  click(d, '#gxModes [data-mode="search"]'); await wait(60);
+  log(text(d, ".meter .v").indexOf("31") >= 0, "galaxy: 31 possible systems at start", text(d, ".meter .v"));
+  click(d, '.hs[data-sys="hoth"]'); await wait(40); click(d, '.hs[data-sys="endor"]'); await wait(40);
+  log(text(d, ".meter .v").indexOf("29") === 0, "galaxy: two probes leave 29", text(d, ".meter .v"));
+  click(d, '[data-brush="clue"]'); await wait(30); click(d, '.hs[data-sys="yavin"]'); await wait(60);
+  log(qa(d, ".console .syslist .sysitem").length === 4, "galaxy: clue at Yavin leaves Yavin + 3 neighbours", String(qa(d, ".console .syslist .sysitem").length));
+  click(d, '#gxModes [data-mode="ctrl"]'); await wait(60);
+  click(d, "#gxFirst"); await wait(60);
+  click(d, '[data-view="emp"]'); await wait(60);
+  var lines = qa(d, ".qline").map(function (l) { return l.textContent.replace(/\s+/g, " ").trim(); });
+  log(lines.length === 8, "galaxy: first-game Imperial build list has 8 units", lines.length + " :: " + lines.join(" | "));
+  click(d, '[data-view="reb"]'); await wait(60);
+  lines = qa(d, ".qline").map(function (l) { return l.textContent.replace(/\s+/g, " ").trim(); });
+  log(lines.length === 7, "galaxy: first-game Rebel build list has 7 units", lines.length + " :: " + lines.join(" | "));
+
+  /* ---- rules ---- */
+  d = await load("rules.html#combat"); errHook(d);
+  log(qa(d, ".topic.on").length === 1 && q(d, ".topic.on").id === "combat", "rules: hash shows the combat topic");
+  log(qa(d, ".topic").length === 19, "rules: 19 topics", String(qa(d, ".topic").length));
+  f.contentWindow.location.hash = "#systems"; await wait(150);
+  log(q(d, ".topic.on").id === "systems", "rules: switching topic by hash");
+  click(d, '[data-lev="rg1"]'); await wait(60);
+  log(text(d, "#lyLog").length > 5, "rules: loyalty simulator responds", text(d, "#lyLog").slice(0, 50));
+  var broken = qa(d, "img").filter(function (im) { return im.complete && im.naturalWidth === 0; }).map(function (im) { return im.getAttribute("src"); });
+  log(broken.length === 0, "rules: no broken images", broken.slice(0, 5).join(","));
+
+  /* ---- lookup ---- */
+  d = await load("lookup.html"); errHook(d);
+  var n0 = qa(d, "#qaList details").length;
+  var s = q(d, "#qaSearch"); s.value = "retreat"; s.dispatchEvent(new Event("input", { bubbles: true })); await wait(60);
+  var n1 = qa(d, "#qaList details").filter(function (x) { return !x.hidden; }).length;
+  log(n0 >= 45 && n1 > 0 && n1 < n0, "lookup: search filters rulings", n0 + " -> " + n1);
+  log(qa(d, "#glBody tr").length > 130, "lookup: glossary rows", String(qa(d, "#glBody tr").length));
+
+  /* ---- units / pieces ---- */
+  d = await load("units.html"); errHook(d);
+  log(qa(d, "#unGrid .unit").length === 9, "units: opens on my side (Empire, 9 units)", String(qa(d, "#unGrid .unit").length));
+  click(d, '#unF button[data-v="all"]'); await wait(60);
+  log(qa(d, "#unGrid .unit").length === 18, "units: 18 unit cards", String(qa(d, "#unGrid .unit").length));
+  click(d, '#unF button[data-v="reb"]'); await wait(60);
+  log(qa(d, "#unGrid .unit").length === 9, "units: Rebel filter shows 9");
+  d = await load("pieces.html"); errHook(d);
+  log(qa(d, ".symcard").length > 50, "pieces: symbol cards", String(qa(d, ".symcard").length));
+  broken = qa(d, "img").filter(function (im) { return im.complete && im.naturalWidth === 0; }).map(function (im) { return im.getAttribute("src"); });
+  log(broken.length === 0, "pieces: no broken images", broken.slice(0, 5).join(","));
+
+  /* ---- logbook ---- */
+  d = await load("logbook.html"); errHook(d);
+  click(d, "#lgNew"); await wait(60);
+  log(!!q(d, "#lgForm .stage"), "logbook: form opens");
+  click(d, '[data-win="reb"]'); await wait(40);
+  click(d, "#lgSave"); await wait(60);
+  log(qa(d, "#lgList .game").length === 1, "logbook: entry saved and listed");
+  click(d, "[data-askdel]"); await wait(40); click(d, "[data-del]"); await wait(40);
+  log(qa(d, "#lgList .game").length === 0, "logbook: entry deleted after confirmation");
+
+  /* ---- reported issues: black dice styled as buttons, Farsi top-bar overlap, small map markers ---- */
+  var dieOk = function (el) { var cs = f.contentWindow.getComputedStyle(el), r = el.getBoundingClientRect(); return cs.cursor !== "pointer" && Math.abs(r.width - r.height) < 1.5 && r.width > 10; };
+  d = await load("index.html"); errHook(d);
+  click(d, "#qrBtn"); await wait(80);
+  click(d, '.qr-tabs button[data-tab="dice"]'); await wait(80);
+  var qd = qa(d, ".qr .die");
+  log(qd.length === 8 && qd.every(dieOk), "quick ref: dice are square and not clickable", qd.map(function (e) { var r = e.getBoundingClientRect(); return Math.round(r.width) + "x" + Math.round(r.height) + " " + f.contentWindow.getComputedStyle(e).cursor; }).slice(0, 2).join(", "));
+  click(d, "#qrClose"); await wait(40);
+  d = await load("pieces.html"); errHook(d);
+  qd = qa(d, "#dice .die");
+  log(qd.length === 8 && qd.every(dieOk), "pieces: dice are square and not clickable", String(qd.length));
+  localStorage.setItem("swr.lang", "fa");
+  var widths = [1440, 1280, 1200, 1140];
+  for (var wi = 0; wi < widths.length; wi++) {
+    f.style.width = widths[wi] + "px";
+    d = await load("galaxy.html"); await wait(300);
+    var navEl = q(d, ".mainnav"), bar = q(d, ".topbar"), shown = navEl.offsetParent !== null;
+    var fits = !shown || navEl.scrollWidth <= navEl.clientWidth + 1;
+    var lastLink = qa(d, ".mainnav a").pop(), tools = q(d, ".tb-tools");
+    var apart = !shown || lastLink.getBoundingClientRect().left >= tools.getBoundingClientRect().right - 1;
+    log(fits && apart, "Farsi top bar at " + widths[wi] + "px: no link is cut off or covered", (shown ? "links shown" : "folded into menu") + ", scroll " + navEl.scrollWidth + "/" + navEl.clientWidth);
+  }
+  f.style.width = "1200px";
+  localStorage.setItem("swr.lang", "en");
+  d = await load("galaxy.html"); errHook(d);
+  click(d, '#gxModes [data-mode="ctrl"]'); await wait(60); click(d, "#gxFirst"); await wait(120);
+  var mapW = q(d, "#gxMap").getBoundingClientRect().width, loy = qa(d, ".mpin.reb img, .mpin.imp img");
+  var minW = Math.min.apply(null, loy.map(function (p) { return p.getBoundingClientRect().width; }));
+  log(loy.length === 6 && minW >= mapW * 0.05, "galaxy: loyalty markers are large (at least 5% of the map width)", loy.length + " markers, smallest " + Math.round(minW) + "px of " + Math.round(mapW) + "px");
+  var glow = f.contentWindow.getComputedStyle(q(d, ".mpin.reb img")).filter;
+  log(/drop-shadow/.test(glow), "galaxy: markers have a glow outline");
+
+  /* ---- shell: zoom, theme, menu ---- */
+  d = await load("units.html"); errHook(d);
+  click(d, "img.zoomable"); await wait(60);
+  log(!!q(d, ".lightbox"), "zoom: a faction sheet opens enlarged");
+  if (q(d, ".lightbox")) q(d, ".lightbox").click(); await wait(40);
+  log(!q(d, ".lightbox"), "zoom: closes again");
+  var themeBefore = d.documentElement.getAttribute("data-theme");
+  click(d, "#themeBtn"); await wait(40);
+  var themeAfter = d.documentElement.getAttribute("data-theme");
+  log(!!themeAfter && themeAfter !== themeBefore, "theme button switches light / dark", themeBefore + " -> " + themeAfter);
+  click(d, "#menuBtn"); await wait(40);
+  log(!q(d, "#sheet").hidden && qa(d, "#sheet a").length === 10, "menu sheet opens with 10 links");
+  click(d, "#menuBtn"); await wait(40);
+  d = await load("rules.html#team"); errHook(d);
+  broken = qa(d, ".topic.on img").filter(function (im) { return im.complete && im.naturalWidth === 0; }).map(function (im) { return im.getAttribute("src"); });
+  log(!!q(d, '.topic.on img[src$="sheet-imperial-team.jpg"]') && broken.length === 0, "rules: team topic shows the team-game sheet", broken.join(","));
+
+  /* ---- team game turn order ---- */
+  localStorage.setItem("swr.profile", JSON.stringify({ side: "both", players: 4, role: "both", mode: "first" }));
+  localStorage.removeItem("swr.game");
+  d = await load("play.html"); errHook(d);
+  click(d, '.stage-foot [data-go="1"]'); await wait(60);
+  log(qa(d, ".turn").length === 4, "team game: four turn slots", String(qa(d, ".turn").length));
+  log(text(d, ".turn.active h4").indexOf("initiative 1") >= 0, "team game: initiative 1 acts first", text(d, ".turn.active h4"));
+  click(d, '[data-act="done"]'); await wait(40);
+  log(text(d, ".turn.active h4").indexOf("Admiral") >= 0, "team game: Imperial Admiral (2) acts second", text(d, ".turn.active h4"));
+  click(d, '[data-act="done"]'); await wait(40);
+  log(text(d, ".turn.active h4").indexOf("General") >= 0, "team game: Imperial General (3) acts third", text(d, ".turn.active h4"));
+  click(d, '[data-act="done"]'); await wait(40);
+  log(text(d, ".turn.active h4").indexOf("initiative 4") >= 0, "team game: initiative 4 acts last", text(d, ".turn.active h4"));
+  localStorage.setItem("swr.profile", JSON.stringify({ side: "emp", players: 2, role: "both", mode: "first" }));
+  localStorage.removeItem("swr.game");
+
+  /* ---- Farsi mode on the dynamic tools ---- */
+  localStorage.setItem("swr.lang", "fa");
+  var pages = ["play.html", "setup.html", "mission.html", "combat.html", "galaxy.html", "units.html", "pieces.html", "logbook.html", "rules.html", "lookup.html"];
+  for (var pi = 0; pi < pages.length; pi++) {
+    d = await load(pages[pi]); errHook(d); await wait(250);
+    var main = q(d, "main");
+    var bare = 0, tw = d.createTreeWalker(main, NodeFilter.SHOW_TEXT, null), nd;
+    while ((nd = tw.nextNode())) {
+      var pe = nd.parentElement;
+      if (!pe || pe.closest("bdi,script,style,select,option,textarea,.en,.ltr,code,kbd,svg") || pe.offsetParent === null) continue;
+      if (/[A-Za-z]{3,}/.test(nd.nodeValue)) bare++;
+    }
+    log(d.documentElement.dir === "rtl" && bare === 0, "Farsi " + pages[pi] + ": every visible English run is isolated", "bare runs: " + bare);
+    log(main.scrollWidth <= main.clientWidth + 2, "Farsi " + pages[pi] + ": no sideways overflow in main", main.scrollWidth + " > " + main.clientWidth);
+  }
+  d = await load("galaxy.html"); await wait(200);
+  click(d, '.hs[data-sys="naboo"]'); await wait(250);
+  log(qa(d, ".syspanel bdi.t").length > 0, "Farsi galaxy: glossary terms linked in the system panel", String(qa(d, ".syspanel bdi.t").length));
+  localStorage.setItem("swr.lang", "en");
+
+  console.log("T DONE fails=" + fails);
+}
+run().catch(function (e) { console.log("T FAIL driver crashed :: " + (e && e.stack ? e.stack : e)); console.log("T DONE fails=crash"); });
+</script>
+</body>

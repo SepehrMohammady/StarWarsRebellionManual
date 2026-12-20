@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Logbook · Rebellion Field Manual</title>
+<meta name="description" content="Bilingual (English / Farsi) play aid for the Star Wars: Rebellion board game.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<script>(function(){try{var r=document.documentElement;r.classList.add("js");var l=localStorage.getItem("swr.lang");if(l==="fa"){r.setAttribute("data-lang","fa");r.setAttribute("dir","rtl");r.setAttribute("lang","fa")}var t=localStorage.getItem("swr.theme");if(t==="dark"||t==="light")r.setAttribute("data-theme",t)}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body id="top">
+<script src="assets/icons.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<main class="page " id="main">
+<div class="page-head">
+  <div class="eyebrow"><span class="en">After the game</span><span class="fa">پس از بازی</span></div>
+  <h1><span class="en">Logbook</span><span class="fa">دفتر بازی</span></h1>
+  <p class="lede"><span class="en">The same sheet as your paper logbook: who played, who won and when, how the galaxy looked at the end, and which leaders joined. Entries are kept in this browser.</span><span class="fa">همان برگهٔ دفتر کاغذی شما: چه کسانی بازی کردند، چه کسی و کِی برد، کهکشان در پایان چه وضعی داشت و کدام رهبران وارد شدند. نوشته‌ها در همین مرورگر نگه داشته می‌شوند.</span></p>
+  <div class="row" style="margin-top:.9rem">
+    <button class="button primary" type="button" id="lgNew"><span class="en">New entry</span><span class="fa">ثبت بازی جدید</span></button>
+    <button class="button" type="button" id="lgExport"><span class="en">Save all to a file</span><span class="fa">ذخیرهٔ همه در یک فایل</span></button>
+    <label class="button" for="lgImport" tabindex="0"><span class="en">Load from a file</span><span class="fa">بارگذاری از فایل</span></label>
+    <input type="file" id="lgImport" accept="application/json,.json" hidden>
+  </div>
+</div>
+<div id="lgForm"></div>
+<div class="sec-title"><h2><span class="en">Recorded games</span><span class="fa">بازی‌های ثبت‌شده</span></h2><span id="lgCount"></span></div>
+<div class="games" id="lgList"></div>
+</main>
+<script src="assets/js/logbook.js"></script>
+</body>
+</html>

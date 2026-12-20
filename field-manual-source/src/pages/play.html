@@ -1,0 +1,32 @@
+<!--{"title":"Round companion","scripts":["play"]}-->
+<div class="page-head">
+  <div class="eyebrow"><span class="en">Every round</span><span class="fa">هر دور</span></div>
+  <h1><span class="en">Round companion</span><span class="fa">همراه دور بازی</span></h1>
+  <p class="lede"><span class="en">Follow the three phases in order. The track below is the one printed on your board; keep its markers in step with the table.</span><span class="fa">سه فاز را به ترتیب دنبال کنید. مسیر زیر همان است که روی صفحهٔ بازی چاپ شده؛ نشانگرهایش را با میز هماهنگ نگه دارید.</span></p>
+</div>
+
+<div class="console" style="margin-top:0">
+  <div class="console-title"><span class="console-kind"><span class="en">Time track</span><span class="fa">Time track</span></span><h4 id="plTitle"></h4></div>
+  <div class="ttrack-wrap"><div class="ttrack" id="plTrack"><img src="assets/img/track.jpg" alt="Time track" width="1201" height="289"></div></div>
+  <div class="meter">
+    <div><div class="l"><span class="en">Time marker</span><span class="fa">Time marker</span></div><div class="v"><img class="mk" src="assets/img/mk-time.png" alt=""><span class="stepper"><button type="button" data-adj="round" data-d="-1" aria-label="minus">−</button><output id="plRound">1</output><button type="button" data-adj="round" data-d="1" aria-label="plus">+</button></span></div></div>
+    <div><div class="l"><span class="en">Reputation marker</span><span class="fa">Reputation marker</span></div><div class="v"><img class="mk" src="assets/img/mk-reputation.png" alt=""><span class="stepper"><button type="button" data-adj="rep" data-d="-1" aria-label="minus">−</button><output id="plRep">14</output><button type="button" data-adj="rep" data-d="1" aria-label="plus">+</button></span></div></div>
+    <div><div class="l"><span class="en">Spaces between them</span><span class="fa">فاصلهٔ دو نشانگر</span></div><div class="v" id="plGap">13</div></div>
+  </div>
+  <div class="row">
+    <button class="button" type="button" id="plGain"><img class="mk sm" src="assets/img/mk-reputation.png" alt=""><span class="en">Rebels gain 1 reputation</span><span class="fa">شورشیان ۱ Reputation می‌گیرند</span></button>
+    <button class="button" type="button" id="plLose"><span class="en">Rebels lose 1 reputation</span><span class="fa">شورشیان ۱ Reputation از دست می‌دهند</span></button>
+    <span class="grow"></span>
+    <button class="button" type="button" id="plEmpWin"><img class="mk sm" src="assets/img/mk-imperial-loyalty.png" alt=""><span class="en">Empire conquered the base</span><span class="fa">امپراتوری پایگاه را تسخیر کرد</span></button>
+  </div>
+  <p class="small muted" id="plNext" style="margin-top:.7rem"></p>
+</div>
+
+<div id="plOver"></div>
+
+<div class="phases" role="tablist" id="plPhases">
+  <button type="button" role="tab" data-phase="0"><span class="pn">PHASE 1</span><b>Assignment<small class="fa">فاز تخصیص</small></b></button>
+  <button type="button" role="tab" data-phase="1"><span class="pn">PHASE 2</span><b>Command<small class="fa">فاز فرمان</small></b></button>
+  <button type="button" role="tab" data-phase="2"><span class="pn">PHASE 3</span><b>Refresh<small class="fa">فاز تجدید</small></b></button>
+</div>
+<section class="stage" id="plStage" aria-live="polite"></section>

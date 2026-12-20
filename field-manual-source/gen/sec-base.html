@@ -1,0 +1,57 @@
+<p class="en">The base's real system is the probe card hidden under the board's <strong>Location</strong> space. Separately, the board has a <strong>“Rebel Base” space</strong> where Rebel units at the base actually stand. When a rule says “Rebel Base space” it means that board space, not the hidden system. The space is not a system, but units can be built from its resource icons and deployed to it as if it were one. Missions can't be attempted there unless the card says so.</p>
+      <p class="fa">منظومهٔ واقعی پایگاه، <bdi class="t" data-k="Probe card">Probe card</bdi>ی است که زیر خانهٔ <strong>Location</strong> صفحه پنهان شده. جدا از آن، صفحه یک <strong><bdi class="t" data-k="Rebel Base space">Rebel Base space</bdi></strong> دارد که یگان‌های شورشی مستقر در پایگاه واقعاً آنجا می‌ایستند. وقتی قانونی می‌گوید «<bdi class="t" data-k="Rebel Base space">Rebel Base space</bdi>»، منظور همین خانهٔ صفحه است نه منظومهٔ مخفی. این خانه منظومه نیست، اما می‌توان از نمادهای منبعش ساخت و در آن مستقر کرد، انگار منظومه است. مأموریت‌ها آنجا تلاش نمی‌شوند مگر کارت بگوید.</p>
+
+      <h3><span class="en">Moving to and from the hidden base</span><span class="fa">رفت‌وآمد به پایگاه پنهان</span></h3>
+      <ul class="en">
+        <li>Rebel units in the Rebel Base space can move to the base's system or any system <strong>adjacent</strong> to it (activate that system as usual).</li>
+        <li>To move units <em>into</em> the base, the Rebel player activates the Rebel Base space and brings units from the base's system or an adjacent one.</li>
+        <li>So every move in or out tells the Empire “the base is in or next to this system”.</li>
+        <li>A leader in the Rebel Base space stops units leaving the space (but not units in the base's system).</li>
+        <li>A few missions move units between the base and any system, ignoring adjacency, without giving anything away.</li>
+      </ul>
+      <ul class="fa">
+        <li>یگان‌های شورشی در <bdi class="t" data-k="Rebel Base space">Rebel Base space</bdi> می‌توانند به منظومهٔ پایگاه یا هر منظومهٔ <strong>مجاور</strong> آن بروند (با فعال‌سازی معمول آن منظومه).</li>
+        <li>برای آوردن یگان <em>به</em> پایگاه، بازیکن شورشی <bdi class="t" data-k="Rebel Base space">Rebel Base space</bdi> را فعال می‌کند و یگان‌ها را از منظومهٔ پایگاه یا یک منظومهٔ مجاور آن می‌آورد.</li>
+        <li>پس هر رفت‌وآمد به امپراتوری می‌گوید «پایگاه در این منظومه یا کنار آن است».</li>
+        <li>رهبری که در <bdi class="t" data-k="Rebel Base space">Rebel Base space</bdi> است مانع خروج یگان‌ها از آن خانه می‌شود (اما نه یگان‌های داخل منظومهٔ پایگاه).</li>
+        <li>چند مأموریت یگان‌ها را بدون توجه به مجاورت و بدون لو دادن اطلاعات بین پایگاه و هر منظومه‌ای جابه‌جا می‌کنند.</li>
+      </ul>
+
+      <div class="console" id="baseTool">
+        <div class="console-title"><span class="console-kind"><span class="en">Interactive</span><span class="fa">تعاملی</span></span><h4><span class="en">Base adjacency map</span><span class="fa">نقشهٔ مجاورت پایگاه</span></h4></div>
+        <p class="small muted"><span class="en">A made-up mini galaxy (not the real board). Tap a system to hide the base there.</span><span class="fa">یک کهکشان کوچک خیالی (نه صفحهٔ واقعی). روی یک منظومه بزنید تا پایگاه آنجا پنهان شود.</span></p>
+        <div class="map-wrap"><svg class="basemap" id="baseMap" viewBox="0 0 620 330" role="group" aria-label="Mini galaxy"></svg></div>
+        <div class="toolbar">
+          <button class="btn" type="button" id="bReveal"><span class="en">Imperial ground units enter the base system</span><span class="fa">یگان زمینی امپراتوری وارد منظومهٔ پایگاه می‌شود</span></button>
+          <button class="btn ghost" type="button" id="bHide"><span class="en">Hide base again</span><span class="fa">پنهان کردن دوباره</span></button>
+        </div>
+        <div class="log" id="bLog" aria-live="polite"></div>
+      </div>
+
+      <h3><span class="en">Revealing the base</span><span class="fa">آشکار شدن پایگاه</span></h3>
+      <ol class="steps">
+        <li><div><span class="en">The base is revealed <strong>immediately</strong> if the Empire ever has <strong>loyalty or ground units</strong> in its system. When Imperial ground units move in, the reveal happens after all movement and before combat.</span><span class="fa">پایگاه <strong>بلافاصله</strong> آشکار می‌شود اگر امپراتوری در منظومه‌اش <strong><bdi class="t" data-k="Loyalty">Loyalty</bdi> یا یگان زمینی</strong> داشته باشد. وقتی یگان زمینی امپراتوری وارد می‌شود، آشکارسازی پس از پایان حرکت و پیش از نبرد است.</span></div></li>
+        <li><div><span class="en">Imperial ships alone reveal nothing, and the Rebel player says nothing about whether the base is there.</span><span class="fa">ناوهای امپراتوری به تنهایی چیزی را آشکار نمی‌کنند و بازیکن شورشی دربارهٔ بودن یا نبودن پایگاه چیزی نمی‌گوید.</span></div></li>
+        <li><div><span class="en">The Rebel player may also reveal the base voluntarily during any of his Command Phase turns.</span><span class="fa">بازیکن شورشی هم می‌تواند در هر یک از نوبت‌هایش در <bdi class="t" data-k="Command Phase">Command Phase</bdi>، داوطلبانه پایگاه را آشکار کند.</span></div></li>
+        <li><div><span class="en"><strong>How:</strong> flip the Location probe card faceup onto the Rebel Base space and move every unit and leader from the Rebel Base space into that system.</span><span class="fa"><strong>روش:</strong> <bdi class="t" data-k="Probe card">Probe card</bdi> Location را رو کنید و روی <bdi class="t" data-k="Rebel Base space">Rebel Base space</bdi> بگذارید و همهٔ یگان‌ها و رهبران <bdi class="t" data-k="Rebel Base space">Rebel Base space</bdi> را به آن منظومه ببرید.</span></div></li>
+      </ol>
+      <div class="g2">
+        <div class="tile"><h4><span class="en">While revealed</span><span class="fa">در حالت آشکار</span></h4>
+          <ul class="small en"><li>Nothing can move to or be deployed in the Rebel Base space; things that would be <em>placed</em> there go to the base's system.</li><li>Its resource icons still build, unless an Imperial unit or Imperial loyalty is in the base's system.</li><li>Cards that refer to the Rebel Base space apply to the base's system (e.g. “Gather Intel” counts Rebel units there).</li><li>The Empire wins the moment its units are in that system with no Rebel units.</li></ul>
+          <ul class="small fa"><li>هیچ چیز به <bdi class="t" data-k="Rebel Base space">Rebel Base space</bdi> منتقل یا در آن مستقر نمی‌شود؛ چیزهایی که قرار است آنجا <em>گذاشته</em> شوند به منظومهٔ پایگاه می‌روند.</li><li><bdi class="t" data-k="Resource icon">Resource icons</bdi> آن همچنان می‌سازند، مگر یگان یا <bdi class="t" data-k="Loyalty">Imperial loyalty</bdi> در منظومهٔ پایگاه باشد.</li><li>کارت‌هایی که به <bdi class="t" data-k="Rebel Base space">Rebel Base space</bdi> اشاره دارند روی منظومهٔ پایگاه اعمال می‌شوند (مثلاً «Gather Intel» یگان‌های شورشی آنجا را می‌شمارد).</li><li>امپراتوری لحظه‌ای برنده است که یگان‌هایش در آن منظومه باشند و یگان شورشی نباشد.</li></ul>
+        </div>
+        <div class="tile"><h4><span class="en">Probe cards</span><span class="fa"><bdi class="t" data-k="Probe card">Probe cards</bdi></span></h4>
+          <ul class="small en"><li>One card per system except Coruscant.</li><li>Each Refresh Phase the Empire draws 2 and keeps them secret. Every probe card in the Empire's hand is a system where the base is <strong>not</strong>.</li><li>The Imperial “Long Range Probe” mission does not reveal the base.</li></ul>
+          <ul class="small fa"><li>برای هر منظومه به‌جز <bdi class="t" data-k="Coruscant">Coruscant</bdi> یک کارت.</li><li>در هر <bdi class="t" data-k="Refresh Phase">Refresh Phase</bdi> امپراتوری ۲ کارت می‌کشد و مخفی نگه می‌دارد. هر <bdi class="t" data-k="Probe card">Probe card</bdi> در دست امپراتوری منظومه‌ای است که پایگاه آنجا <strong>نیست</strong>.</li><li>مأموریت امپراتوری «Long Range Probe» پایگاه را آشکار نمی‌کند.</li></ul>
+        </div>
+      </div>
+
+      <h3><span class="en">Establishing a new base</span><span class="fa">ایجاد پایگاه جدید</span></h3>
+      <p class="en">The Rebel mission <strong>Rapid Mobilization</strong> is resolved at the <strong>end of the Command Phase</strong>, just before the Refresh Phase; no decisions are made until then.</p>
+      <ol class="steps">
+        <li><div class="en">Draw the top 4 probe cards. You may choose one as the new base, but not a system with Imperial loyalty, Imperial units or a destroyed marker. You may also decline.</div><div class="fa">۴ کارت بالای <bdi class="t" data-k="Probe deck">Probe deck</bdi> را بکشید. می‌توانید یکی را پایگاه جدید کنید، اما نه منظومه‌ای با <bdi class="t" data-k="Loyalty">Imperial loyalty</bdi>، یگان امپراتوری یا <bdi class="t" data-k="Destroyed system marker">Destroyed system marker</bdi>. می‌توانید هم صرف‌نظر کنید.</div></li>
+        <li><div class="en">If you move: reveal the old base's card, move everything from the Rebel Base space to the old base's system, and give the old card to the Empire.</div><div class="fa">اگر جابه‌جا می‌شوید: کارت پایگاه قدیم را رو کنید، همه‌چیز را از <bdi class="t" data-k="Rebel Base space">Rebel Base space</bdi> به منظومهٔ پایگاه قدیم ببرید و کارت قدیم را به امپراتوری بدهید.</div></li>
+        <li><div class="en">Put the new card facedown under Location. Shuffle the unchosen cards (or all four if you declined) and put them at the bottom of the probe deck.</div><div class="fa">کارت جدید را رو به پایین زیر Location بگذارید. کارت‌های انتخاب‌نشده (یا هر چهار کارت اگر صرف‌نظر کردید) را بُر بزنید و زیر <bdi class="t" data-k="Probe deck">Probe deck</bdi> بگذارید.</div></li>
+        <li><div class="en">The new base starts empty until you move or deploy units there. It also works after the old base was revealed (the leaders resolving it are then in the revealed base's system).</div><div class="fa">پایگاه جدید خالی شروع می‌شود تا یگانی به آن ببرید یا مستقر کنید. پس از آشکار شدن پایگاه قدیم هم کار می‌کند (رهبران اجراکننده در آن صورت در منظومهٔ پایگاه آشکارشده‌اند).</div></li>
+      </ol>
+      <p class="fa">مأموریت شورشی <strong>Rapid Mobilization</strong> در <strong>پایان <bdi class="t" data-k="Command Phase">Command Phase</bdi></strong>، درست پیش از <bdi class="t" data-k="Refresh Phase">Refresh Phase</bdi> اجرا می‌شود و تا آن موقع هیچ تصمیمی گرفته نمی‌شود.</p>

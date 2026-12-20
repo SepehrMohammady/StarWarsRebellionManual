@@ -1,0 +1,100 @@
+<div class="toolbar">
+        <div class="seg" role="group" aria-label="Setup mode">
+          <button type="button" data-setupmode="first" aria-pressed="true"><span class="en">First game</span><span class="fa">بازی اول</span></button>
+          <button type="button" data-setupmode="adv" aria-pressed="false"><span class="en">Advanced / later games</span><span class="fa">پیشرفته / بازی‌های بعدی</span></button>
+        </div>
+        <div class="progress" aria-hidden="true"><i id="setupBar"></i></div>
+        <span class="small muted num" id="setupCount">0/10</span>
+        <button class="btn-light" type="button" id="setupReset"><span class="en">Clear ticks</span><span class="fa">پاک کردن تیک‌ها</span></button>
+      </div>
+
+      <ol class="setup-list" id="setupList">
+        <li class="setup-step">
+          <label class="chk"><input type="checkbox" id="su1"><span><span class="en">1 · Choose factions and gather components</span><span class="fa">۱ · انتخاب جناح و جمع‌کردن اجزا</span></span></label>
+          <div class="detail"><p class="en">Decide who plays the Empire and who plays the Rebels (choose randomly if you can't agree). Each player takes their faction's miniatures, leaders, loyalty markers, faction sheet, mission cards and action cards.</p><p class="fa">تعیین کنید چه کسی امپراتوری و چه کسی شورشیان را بازی می‌کند (اگر توافق نشد، تصادفی). هر بازیکن مینیاتورها، رهبران، <bdi class="t" data-k="Loyalty marker">Loyalty markers</bdi>، <bdi class="t" data-k="Faction sheet">Faction sheet</bdi>، <bdi class="t" data-k="Mission card">Mission cards</bdi> و <bdi class="t" data-k="Action card">Action cards</bdi> جناح خود را برمی‌دارد.</p></div>
+        </li>
+        <li class="setup-step">
+          <label class="chk"><input type="checkbox" id="su2"><span><span class="en">2 · Place starting leaders</span><span class="fa">۲ · گذاشتن رهبران آغازین</span></span></label>
+          <div class="detail"><p class="en">Each player puts their <strong>four leaders without a recruit icon</strong> in the Leader Pool on their faction sheet. Leaders with a recruit icon wait beside the board until they are recruited.</p><p class="fa">هر بازیکن <strong>چهار رهبری را که <bdi class="t" data-k="Recruit icon">Recruit icon</bdi> ندارند</strong> در <bdi class="t" data-k="Leader Pool">Leader Pool</bdi> برگهٔ جناحش می‌گذارد. رهبرانِ دارای <bdi class="t" data-k="Recruit icon">Recruit icon</bdi> کنار صفحه می‌مانند تا <bdi class="t" data-k="Recruit">Recruit</bdi> شوند.</p></div>
+        </li>
+        <li class="setup-step">
+          <label class="chk"><input type="checkbox" id="su3"><span><span class="en">3 · Board and time track</span><span class="fa">۳ · صفحه و <bdi class="t" data-k="Time track">Time track</bdi></span></span></label>
+          <div class="detail"><p class="en">Put the two board halves together. Time marker on space <strong>1</strong>, reputation marker on space <strong>14</strong>.</p><p class="fa">دو نیمهٔ صفحه را کنار هم بگذارید. <bdi class="t" data-k="Time marker">Time marker</bdi> روی خانهٔ <strong>۱</strong> و <bdi class="t" data-k="Reputation marker">Reputation marker</bdi> روی خانهٔ <strong>۱۴</strong>.</p></div>
+        </li>
+        <li class="setup-step">
+          <label class="chk"><input type="checkbox" id="su4"><span><span class="en">4 · Objective deck</span><span class="fa">۴ · <bdi class="t" data-k="Objective deck">Objective deck</bdi></span></span></label>
+          <div class="detail"><p class="en">Sort objectives by the number on the back (I, II, III) and shuffle each pile. Stack them on the Objectives space: III on the bottom, then II, then I on top. The Rebel player draws 1 objective and keeps it secret.</p><p class="fa"><bdi class="t" data-k="Objective card">Objective cards</bdi> را بر اساس عدد پشتشان (I، II، III) جدا کنید و هر دسته را بُر بزنید. روی خانهٔ Objectives بچینید: III زیر، سپس II، و I رو. بازیکن شورشی ۱ <bdi class="t" data-k="Objective card">Objective card</bdi> می‌کشد و مخفی نگه می‌دارد.</p></div>
+        </li>
+        <li class="setup-step">
+          <label class="chk"><input type="checkbox" id="su5"><span><span class="en">5 · Action decks</span><span class="fa">۵ · <bdi class="t" data-k="Action deck">Action deck</bdi></span></span></label>
+          <div class="detail">
+            <p class="en">Each player shuffles their action cards <strong>that have a recruit icon</strong> into an action deck, placed facedown by the “Action Deck” side of the faction sheet.</p><p class="fa">هر بازیکن آن دسته از <bdi class="t" data-k="Action card">Action cards</bdi> را که <strong><bdi class="t" data-k="Recruit icon">Recruit icon</bdi></strong> را بُر می‌زند و به‌صورت رو به پایین کنار ضلع «Action Deck» <bdi class="t" data-k="Faction sheet">Faction sheet</bdi> می‌گذارد.</p>
+            <p class="mode-first en">First game: cards <em>without</em> a recruit icon go back in the box.</p><p class="mode-first fa">بازی اول: کارت‌های <em>بدون</em> <bdi class="t" data-k="Recruit icon">Recruit icon</bdi> به جعبه برمی‌گردند.</p>
+            <p class="mode-adv en">Advanced: cards without a recruit icon are the starting action cards; you deal them in step 8.</p><p class="mode-adv fa">پیشرفته: کارت‌های بدون <bdi class="t" data-k="Recruit icon">Recruit icon</bdi> <bdi class="t" data-k="Action card">Action cards</bdi> آغازین‌اند و در مرحلهٔ ۸ پخش می‌شوند.</p>
+          </div>
+        </li>
+        <li class="setup-step">
+          <label class="chk"><input type="checkbox" id="su6"><span><span class="en">6 · Tactic decks, markers and dice</span><span class="fa">۶ · <bdi class="t" data-k="Tactic card">Tactic decks</bdi>، نشانگرها و تاس‌ها</span></span></label>
+          <div class="detail"><p class="en">Shuffle the space and ground tactic decks separately and put them within reach. Put all other markers and the dice nearby.</p><p class="fa"><bdi class="t" data-k="Tactic card">Tactic deck</bdi> فضایی و زمینی را جداگانه بُر بزنید و در دسترس بگذارید. بقیهٔ نشانگرها و تاس‌ها را هم نزدیک بگذارید.</p></div>
+        </li>
+        <li class="setup-step">
+          <label class="chk"><input type="checkbox" id="su7"><span><span class="en">7 · Mission cards</span><span class="fa">۷ · <bdi class="t" data-k="Mission card">Mission cards</bdi></span></span></label>
+          <div class="detail">
+            <ul class="en"><li><strong>Starting missions</strong> (curved arrow at the bottom): each player sets aside their 4.</li><li><strong>Projects</strong> (white star in the bottom-right corner): the Imperial player shuffles them and puts them on the Projects space.</li><li><strong>The rest</strong>: each player shuffles them into a facedown mission deck by the “Mission Deck” side of the faction sheet.</li></ul>
+            <ul class="fa"><li><strong><bdi class="t" data-k="Starting mission">starting missions</bdi></strong> (فلش خمیده در پایین کارت): هر بازیکن ۴ کارتش را کنار می‌گذارد.</li><li><strong><bdi class="t" data-k="Project">Projects</bdi></strong> (white star؛ ستارهٔ سفید در گوشهٔ پایین‌راست): بازیکن امپراتوری آن‌ها را بُر می‌زند و روی خانهٔ Projects می‌گذارد.</li><li><strong>بقیه</strong>: هر بازیکن آن‌ها را بُر می‌زند و به‌صورت <bdi class="t" data-k="Mission deck">Mission deck</bdi> رو به پایین کنار ضلع «Mission Deck» <bdi class="t" data-k="Faction sheet">Faction sheet</bdi> می‌گذارد.</li></ul>
+          </div>
+        </li>
+        <li class="setup-step">
+          <label class="chk"><input type="checkbox" id="su8"><span><span class="en">8 · Starting units and loyalty</span><span class="fa">۸ · یگان‌ها و <bdi class="t" data-k="Loyalty">Loyalty</bdi> آغازین</span></span></label>
+          <div class="detail">
+            <div class="mode-first">
+              <p class="en">First game: use this fixed layout.</p><p class="fa">بازی اول: از این چیدمان ثابت استفاده کنید.</p>
+              <div class="tbl"><table>
+                <thead><tr><th><span class="en">Where</span><span class="fa">کجا</span></th><th><span class="en">Place</span><span class="fa">چه بگذارید</span></th></tr></thead>
+                <tbody>
+                  <tr><td><span class="tag both"><span class="en">Probe deck</span><span class="fa"><bdi class="t" data-k="Probe deck">Probe deck</bdi></span></span></td><td><span class="en">Remove Corellia, Mandalore, Saleucami, Sullust and Mustafar, then shuffle.</span><span class="fa">کارت‌های Corellia، Mandalore، Saleucami، Sullust و Mustafar را خارج کنید و بُر بزنید.</span></td></tr>
+                  <tr><td><span class="tag reb">Kashyyyk</span></td><td><span class="en">1 Rebel loyalty</span><span class="fa">۱ <bdi class="t" data-k="Loyalty">Rebel loyalty</bdi></span></td></tr>
+                  <tr><td><span class="tag reb">Bothawui</span></td><td><span class="en">1 Corellian Corvette, 1 Rebel Transport, 1 X-wing, 1 Y-wing, 3 Rebel Troopers, 1 Airspeeder, 1 Rebel loyalty</span><span class="fa">۱ <bdi class="t" data-k="Corellian Corvette">Corellian Corvette</bdi>، ۱ <bdi class="t" data-k="Rebel Transport">Rebel Transport</bdi>، ۱ <bdi class="t" data-k="X-wing">X-wing</bdi>، ۱ <bdi class="t" data-k="Y-wing">Y-wing</bdi>، ۳ <bdi class="t" data-k="Rebel Trooper">Rebel Trooper</bdi>، ۱ <bdi class="t" data-k="Airspeeder">Airspeeder</bdi>، ۱ <bdi class="t" data-k="Loyalty">Rebel loyalty</bdi></span></td></tr>
+                  <tr><td><span class="tag reb">Naboo</span></td><td><span class="en">1 Rebel loyalty</span><span class="fa">۱ <bdi class="t" data-k="Loyalty">Rebel loyalty</bdi></span></td></tr>
+                  <tr><td><span class="tag reb"><span class="en">“Rebel Base” space</span><span class="fa"><bdi class="t" data-k="Rebel Base space">Rebel Base space</bdi></span></span></td><td><span class="en">1 X-wing, 1 Y-wing, 3 Rebel Troopers, 1 Airspeeder</span><span class="fa">۱ <bdi class="t" data-k="X-wing">X-wing</bdi>، ۱ <bdi class="t" data-k="Y-wing">Y-wing</bdi>، ۳ <bdi class="t" data-k="Rebel Trooper">Rebel Trooper</bdi>، ۱ <bdi class="t" data-k="Airspeeder">Airspeeder</bdi></span></td></tr>
+                  <tr><td><span class="tag emp">Saleucami</span></td><td><span class="en">1 Star Destroyer, 2 TIE Fighters, 2 Stormtroopers, 1 AT-ST, 1 Imperial loyalty</span><span class="fa">۱ <bdi class="t" data-k="Star Destroyer">Star Destroyer</bdi>، ۲ <bdi class="t" data-k="TIE Fighter">TIE Fighter</bdi>، ۲ <bdi class="t" data-k="Stormtrooper">Stormtrooper</bdi>، ۱ AT-ST، ۱ <bdi class="t" data-k="Loyalty">Imperial loyalty</bdi></span></td></tr>
+                  <tr><td><span class="tag emp">Mandalore</span></td><td><span class="en">1 Death Star, 4 TIE Fighters, 2 Stormtroopers, 1 AT-ST, 1 subjugation</span><span class="fa">۱ <bdi class="t" data-k="Death Star">Death Star</bdi>، ۴ <bdi class="t" data-k="TIE Fighter">TIE Fighter</bdi>، ۲ <bdi class="t" data-k="Stormtrooper">Stormtrooper</bdi>، ۱ AT-ST، ۱ <bdi class="t" data-k="Subjugation">Subjugation</bdi></span></td></tr>
+                  <tr><td><span class="tag emp">Coruscant</span></td><td><span class="en">1 Star Destroyer, 1 Assault Carrier, 2 TIE Fighters, 3 Stormtroopers, 1 AT-AT, 1 AT-ST</span><span class="fa">۱ <bdi class="t" data-k="Star Destroyer">Star Destroyer</bdi>، ۱ <bdi class="t" data-k="Assault Carrier">Assault Carrier</bdi>، ۲ <bdi class="t" data-k="TIE Fighter">TIE Fighter</bdi>، ۳ <bdi class="t" data-k="Stormtrooper">Stormtrooper</bdi>، ۱ AT-AT، ۱ AT-ST</span></td></tr>
+                  <tr><td><span class="tag emp">Corellia</span></td><td><span class="en">1 Assault Carrier, 1 Stormtrooper, 1 Imperial loyalty</span><span class="fa">۱ <bdi class="t" data-k="Assault Carrier">Assault Carrier</bdi>، ۱ <bdi class="t" data-k="Stormtrooper">Stormtrooper</bdi>، ۱ <bdi class="t" data-k="Loyalty">Imperial loyalty</bdi></span></td></tr>
+                  <tr><td><span class="tag emp">Sullust</span></td><td><span class="en">1 Star Destroyer, 2 TIE Fighters, 2 Stormtroopers, 1 AT-ST, 1 subjugation</span><span class="fa">۱ <bdi class="t" data-k="Star Destroyer">Star Destroyer</bdi>، ۲ <bdi class="t" data-k="TIE Fighter">TIE Fighter</bdi>، ۲ <bdi class="t" data-k="Stormtrooper">Stormtrooper</bdi>، ۱ AT-ST، ۱ <bdi class="t" data-k="Subjugation">Subjugation</bdi></span></td></tr>
+                  <tr><td><span class="tag emp">Mustafar</span></td><td><span class="en">1 Assault Carrier, 2 TIE Fighters, 2 Stormtroopers, 1 AT-ST, 1 Imperial loyalty</span><span class="fa">۱ <bdi class="t" data-k="Assault Carrier">Assault Carrier</bdi>، ۲ <bdi class="t" data-k="TIE Fighter">TIE Fighter</bdi>، ۲ <bdi class="t" data-k="Stormtrooper">Stormtrooper</bdi>، ۱ AT-ST، ۱ <bdi class="t" data-k="Loyalty">Imperial loyalty</bdi></span></td></tr>
+                </tbody>
+              </table></div>
+            </div>
+            <div class="mode-adv">
+              <ol class="en">
+                <li>Shuffle the probe deck and reveal cards until <strong>3 Rebel systems and 5 Imperial systems</strong> have appeared (the card shows which side). Put a Rebel loyalty marker on each Rebel system. Put a <strong>subjugation</strong> marker on the first 2 Imperial systems drawn and an <strong>Imperial loyalty</strong> marker on the other 3. Return the 5 Imperial probe cards to the box and shuffle the rest back into the probe deck.</li>
+                <li>The Empire places <strong>3 Star Destroyers, 3 Assault Carriers, 12 TIE Fighters, 12 Stormtroopers, 5 AT-STs, 1 AT-AT and 1 Death Star</strong> in any systems with an Imperial loyalty or subjugation marker, with at least 1 ground unit in each Imperial system.</li>
+                <li>The Rebels place <strong>1 Corellian Corvette, 1 Rebel Transport, 2 X-wings, 2 Y-wings, 6 Rebel Troopers and 2 Airspeeders</strong> in the “Rebel Base” space and/or <strong>one</strong> Rebel or neutral system.</li>
+                <li>Each player draws <strong>2 random starting action cards</strong> (no recruit icon) and keeps them facedown. The other starting action cards go back in the box unseen.</li>
+              </ol>
+              <ol class="fa">
+                <li><bdi class="t" data-k="Probe deck">Probe deck</bdi> را بُر بزنید و کارت رو کنید تا <strong>۳ منظومهٔ شورشی و ۵ منظومهٔ امپراتوری</strong> ظاهر شود (کارت نشان می‌دهد مال کدام طرف است). روی هر منظومهٔ شورشی یک <bdi class="t" data-k="Rebel loyalty marker">Rebel loyalty marker</bdi> بگذارید. روی ۲ منظومهٔ امپراتوری اول نشانگر <strong><bdi class="t" data-k="Subjugation">Subjugation</bdi></strong> و روی ۳ منظومهٔ دیگر نشانگر <strong><bdi class="t" data-k="Loyalty">Imperial loyalty</bdi></strong> بگذارید. ۵ <bdi class="t" data-k="Probe card">Probe card</bdi> امپراتوری را به جعبه برگردانید و بقیه را دوباره در <bdi class="t" data-k="Probe deck">Probe deck</bdi> بُر بزنید.</li>
+                <li>امپراتوری <strong>۳ <bdi class="t" data-k="Star Destroyer">Star Destroyer</bdi>، ۳ <bdi class="t" data-k="Assault Carrier">Assault Carrier</bdi>، ۱۲ <bdi class="t" data-k="TIE Fighter">TIE Fighter</bdi>، ۱۲ <bdi class="t" data-k="Stormtrooper">Stormtrooper</bdi>، ۵ AT-ST، ۱ AT-AT و ۱ <bdi class="t" data-k="Death Star">Death Star</bdi></strong> را در منظومه‌های دارای <bdi class="t" data-k="Imperial loyalty marker">Imperial loyalty marker</bdi> یا <bdi class="t" data-k="Subjugation">Subjugation</bdi> می‌چیند؛ در هر منظومهٔ امپراتوری دست‌کم ۱ یگان زمینی.</li>
+                <li>شورشیان <strong>۱ <bdi class="t" data-k="Corellian Corvette">Corellian Corvette</bdi>، ۱ <bdi class="t" data-k="Rebel Transport">Rebel Transport</bdi>، ۲ <bdi class="t" data-k="X-wing">X-wing</bdi>، ۲ <bdi class="t" data-k="Y-wing">Y-wing</bdi>، ۶ <bdi class="t" data-k="Rebel Trooper">Rebel Trooper</bdi> و ۲ <bdi class="t" data-k="Airspeeder">Airspeeder</bdi></strong> را در <bdi class="t" data-k="Rebel Base space">Rebel Base space</bdi> و/یا <strong>یک</strong> منظومهٔ شورشی یا <bdi class="t" data-k="Neutral">Neutral</bdi> می‌چینند.</li>
+                <li>هر بازیکن <strong>۲ <bdi class="t" data-k="Action card">starting Action card</bdi> تصادفی</strong> (بدون <bdi class="t" data-k="Recruit icon">Recruit icon</bdi>) می‌کشد و رو به پایین نگه می‌دارد. بقیهٔ <bdi class="t" data-k="Action card">starting Action cards</bdi> ندیده به جعبه برمی‌گردند.</li>
+              </ol>
+            </div>
+          </div>
+        </li>
+        <li class="setup-step">
+          <label class="chk"><input type="checkbox" id="su9"><span><span class="en">9 · Choose the Rebel base location</span><span class="fa">۹ · انتخاب محل <bdi class="t" data-k="Rebel base">Rebel base</bdi></span></span></label>
+          <div class="detail">
+            <p class="en">The Rebel player secretly picks one card from the probe deck and puts it facedown under the “Location” space. Then shuffle the probe deck and put it on the “Probe Deck” space.</p><p class="fa">بازیکن شورشی مخفیانه یک کارت از <bdi class="t" data-k="Probe deck">Probe deck</bdi> انتخاب می‌کند و رو به پایین زیر خانهٔ «Location» می‌گذارد. سپس <bdi class="t" data-k="Probe deck">Probe deck</bdi> را بُر بزنید و روی خانهٔ «Probe Deck» بگذارید.</p>
+            <p class="mode-first en">First game: make sure every system containing Imperial units has been removed from the probe deck, and pick a system that is <strong>not adjacent</strong> to any Imperial units.</p><p class="mode-first fa">بازی اول: مطمئن شوید همهٔ منظومه‌هایی که یگان امپراتوری دارند از <bdi class="t" data-k="Probe deck">Probe deck</bdi> خارج شده‌اند و منظومه‌ای را انتخاب کنید که <strong>مجاور</strong> هیچ یگان امپراتوری نباشد.</p>
+            <p class="en small muted">Team game: if the Rebel team can't agree, the Rebel General decides.</p><p class="fa small muted">بازی تیمی: اگر تیم شورشی به توافق نرسید، ژنرال شورشی تصمیم می‌گیرد.</p>
+          </div>
+        </li>
+        <li class="setup-step">
+          <label class="chk"><input type="checkbox" id="su10"><span><span class="en">10 · Draw starting hands</span><span class="fa">۱۰ · کشیدن دست آغازین</span></span></label>
+          <div class="detail"><p class="en">Each player takes their 4 starting missions and draws the top 2 cards of their mission deck. Keep the hand secret. You are ready to play.</p><p class="fa">هر بازیکن ۴ مأموریت آغازینش را برمی‌دارد و ۲ کارت از بالای دستهٔ مأموریتش می‌کشد. دست را مخفی نگه دارید. آماده‌اید که بازی کنید.</p></div>
+        </li>
+      </ol>
+      <div class="note team"><span class="lab"><span class="en">Team game</span><span class="fa">بازی تیمی</span></span>
+        <p><span class="en">Choose Admiral and General roles and use the Team Game side of the faction sheets. The Admirals decide where starting units go; the Rebel General draws the first objective; each team's General draws the 2 mission cards. Starting action cards are dealt 2 per team and given to whoever controls the leader shown on each card.</span><span class="fa">نقش‌های دریاسالار و ژنرال را انتخاب کنید و از روی «Team Game» <bdi class="t" data-k="Faction sheet">Faction sheet</bdi> استفاده کنید. دریاسالارها جای یگان‌های آغازین را تعیین می‌کنند؛ ژنرال شورشی <bdi class="t" data-k="Objective card">Objective card</bdi> اول را می‌کشد؛ ژنرال هر تیم ۲ <bdi class="t" data-k="Mission card">Mission card</bdi> را می‌کشد. <bdi class="t" data-k="Action card">starting Action cards</bdi> ۲ عدد برای هر تیم پخش می‌شود و به کسی داده می‌شود که رهبرِ روی کارت را کنترل می‌کند.</span></p>
+      </div>

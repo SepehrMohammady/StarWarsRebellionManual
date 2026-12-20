@@ -1,0 +1,81 @@
+# Rebellion Field Manual: source
+
+Everything needed to change and rebuild the site in `..\field-manual`.
+
+## What is here
+
+| Path | Contents |
+| --- | --- |
+| `src/pages/*.html` | Body of each hand-written page (home, setup, play, mission, combat, galaxy, pieces, units, logbook). The first line is a JSON header: title and the page scripts to load. |
+| `src/js/*.js` | One script per page. |
+| `src/app.js` | Shared shell: top bar, seat (side, players, game type), language, quick reference, and the handling of English game terms inside Farsi text. |
+| `src/data-extra.js` | Game data read from the board: the 32 systems with their resource icons and queue numbers, which systems share a border, what each icon builds, the first-game layout. |
+| `src/app-head.css`, `src/app-tail.css` | Colours, fonts and all new styles. |
+| `gen/` | Rule text, rulings, glossary (`G.js`), unit numbers (`U.js`) and the learning tools carried over from the first single-page guide. Edit these files directly. |
+| `build/build.mjs` | Assembles the site. `build/rules-edits.mjs` holds the per-topic changes that put the original figures into the rule text. |
+| `manifest.json` | Every picture cut from the rulebook: page, rectangle in points, options. |
+| `iconset.json` | Outlines of the rulebook's own icon font (dice faces, skill icons). |
+| `adjacency.json` | Which systems share a border, computed from `Probe Deck sheet.pdf`. A copy lives in `src/data-extra.js`. |
+| `tools/` | Rebuild and test scripts, and the tools that extract artwork from the PDFs. |
+
+## Rebuild
+
+Needs Node.js.
+
+```powershell
+.\tools\rebuild.ps1
+```
+
+This rewrites the HTML, CSS and scripts in `..\field-manual`. The pictures and fonts in `..\field-manual\assets` are left as they are.
+
+## Test
+
+Needs Microsoft Edge.
+
+```powershell
+.\tools\runtest.ps1
+```
+
+Runs `tools\zz-test.html`, a click-through of every tool in English and Farsi, and prints the checks that fail.
+
+## Changing a picture
+
+Only needed when a picture has to be cut differently.
+
+1. In `tools`, run `npm install mupdf@1.3.0`.
+2. Fix one bug in `tools\node_modules\mupdf\dist\mupdf-wasm.js`: two callbacks that take seven arguments both call `$libmupdf_device.begin_mask`. The one without `return` must call `begin_group`; the one with `return` must call `begin_tile`.
+3. Edit the entry in `manifest.json`, then run `node batch.mjs ../manifest.json <output folder> "^name$"` and copy the result into `..\field-manual\assets\img`.
+
+Helpers: `grid.mjs` draws a page with a coordinate grid for choosing rectangles; `calls.mjs` and `masks.mjs` list what a page draws, for the `only=` and `nomask` options.
+
+Four pictures are crops of `board.jpg`, made with `rotcrop.mjs`:
+
+```
+node rotcrop.mjs board.jpg track.jpg       0.0   0.325 0.0535 0.768 1.6 1 90
+node rotcrop.mjs board.jpg board-queue.jpg 0.905 0.0   1.0    1.0   0.8 0 88
+node rotcrop.mjs board.jpg board-base.jpg  0.0   0.0   0.105  0.33  1.3 0 88
+node rotcrop.mjs board.jpg board-decks.jpg 0.0   0.765 0.105  1.0   1.3 0 88
+```
+
+The Imperial art and the Darth Vader icons are crops of two images extracted from `Learn to Play.pdf` with `node images.mjs "<Learn to Play.pdf>" <folder> ltp`: the cover art (`ltp-p01-004-1313x1687.png`) and Vader's leader-token painting (`ltp-p06-127-103x143.png`, the only Vader art in the PDFs).
+
+```
+node rotcrop.mjs ltp-p01-004-1313x1687.png hero-empire.jpg 0.0 0.27 1.0 0.578 1 0 86
+node rotcrop.mjs ltp-p01-004-1313x1687.png art-walkers.jpg 0.0 0.47 1.0 0.865 1 0 84
+node rotcrop.mjs ltp-p06-127-103x143.png favicon-32.png       0.1796 0.0385 0.6262 0.3601 0.695652 0
+node rotcrop.mjs ltp-p06-127-103x143.png favicon-64.png       0.1796 0.0385 0.6262 0.3601 1.391304 0
+node rotcrop.mjs ltp-p06-127-103x143.png brand-vader.png      0.1796 0.0385 0.6262 0.3601 2.086957 0
+node rotcrop.mjs ltp-p06-127-103x143.png apple-touch-icon.png 0.1796 0.0385 0.6262 0.3601 3.913043 0
+```
+
+Icons: `node glyphs.mjs <folder> SWRebellionIcons "<Learn to Play.pdf>" "<Rules Reference.pdf>"`, then `node iconset.mjs <folder> ../iconset.json`.
+
+## Class names
+
+Keep class names specific. A short name used for two different things breaks one of them: the page button class was once called `b`, the same name as the black-die colour, so black dice looked and behaved like buttons.
+
+The pages also load the styles carried over from the first guide (`gen/old.css`). An Imperial map marker once picked up the rulings search-box style because its class was called `search`. After adding classes, run `node tools/classclash.mjs .` and check what it lists; most hits are scoped old rules (such as `.target .mk`) that do no harm.
+
+Borders: `node adjacency.mjs "../../Probe Deck sheet.pdf" ../adjacency.json debug.png`, then paste the result into `var ADJ` in `src/data-extra.js`.
+
+Fonts are the `woff2` files of Saira, IBM Plex Sans and Vazirmatn from the `@fontsource` packages.

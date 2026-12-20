@@ -30,9 +30,22 @@ async function run() {
   log(qa(d, ".mainnav a").length === 10, "home: 10 nav links", String(qa(d, ".mainnav a").length));
   var ban = q(d, ".art-band img");
   log(!!ban && ban.complete && ban.naturalWidth > 0 && /hero-vader\.jpg$/.test(ban.currentSrc), "home: Darth Vader banner loads (desktop picture)", ban ? ban.currentSrc.split("/").pop() : "none");
-  var swl = q(d, ".home-title .swlogo"), swlCs = swl ? f.contentWindow.getComputedStyle(swl) : null, swlImg = new Image();
-  swlImg.src = "assets/img/star-wars-logo.png"; await wait(150);
-  log(!!swl && swl.getBoundingClientRect().width > 100 && /star-wars-logo\.png/.test(swlCs.webkitMaskImage || swlCs.maskImage) && swlImg.naturalWidth > 0, "home: Star Wars logo above the title", swl ? Math.round(swl.getBoundingClientRect().width) + "px, image " + swlImg.naturalWidth + "px" : "none");
+  var swl = q(d, ".home-title img.swlogo");
+  log(!!swl && swl.complete && swl.naturalWidth > 0 && swl.getBoundingClientRect().width > 100, "home: Star Wars logo above the title (a plain image)", swl ? Math.round(swl.getBoundingClientRect().width) + "px" : "none");
+  /* this test browser runs with file access allowed, so it would not notice a mask image that a normal browser refuses
+     when the site is opened from disk: fail on any mask image instead */
+  var masked = [];
+  Array.prototype.forEach.call(d.styleSheets, function (sh) {
+    var rules; try { rules = sh.cssRules; } catch (e) { return; }
+    Array.prototype.forEach.call(rules, function walk(r) {
+      if (r.cssRules) Array.prototype.forEach.call(r.cssRules, walk);
+      if (r.style && /url\(/.test((r.style.maskImage || "") + (r.style.webkitMaskImage || ""))) masked.push(r.selectorText);
+    });
+  });
+  log(masked.length === 0, "no CSS mask images (normal browsers refuse them when the site is opened from disk)", masked.join(", "));
+  var fav = q(d, 'link[rel="icon"]'), favImg = new Image();
+  favImg.src = fav ? fav.getAttribute("href") : ""; await wait(150);
+  log(!!fav && /favicon-sw-32\.png$/.test(fav.getAttribute("href")) && favImg.naturalWidth === 32, "tab icon: the Star Wars logo", fav ? fav.getAttribute("href") : "none");
   click(d, '.seatcard[data-side="emp"]'); await wait(60);
   log(d.documentElement.getAttribute("data-side") === "emp", "home: seat set to Empire");
   click(d, '#optPlayers button[data-v="4"]'); await wait(60);

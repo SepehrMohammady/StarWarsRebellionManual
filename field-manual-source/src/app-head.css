@@ -30,6 +30,8 @@
   --fa:"Vazirmatn","IBM Plex Sans",Tahoma,sans-serif;
   --s-xs:.8125rem; --s-sm:.90625rem; --s-md:1.03rem; --s-lg:1.25rem; --s-xl:1.55rem; --s-2xl:2rem; --s-3xl:clamp(2.2rem,5.4vw,3.3rem);
   --notch:14px; --bar-h:56px;
+  /* the Star Wars logo image is black; the dark themes turn it light */
+  --logo-filter:none;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -41,6 +43,7 @@
     --ok:#5CC48C; --ok-soft:#14301F; --bad:#F07A70; --bad-soft:#3A1715; --warn:#E6B14E; --warn-soft:#33270E;
     --die-black:#07090C; --die-red:#CB2F36;
     --c-bg:#141B25; --c-raised:#1F2835; --c-line:#33404F;
+    --logo-filter:invert(.9);
   }
 }
 :root[data-theme="dark"]{
@@ -52,4 +55,5 @@
   --ok:#5CC48C; --ok-soft:#14301F; --bad:#F07A70; --bad-soft:#3A1715; --warn:#E6B14E; --warn-soft:#33270E;
   --die-black:#07090C; --die-red:#CB2F36;
   --c-bg:#141B25; --c-raised:#1F2835; --c-line:#33404F;
+  --logo-filter:invert(.9);
 }

@@ -57,10 +57,9 @@ node rotcrop.mjs board.jpg board-base.jpg  0.0   0.0   0.105  0.33  1.3 0 88
 node rotcrop.mjs board.jpg board-decks.jpg 0.0   0.765 0.105  1.0   1.3 0 88
 ```
 
-The Imperial art and the Darth Vader icons are crops of two images extracted from `Learn to Play.pdf` with `node images.mjs "<Learn to Play.pdf>" <folder> ltp`: the cover art (`ltp-p01-004-1313x1687.png`) and Vader's leader-token painting (`ltp-p06-127-103x143.png`, the only Vader art in the PDFs).
+The AT-AT art and the Darth Vader icons are crops of two images extracted from `Learn to Play.pdf` with `node images.mjs "<Learn to Play.pdf>" <folder> ltp`: the cover art (`ltp-p01-004-1313x1687.png`) and Vader's leader-token painting (`ltp-p06-127-103x143.png`, the only Vader art in the PDFs).
 
 ```
-node rotcrop.mjs ltp-p01-004-1313x1687.png hero-empire.jpg 0.0 0.27 1.0 0.578 1 0 86
 node rotcrop.mjs ltp-p01-004-1313x1687.png art-walkers.jpg 0.0 0.47 1.0 0.865 1 0 84
 node rotcrop.mjs ltp-p06-127-103x143.png favicon-32.png       0.1796 0.0385 0.6262 0.3601 0.695652 0
 node rotcrop.mjs ltp-p06-127-103x143.png favicon-64.png       0.1796 0.0385 0.6262 0.3601 1.391304 0
@@ -78,6 +77,13 @@ Photos are handed over in the `Temp` folder next to this one, which git ignores.
 
 ```
 .\tools\photo.ps1 -In "..\Temp\photo-faction-sheets-team-side.jpg" -Out "..\field-manual\assets\img\sheet-rebel-team.jpg" -Crop 0.0788,0.2332,0.4757,0.8289 -Angle -0.16 -Turn 270 -Width 1386 -Gain 1.08
+```
+
+The home-page banner is cut from a Darth Vader picture the user supplied: a wide cut for desktop and a tighter one that phones load instead.
+
+```
+.\tools\photo.ps1 -In "..\Temp\art-darth-vader-885523.jpg" -Out "..\field-manual\assets\img\hero-vader.jpg" -Crop 0.18,0,1,0.66 -Width 1800 -Quality 82
+.\tools\photo.ps1 -In "..\Temp\art-darth-vader-885523.jpg" -Out "..\field-manual\assets\img\hero-vader-phone.jpg" -Crop 0.36,0,1,0.711 -Width 900 -Quality 82
 ```
 
 ## Class names

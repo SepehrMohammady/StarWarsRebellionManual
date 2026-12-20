@@ -368,8 +368,8 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
   document.addEventListener("DOMContentLoaded", function () {
     document.body.insertAdjacentHTML("beforeend", dock() +
-      '<footer class="site"><p>' + bi("Unofficial fan-made play aid for Star Wars: Rebellion, written from the Learn to Play booklet and the Rules Reference. If anything here disagrees with your rulebooks, the Rules Reference wins. Game artwork, icons and card images are taken from the rulebooks and are © &amp; ™ Lucasfilm Ltd. and Fantasy Flight Games; they are included for personal use at your own table.",
-        "راهنمای غیررسمی هواداری برای <bdi>Star Wars: Rebellion</bdi>، نوشته‌شده از روی دفترچهٔ Learn to Play و Rules Reference. اگر چیزی در اینجا با دفترچه‌های شما تناقض داشت، Rules Reference ملاک است. تصاویر، نمادها و کارت‌ها از دفترچه‌های بازی برداشته شده‌اند و © و ™ متعلق به Lucasfilm Ltd. و Fantasy Flight Games هستند و فقط برای استفادهٔ شخصی سر میز بازی آمده‌اند.") + "</p></footer>" +
+      '<footer class="site"><p>' + bi("Unofficial fan-made play aid for Star Wars: Rebellion, written from the Learn to Play booklet and the Rules Reference. If anything here disagrees with your rulebooks, the Rules Reference wins. Pictures come from the rulebooks, photos of the game and Star Wars artwork, © &amp; ™ Lucasfilm Ltd. and Fantasy Flight Games; they are included for personal use at your own table.",
+        "راهنمای غیررسمی هواداری برای <bdi>Star Wars: Rebellion</bdi>، نوشته‌شده از روی دفترچهٔ Learn to Play و Rules Reference. اگر چیزی در اینجا با دفترچه‌های شما تناقض داشت، Rules Reference ملاک است. تصاویر از دفترچه‌های بازی، عکس‌های قطعات بازی و آثار هنری Star Wars آمده‌اند و © و ™ متعلق به Lucasfilm Ltd. و Fantasy Flight Games هستند و فقط برای استفادهٔ شخصی سر میز بازی آمده‌اند.") + "</p></footer>" +
       '<a class="backtop" href="#top" aria-label="Back to top">' + ic("u-up", "ic") + '</a><div class="tip-pop" id="tipPop" role="tooltip" hidden></div>');
     tip = $("#tipPop");
     /* Static Farsi text gets its English terms linked and glossed once. Everything else (tool output)

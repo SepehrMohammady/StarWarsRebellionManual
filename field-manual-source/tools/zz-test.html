@@ -28,6 +28,8 @@ async function run() {
   /* ---- home ---- */
   d = await load("index.html"); errHook(d);
   log(qa(d, ".mainnav a").length === 10, "home: 10 nav links", String(qa(d, ".mainnav a").length));
+  var ban = q(d, ".art-band img");
+  log(!!ban && ban.complete && ban.naturalWidth > 0 && /hero-vader\.jpg$/.test(ban.currentSrc), "home: Darth Vader banner loads (desktop picture)", ban ? ban.currentSrc.split("/").pop() : "none");
   click(d, '.seatcard[data-side="emp"]'); await wait(60);
   log(d.documentElement.getAttribute("data-side") === "emp", "home: seat set to Empire");
   click(d, '#optPlayers button[data-v="4"]'); await wait(60);

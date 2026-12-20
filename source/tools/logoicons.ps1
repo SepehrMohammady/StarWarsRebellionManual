@@ -1,7 +1,8 @@
 # Makes the tab and home-screen icons from the Star Wars logo: the logo in Star Wars yellow on black.
 # Usage (PowerShell):  .\tools\logoicons.ps1
 # Reads  assets\img\star-wars-logo.png   (black letters on transparent)
-# Writes assets\img\favicon-sw-32.png, favicon-sw-64.png and apple-touch-icon-sw.png (180 px)
+# Writes assets\img\favicon-sw-32.png, favicon-sw-64.png, apple-touch-icon-sw.png (180 px)
+#        and brand-sw.png (the round mark in the top bar, 136 px for a 34 px circle)
 Add-Type -AssemblyName System.Drawing
 $img = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "assets\img"
 $logo = [System.Drawing.Image]::FromFile((Join-Path $img "star-wars-logo.png"))
@@ -15,7 +16,8 @@ try {
   $jobs = @(
     @{ n = 32; f = "favicon-sw-32.png"; r = 6; pad = 1 },
     @{ n = 64; f = "favicon-sw-64.png"; r = 12; pad = 3 },
-    @{ n = 180; f = "apple-touch-icon-sw.png"; r = 0; pad = 14 }   # phones round the corners themselves
+    @{ n = 180; f = "apple-touch-icon-sw.png"; r = 0; pad = 14 },  # phones round the corners themselves
+    @{ n = 136; f = "brand-sw.png"; r = -1; pad = 14 }             # r = -1: a round disc; the logo stays inside the circle
   )
   foreach ($job in $jobs) {
     $n = $job.n
@@ -24,7 +26,8 @@ try {
     $g.SmoothingMode = 'AntiAlias'; $g.InterpolationMode = 'HighQualityBicubic'; $g.PixelOffsetMode = 'HighQuality'; $g.CompositingQuality = 'HighQuality'
     $g.Clear([System.Drawing.Color]::Transparent)
     $black = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::Black)
-    if ($job.r -gt 0) {
+    if ($job.r -lt 0) { $g.FillEllipse($black, 0, 0, $n - 1, $n - 1) }
+    elseif ($job.r -gt 0) {
       $d = 2 * $job.r; $p = New-Object System.Drawing.Drawing2D.GraphicsPath
       $p.AddArc(0, 0, $d, $d, 180, 90); $p.AddArc($n - $d - 1, 0, $d, $d, 270, 90)
       $p.AddArc($n - $d - 1, $n - $d - 1, $d, $d, 0, 90); $p.AddArc(0, $n - $d - 1, $d, $d, 90, 90); $p.CloseFigure()

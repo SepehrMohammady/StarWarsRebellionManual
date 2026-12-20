@@ -225,7 +225,7 @@
   var header = function () {
     return '<a class="skip" href="#main">' + bi("Skip to content", "پرش به محتوا") + "</a>" +
       '<header class="topbar"><div class="topbar-in">' +
-      '<a class="brand" href="index.html"><img class="brandmark" src="' + IMG + 'brand-vader.png" alt="" width="34" height="34">' + '<b><small class="pre">Star Wars</small>Rebellion<small>' + bi("Manual", "راهنما") + "</small></b></a>" +
+      '<a class="brand" href="index.html"><img class="brandmark" src="' + IMG + 'brand-sw.png" alt="" width="34" height="34">' + '<b><small class="pre">Star Wars</small>Rebellion<small>' + bi("Manual", "راهنما") + "</small></b></a>" +
       '<nav class="mainnav" aria-label="Main">' + navLinks(true) + "</nav>" +
       '<div class="tb-tools">' +
       '<button class="seat" id="seatBtn" type="button"></button>' +

@@ -48,6 +48,8 @@ async function run() {
   var fav = q(d, 'link[rel="icon"]'), favImg = new Image();
   favImg.src = fav ? fav.getAttribute("href") : ""; await wait(150);
   log(!!fav && /favicon-sw-32\.png$/.test(fav.getAttribute("href")) && favImg.naturalWidth === 32, "tab icon: the Star Wars logo", fav ? fav.getAttribute("href") : "none");
+  var mark = q(d, ".brand img.brandmark");
+  log(!!mark && /brand-sw\.png$/.test(mark.getAttribute("src")) && mark.complete && mark.naturalWidth > 0, "top bar: the round mark is the Star Wars logo", mark ? mark.getAttribute("src") : "none");
   click(d, '.seatcard[data-side="emp"]'); await wait(60);
   log(d.documentElement.getAttribute("data-side") === "emp", "home: seat set to Empire");
   click(d, '#optPlayers button[data-v="4"]'); await wait(60);

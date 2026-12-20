@@ -56,14 +56,11 @@ node rotcrop.mjs board.jpg board-base.jpg  0.0   0.0   0.105  0.33  1.3 0 88
 node rotcrop.mjs board.jpg board-decks.jpg 0.0   0.765 0.105  1.0   1.3 0 88
 ```
 
-The AT-AT art and the Darth Vader mark are crops of two images extracted from the Learn to Play booklet with `node images.mjs ../../rulebooks/learn-to-play.pdf <folder> ltp`: the cover art (`ltp-p01-004-1313x1687.png`) and Vader's leader-token painting (`ltp-p06-127-103x143.png`, the only Vader art in the PDFs).
+The AT-AT art is a crop of the cover art extracted from the Learn to Play booklet with `node images.mjs ../../rulebooks/learn-to-play.pdf <folder> ltp` (`ltp-p01-004-1313x1687.png`):
 
 ```
 node rotcrop.mjs ltp-p01-004-1313x1687.png art-walkers.jpg 0.0 0.47 1.0 0.865 1 0 84
-node rotcrop.mjs ltp-p06-127-103x143.png brand-vader.png      0.1796 0.0385 0.6262 0.3601 2.086957 0
 ```
-
-`brand-vader.png` is the round Vader mark in the top bar.
 
 Icons: `node glyphs.mjs <folder> SWRebellionIcons ../../rulebooks/learn-to-play.pdf ../../rulebooks/rules-reference.pdf`, then `node iconset.mjs <folder> ../iconset.json`.
 
@@ -86,7 +83,7 @@ The home-page banner is cut from a Darth Vader picture the user supplied: a wide
 
 `star-wars-logo.png` is the Star Wars logo the user supplied (`Temp\Star_wars2.svg.webp`), trimmed to its letters and saved as black on transparent, 1200 px wide (converted in Edge, which reads WebP, through a canvas). The home title shows it as a plain image (`img.swlogo`); in the dark themes the CSS variable `--logo-filter` turns it light. Do not use CSS masks (or other images that need CORS): browsers refuse them when the site is opened from disk, and the tests cannot catch that because their Edge runs with file access allowed (a test does fail on any mask image).
 
-The tab and home-screen icons (`favicon-sw-32.png`, `favicon-sw-64.png`, `apple-touch-icon-sw.png`) are the logo in Star Wars yellow on black, made with `.\tools\logoicons.ps1`.
+The tab and home-screen icons (`favicon-sw-32.png`, `favicon-sw-64.png`, `apple-touch-icon-sw.png`) and the round mark in the top bar (`brand-sw.png`) are the logo in Star Wars yellow on black, made with `.\tools\logoicons.ps1`.
 
 ## Phones
 

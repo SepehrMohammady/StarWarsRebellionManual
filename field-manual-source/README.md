@@ -86,6 +86,10 @@ The home-page banner is cut from a Darth Vader picture the user supplied: a wide
 .\tools\photo.ps1 -In "..\Temp\art-darth-vader-885523.jpg" -Out "..\field-manual\assets\img\hero-vader-phone.jpg" -Crop 0.36,0,1,0.711 -Width 900 -Quality 82
 ```
 
+## Phones
+
+Phone layouts live at the end of `src/app-tail.css` (the PHONES block). A table with long cells picks a phone layout through its wrapper: `<div class="tbl rowhead">` shows the first column as a title above the other two, and `<div class="tbl tailrow">` moves the last column onto its own line (`style="--cols:…"` sets the columns above it). `runtest.ps1` also loads every page 360 px wide, in English and Farsi, and fails if any page scrolls sideways.
+
 ## Class names
 
 Keep class names specific. A short name used for two different things breaks one of them: the page button class was once called `b`, the same name as the black-die colour, so black dice looked and behaved like buttons.

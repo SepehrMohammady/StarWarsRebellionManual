@@ -3,6 +3,7 @@
 $root = Split-Path -Parent $PSScriptRoot
 $site = Join-Path (Split-Path -Parent $root) "field-manual"
 node (Join-Path $root "build\build.mjs") ($root -replace '\\', '/') ($site -replace '\\', '/')
+if ($LASTEXITCODE -ne 0) { "BUILD FAILED: the site was not rebuilt (see the error above)"; exit 1 }
 $bad = 0
 Get-ChildItem (Join-Path $site "assets\*.js"), (Join-Path $site "assets\js\*.js") | ForEach-Object {
   node --check $_.FullName

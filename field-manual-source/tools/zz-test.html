@@ -267,6 +267,46 @@ async function run() {
   log(qa(d, ".syspanel bdi.t").length > 0, "Farsi galaxy: glossary terms linked in the system panel", String(qa(d, ".syspanel bdi.t").length));
   localStorage.setItem("swr.lang", "en");
 
+  /* ---- phones: 360 px wide ---- */
+  var phonePages = ["index.html", "setup.html", "play.html", "mission.html", "combat.html", "galaxy.html", "logbook.html", "rules.html", "pieces.html", "units.html", "lookup.html"];
+  f.style.width = "360px";
+  for (var pl = 0; pl < 2; pl++) {
+    localStorage.setItem("swr.lang", pl ? "fa" : "en");
+    var sideways = [];
+    for (var pp = 0; pp < phonePages.length; pp++) {
+      d = await load(phonePages[pp]); errHook(d); await wait(200);
+      var de = d.documentElement;
+      if (de.scrollWidth > de.clientWidth + 1) sideways.push(phonePages[pp] + " " + de.scrollWidth + ">" + de.clientWidth);
+    }
+    log(sideways.length === 0, (pl ? "Farsi" : "English") + " phone: no page scrolls sideways", sideways.join(", "));
+  }
+  localStorage.setItem("swr.lang", "en");
+  d = await load("rules.html#team"); errHook(d); await wait(200);
+  var chips = qa(d, ".topics a"), clipped = chips.filter(function (a) { return a.scrollWidth > a.clientWidth + 1; });
+  log(chips.length === 19 && clipped.length === 0, "phone rules: every topic in the strip shows its full name", chips.length + " topics, " + clipped.length + " cut off");
+  d = await load("play.html"); errHook(d); await wait(200);
+  var tk = q(d, ".task"), tkText = tk && q(tk, ".chk");
+  log(!!tkText && tkText.getBoundingClientRect().width > tk.getBoundingClientRect().width * 0.8, "phone round: step text uses the full width");
+  var phs = qa(d, ".phases button"), phCut = phs.filter(function (b) { return b.scrollWidth > b.clientWidth + 1; });
+  log(phs.length === 3 && phCut.length === 0, "phone round: phase names fit their tabs", phCut.map(function (b) { return b.textContent; }).join(", "));
+  d = await load("mission.html"); errHook(d); await wait(200);
+  var skillQ = q(d, ".ucount.wide .nm");
+  log(!!skillQ && skillQ.getBoundingClientRect().width > 200, "phone mission: the skill question has room", skillQ ? Math.round(skillQ.getBoundingClientRect().width) + "px" : "none");
+  d = await load("setup.html"); errHook(d); await wait(200);
+  var stepBox = q(d, "#suSteps").getBoundingClientRect(), lastStep = qa(d, "#suSteps button").pop().getBoundingClientRect();
+  log(lastStep.right <= stepBox.right + 1 && lastStep.left >= stepBox.left - 1, "phone setup: all ten step numbers are on screen");
+  d = await load("lookup.html#glossary"); errHook(d); await wait(250);
+  var meaning = q(d, "#glTable tbody tr td:last-child");
+  log(!!meaning && meaning.getBoundingClientRect().right <= d.documentElement.clientWidth + 1 && meaning.getBoundingClientRect().width > 250, "phone lookup: glossary meanings get the full width", meaning ? Math.round(meaning.getBoundingClientRect().width) + "px" : "none");
+  d = await load("index.html"); errHook(d); await wait(200);
+  var phBan = q(d, ".art-band img");
+  log(!!phBan && phBan.naturalWidth > 0 && /hero-vader-phone\.jpg$/.test(phBan.currentSrc), "phone home: loads the phone banner", phBan ? phBan.currentSrc.split("/").pop() : "none");
+  log(f.contentWindow.getComputedStyle(q(d, ".backtop")).visibility === "hidden", "phone: back-to-top is hidden at the top of a page");
+  d.documentElement.style.scrollBehavior = "auto";
+  f.contentWindow.scrollTo(0, 3000); f.contentWindow.dispatchEvent(new Event("scroll")); await wait(100);
+  log(q(d, ".backtop").classList.contains("show"), "phone: back-to-top appears after scrolling down", "scrollY " + Math.round(f.contentWindow.scrollY));
+  f.style.width = "1200px";
+
   console.log("T DONE fails=" + fails);
 }
 run().catch(function (e) { console.log("T FAIL driver crashed :: " + (e && e.stack ? e.stack : e)); console.log("T DONE fails=crash"); });

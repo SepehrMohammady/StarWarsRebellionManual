@@ -372,6 +372,10 @@
         "راهنمای غیررسمی هواداری برای <bdi>Star Wars: Rebellion</bdi>، نوشته‌شده از روی دفترچهٔ Learn to Play و Rules Reference. اگر چیزی در اینجا با دفترچه‌های شما تناقض داشت، Rules Reference ملاک است. تصاویر از دفترچه‌های بازی، عکس‌های قطعات بازی و آثار هنری Star Wars آمده‌اند و © و ™ متعلق به Lucasfilm Ltd. و Fantasy Flight Games هستند و فقط برای استفادهٔ شخصی سر میز بازی آمده‌اند.") + "</p></footer>" +
       '<a class="backtop" href="#top" aria-label="Back to top">' + ic("u-up", "ic") + '</a><div class="tip-pop" id="tipPop" role="tooltip" hidden></div>');
     tip = $("#tipPop");
+    var backtop = document.querySelector(".backtop");
+    var backtopCheck = function () { backtop.classList.toggle("show", window.scrollY > window.innerHeight * 1.2); };
+    window.addEventListener("scroll", backtopCheck, { passive: true });
+    backtopCheck();
     /* Static Farsi text gets its English terms linked and glossed once. Everything else (tool output)
        is handled whenever Farsi is active: at load, on switching language, and as page scripts render. */
     $$(".fa").forEach(termify);

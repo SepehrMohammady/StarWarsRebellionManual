@@ -15,7 +15,7 @@
   };
   var stepper = function (path, val) { return '<span class="stepper"><button type="button" data-inc="' + path + '" data-d="-1" aria-label="minus">−</button><output>' + N(val) + '</output><button type="button" data-inc="' + path + '" data-d="1" aria-label="plus">+</button></span>'; };
   var box = function (n, title, body, off) { return '<div class="poolbox"' + (off ? ' style="opacity:.45"' : "") + "><h5><span class=\"console-kind\">" + N(n) + "</span>" + title + "</h5>" + body + "</div>"; };
-  var row = function (label, ctrl) { return '<div class="ucount"><span class="nm" style="flex-wrap:wrap">' + label + "</span>" + ctrl + "</div>"; };
+  var row = function (label, ctrl, wide) { return '<div class="ucount' + (wide ? " wide" : "") + '"><span class="nm" style="flex-wrap:wrap">' + label + "</span>" + ctrl + "</div>"; };
   var faces = function (side, o) {
     return row(S.die("b", "hit", "sm") + " Hit", stepper(side + ".hit", o.hit)) + row(S.die("r", "dir", "sm") + " Direct Hit", stepper(side + ".dir", o.dir)) + row(S.die("b", "spe", "sm") + " Special", stepper(side + ".spe", o.spe));
   };
@@ -27,7 +27,7 @@
     var h = '<div class="console" style="margin:0">';
     h += box(1, L("The card", "کارت"),
       row(L("Who reveals it?", "چه کسی آشکار می‌کند؟"), seg("who", [["reb", "Rebels"], ["emp", "Empire"]], st.who)) +
-      row(L("Skill on the card", "مهارت روی کارت"), '<div class="toggles" style="margin:0">' + Object.keys(SK).map(function (k) { return '<button class="tg" type="button" data-set="skill" data-v="' + k + '" aria-pressed="' + (st.skill === k) + '">' + S.skill(k, "sm") + SK[k] + "</button>"; }).join("") + "</div>") +
+      row(L("Skill on the card", "مهارت روی کارت"), '<div class="toggles" style="margin:0">' + Object.keys(SK).map(function (k) { return '<button class="tg" type="button" data-set="skill" data-v="' + k + '" aria-pressed="' + (st.skill === k) + '">' + S.skill(k, "sm") + SK[k] + "</button>"; }).join("") + "</div>", true) +
       row(L("Icons required (number on the card)", "تعداد نماد لازم (عدد روی کارت)"), stepper("req", st.req)) +
       row(L("Matching icons on the assigned leaders", "نمادهای جور روی رهبران تخصیص‌یافته"), stepper("icons", st.icons)) +
       row(L("The card says", "کارت می‌گوید"), seg("type", [["attempt", "Attempt"], ["resolve", "Resolve"]], st.type)) +

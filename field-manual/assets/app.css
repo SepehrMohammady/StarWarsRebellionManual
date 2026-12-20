@@ -957,3 +957,48 @@ h1 bdi.l,h2 bdi.l,h3 bdi.l,h4 bdi.l,h5 bdi.l,.sysname bdi.l,.card h3 bdi.l{font-
 .ustat img{position:absolute;max-width:none;height:auto;display:block}
 .ustat.lg{height:2.6rem}
 .targets{grid-template-columns:repeat(auto-fill,minmax(225px,1fr))}
+
+/* =====================================================================  PHONES  */
+/* back-to-top appears only once the page has been scrolled (app.js sets .show) */
+.backtop{opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.backtop.show{opacity:1;visibility:visible}
+/* Farsi glosses and other small print stay readable */
+.gl{font-size:max(.82em,12px)}
+.rail .gl{font-size:max(.78em,12px)}
+.ucount > .check{min-height:28px}
+/* rules: on narrow screens the topic list is a sideways strip; each topic keeps its full name */
+@media (max-width:900px){
+  .topics li{flex:none}
+  .topics a{grid-template-columns:auto auto;white-space:nowrap}
+}
+@media (max-width:560px){
+  .dock a,.dock button{font-size:.72rem}
+  /* setup: the ten step numbers share the width instead of running off the edge */
+  .wiz-steps{gap:2px}
+  .wiz-steps li{flex:1 1 0;min-width:0}
+  .wiz-steps button{padding:.2rem 0;justify-content:center}
+  /* round companion: the three phase names fit their tabs */
+  .phases button{padding:.55rem}
+  .phases button b{font-size:clamp(.72rem,3.6vw,1.2rem);letter-spacing:.02em}
+  /* a step's who-tag sits above its text, so the text gets the full width */
+  .task{grid-template-columns:minmax(0,1fr)}
+  .task > .who{justify-self:start}
+  /* a question whose answer is a row of buttons: question above the buttons */
+  .ucount.wide{grid-template-columns:minmax(0,1fr)}
+  /* option rows: each label stays beside its own buttons */
+  .optrow:has(> span:first-child),.ctrl-row:has(> .ctrl-label:first-child){display:grid;grid-template-columns:fit-content(45%) minmax(0,1fr);gap:.55rem .8rem;align-items:center}
+  .optrow:has(> span:first-child) > :not(span),.ctrl-row:has(> .ctrl-label:first-child) > :not(.ctrl-label){justify-self:start;max-width:100%}
+  .optrow:has(> span:first-child) > .button,.ctrl-row:has(> .ctrl-label:first-child) > .btn{grid-column:1/-1}
+  /* tables: "rowhead" turns the first column into a title above the other two;
+     "tailrow" moves the last (long) column onto its own line; --cols sets the columns above it */
+  .tbl.rowhead table,.tbl.rowhead thead,.tbl.rowhead tbody,.tbl.tailrow table,.tbl.tailrow thead,.tbl.tailrow tbody{display:block}
+  .tbl.rowhead tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tbl.tailrow tr{display:grid;grid-template-columns:var(--cols,repeat(2,minmax(0,1fr)))}
+  .tbl.rowhead tr,.tbl.tailrow tr{border-bottom:1px solid var(--line-soft)}
+  .tbl.rowhead tr:last-child,.tbl.tailrow tr:last-child{border-bottom:0}
+  .tbl.rowhead th,.tbl.rowhead td,.tbl.tailrow th,.tbl.tailrow td{border-bottom:0}
+  .tbl.rowhead thead th:first-child{display:none}
+  .tbl.rowhead td:first-child{grid-column:1/-1;font-weight:600;padding-bottom:0}
+  .tbl.tailrow th:last-child,.tbl.tailrow td:last-child{grid-column:1/-1}
+  .tbl.tailrow td:last-child{padding-top:0}
+}

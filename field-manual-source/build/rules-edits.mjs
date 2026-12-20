@@ -242,7 +242,7 @@ export const edits = {
   },
 
   team(h) {
-    let out = insertBefore(h, '<div class="tbl">', `<div class="g2 teamsheets">
+    let out = insertBefore(h, '<div class="tbl rowhead">', `<div class="g2 teamsheets">
       <figure class="fig"><img class="sheetimg zoomable" src="${I}sheet-rebel-team.jpg" alt="Team Game side of the Rebel Alliance faction sheet" loading="lazy" width="1386" height="693"><figcaption>${bi("Rebel Alliance, Team Game side (photo of the printed sheet): the Admiral's leader pool with initiative 1 on the left, the General's with initiative 4 on the right.", "روی Team Game از Faction sheet شورشیان (عکسِ برگهٔ چاپی): Leader Pool برای Admiral با Initiative ۱ در چپ و برای General با Initiative ۴ در راست.")}</figcaption></figure>
       <figure class="fig"><img class="sheetimg zoomable" src="${I}sheet-imperial-team.jpg" alt="Team Game side of the Galactic Empire faction sheet" loading="lazy" width="1386" height="717"><figcaption>${bi("Galactic Empire, Team Game side (rulebook picture): the General's leader pool with initiative 3 on the left, the Admiral's with initiative 2 on the right. The printed sheet also has the blue and orange resource icons that this picture leaves out.", "روی Team Game از Faction sheet امپراتوری (تصویر دفترچه): Leader Pool برای General با Initiative ۳ در چپ و برای Admiral با Initiative ۲ در راست. برگهٔ چاپی Resource iconهای آبی و نارنجی را هم دارد که در این تصویر نیامده‌اند.")}</figcaption></figure>
       </div>

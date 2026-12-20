@@ -1,6 +1,6 @@
 # Star Wars: Rebellion Manual — source
 
-Everything needed to change and rebuild the site in `..\field-manual`.
+Everything needed to change and rebuild the site, whose pages and `assets` folder sit at the top of the project (`..`).
 
 ## What is here
 
@@ -25,7 +25,7 @@ Needs Node.js.
 .\tools\rebuild.ps1
 ```
 
-This rewrites the HTML, CSS and scripts in `..\field-manual`. The pictures and fonts in `..\field-manual\assets` are left as they are.
+This rewrites the pages (`..\*.html`), `..\assets\app.css` and the scripts in `..\assets`. The pictures and fonts in `..\assets\img` and `..\assets\fonts` are left as they are.
 
 ## Test
 
@@ -43,7 +43,7 @@ Only needed when a picture has to be cut differently.
 
 1. In `tools`, run `npm install mupdf@1.3.0`.
 2. Fix one bug in `tools\node_modules\mupdf\dist\mupdf-wasm.js`: two callbacks that take seven arguments both call `$libmupdf_device.begin_mask`. The one without `return` must call `begin_group`; the one with `return` must call `begin_tile`.
-3. Edit the entry in `manifest.json`, then run `node batch.mjs ../manifest.json <output folder> "^name$"` and copy the result into `..\field-manual\assets\img`.
+3. Edit the entry in `manifest.json`, then run `node batch.mjs ../manifest.json <output folder> "^name$"` and copy the result into `..\assets\img`. The `pdf` of each entry is relative to `manifest.json` (`../rulebooks/learn-to-play.pdf`).
 
 Helpers: `grid.mjs` draws a page with a coordinate grid for choosing rectangles; `calls.mjs` and `masks.mjs` list what a page draws, for the `only=` and `nomask` options.
 
@@ -56,7 +56,7 @@ node rotcrop.mjs board.jpg board-base.jpg  0.0   0.0   0.105  0.33  1.3 0 88
 node rotcrop.mjs board.jpg board-decks.jpg 0.0   0.765 0.105  1.0   1.3 0 88
 ```
 
-The AT-AT art and the Darth Vader mark are crops of two images extracted from `Learn to Play.pdf` with `node images.mjs "<Learn to Play.pdf>" <folder> ltp`: the cover art (`ltp-p01-004-1313x1687.png`) and Vader's leader-token painting (`ltp-p06-127-103x143.png`, the only Vader art in the PDFs).
+The AT-AT art and the Darth Vader mark are crops of two images extracted from the Learn to Play booklet with `node images.mjs ../../rulebooks/learn-to-play.pdf <folder> ltp`: the cover art (`ltp-p01-004-1313x1687.png`) and Vader's leader-token painting (`ltp-p06-127-103x143.png`, the only Vader art in the PDFs).
 
 ```
 node rotcrop.mjs ltp-p01-004-1313x1687.png art-walkers.jpg 0.0 0.47 1.0 0.865 1 0 84
@@ -65,7 +65,7 @@ node rotcrop.mjs ltp-p06-127-103x143.png brand-vader.png      0.1796 0.0385 0.62
 
 `brand-vader.png` is the round Vader mark in the top bar.
 
-Icons: `node glyphs.mjs <folder> SWRebellionIcons "<Learn to Play.pdf>" "<Rules Reference.pdf>"`, then `node iconset.mjs <folder> ../iconset.json`.
+Icons: `node glyphs.mjs <folder> SWRebellionIcons ../../rulebooks/learn-to-play.pdf ../../rulebooks/rules-reference.pdf`, then `node iconset.mjs <folder> ../iconset.json`.
 
 ## Pictures from photos
 
@@ -74,14 +74,14 @@ Icons: `node glyphs.mjs <folder> SWRebellionIcons "<Learn to Play.pdf>" "<Rules 
 Photos are handed over in the `Temp` folder next to this one, which git ignores. Run from this folder:
 
 ```
-.\tools\photo.ps1 -In "..\Temp\photo-faction-sheets-team-side.jpg" -Out "..\field-manual\assets\img\sheet-rebel-team.jpg" -Crop 0.0788,0.2332,0.4757,0.8289 -Angle -0.16 -Turn 270 -Width 1386 -Gain 1.08
+.\tools\photo.ps1 -In "..\Temp\photo-faction-sheets-team-side.jpg" -Out "..\assets\img\sheet-rebel-team.jpg" -Crop 0.0788,0.2332,0.4757,0.8289 -Angle -0.16 -Turn 270 -Width 1386 -Gain 1.08
 ```
 
 The home-page banner is cut from a Darth Vader picture the user supplied: a wide cut for desktop and a tighter one that phones load instead.
 
 ```
-.\tools\photo.ps1 -In "..\Temp\art-darth-vader-885523.jpg" -Out "..\field-manual\assets\img\hero-vader.jpg" -Crop 0.18,0,1,0.66 -Width 1800 -Quality 82
-.\tools\photo.ps1 -In "..\Temp\art-darth-vader-885523.jpg" -Out "..\field-manual\assets\img\hero-vader-phone.jpg" -Crop 0.36,0,1,0.711 -Width 900 -Quality 82
+.\tools\photo.ps1 -In "..\Temp\art-darth-vader-885523.jpg" -Out "..\assets\img\hero-vader.jpg" -Crop 0.18,0,1,0.66 -Width 1800 -Quality 82
+.\tools\photo.ps1 -In "..\Temp\art-darth-vader-885523.jpg" -Out "..\assets\img\hero-vader-phone.jpg" -Crop 0.36,0,1,0.711 -Width 900 -Quality 82
 ```
 
 `star-wars-logo.png` is the Star Wars logo the user supplied (`Temp\Star_wars2.svg.webp`), trimmed to its letters and saved as black on transparent, 1200 px wide (converted in Edge, which reads WebP, through a canvas). The home title shows it as a plain image (`img.swlogo`); in the dark themes the CSS variable `--logo-filter` turns it light. Do not use CSS masks (or other images that need CORS): browsers refuse them when the site is opened from disk, and the tests cannot catch that because their Edge runs with file access allowed (a test does fail on any mask image).
@@ -104,6 +104,6 @@ Keep class names specific. A short name used for two different things breaks one
 
 The pages also load the styles carried over from the first guide (`gen/old.css`). An Imperial map marker once picked up the rulings search-box style because its class was called `search`. After adding classes, run `node tools/classclash.mjs .` and check what it lists; most hits are scoped old rules (such as `.target .mk`) that do no harm.
 
-Borders: `node adjacency.mjs "../../Probe Deck sheet.pdf" adjacency.json debug.png` (from `tools`), then paste the result into `var ADJ` in `src/data-extra.js`; the JSON file itself is not kept.
+Borders: `node adjacency.mjs "../../player-aids/Probe Deck sheet.pdf" adjacency.json debug.png` (from `tools`), then paste the result into `var ADJ` in `src/data-extra.js`; the JSON file itself is not kept.
 
 Fonts are the `woff2` files of Saira, IBM Plex Sans and Vazirmatn from the `@fontsource` packages.

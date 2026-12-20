@@ -1,14 +1,17 @@
 // usage: node batch.mjs <manifest.json> <outDir> [nameFilterRegex]
 // manifest: [{ name, pdf, page, rect:[x0,y0,x1,y1] (pt), scale, opts:"alpha,nobg,...", fmt:"png"|"jpg" }]
+//   pdf: a path relative to the manifest file (for example ../rulebooks/learn-to-play.pdf)
 // opts: alpha, nobg, noclip, nomask, notext, capoff, skiptext=<regex>, only=a-b+c, skip=a-b, q=NN
 import * as mupdf from "mupdf";
 import fs from "fs";
+import path from "path";
 const [, , manifestFile, outDir, filter] = process.argv;
 const items = JSON.parse(fs.readFileSync(manifestFile, "utf8")).filter(it => !filter || new RegExp(filter).test(it.name));
 fs.mkdirSync(outDir, { recursive: true });
 const KEEP = [];
 const docs = {};
-const getDoc = (f) => docs[f] || (docs[f] = mupdf.Document.openDocument(fs.readFileSync(f), "application/pdf"));
+const base = path.dirname(path.resolve(manifestFile));
+const getDoc = (f) => docs[f] || (docs[f] = mupdf.Document.openDocument(fs.readFileSync(path.resolve(base, f)), "application/pdf"));
 const G = mupdf.ColorSpace.DeviceGray;
 const fix = (cs, color) => (!cs || cs.pointer === 0 || !color || !color.length) ? [G, [0]] : [cs, color];
 const big = new mupdf.Path(); big.rect(-20000, -20000, 20000, 20000);

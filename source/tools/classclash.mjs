@@ -1,4 +1,4 @@
-// usage: node classclash.mjs <field-manual-source dir>
+// usage: node classclash.mjs <source dir>
 // Lists class names used by the new pages/scripts that also have a standalone rule in the carried-over stylesheet.
 import fs from "fs";
 import path from "path";

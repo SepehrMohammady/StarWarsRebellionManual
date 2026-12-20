@@ -1,10 +1,10 @@
 # Click-through test of the built site in headless Microsoft Edge.
-# Copies zz-test.html into ..\..\field-manual, runs it, prints the results and removes it again.
+# Copies zz-test.html next to the site's pages (the top of the project), runs it, prints the results and removes it again.
 # Usage (PowerShell):  .\tools\runtest.ps1
 $root = Split-Path -Parent $PSScriptRoot
-$site = Join-Path (Split-Path -Parent $root) "field-manual"
+$site = Split-Path -Parent $root
 $driver = Join-Path $site "zz-test.html"
-$work = Join-Path $env:TEMP "rebellion-field-manual-test"
+$work = Join-Path $env:TEMP "rebellion-manual-test"
 New-Item -ItemType Directory -Force $work | Out-Null
 Copy-Item (Join-Path $PSScriptRoot "zz-test.html") $driver -Force
 $edge = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"

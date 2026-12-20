@@ -6,7 +6,7 @@
 #   sel:<selector>   scroll to the first match (add ~2 for the third match)
 #   click:<selector> click the first match (for example the quick ref or the menu)
 param([Parameter(Mandatory = $true)][string[]]$Views, [Parameter(Mandatory = $true)][string]$Out, [string]$Lang = "en", [string]$Theme = "", [int]$PW = 360, [int]$PH = 900)
-$site = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "field-manual"
+$site = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $work = Join-Path $env:TEMP "rebellion-manual-phones"
 New-Item -ItemType Directory -Force $work | Out-Null
 $items = @()

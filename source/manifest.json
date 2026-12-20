@@ -1,7 +1,7 @@
 [
  {
   "name": "comp-rulebooks",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 3,
   "rect": [
    70,
@@ -14,7 +14,7 @@
  },
  {
   "name": "comp-objectives",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 3,
   "rect": [
    457,
@@ -27,7 +27,7 @@
  },
  {
   "name": "comp-leaders",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 3,
   "rect": [
    95,
@@ -40,7 +40,7 @@
  },
  {
   "name": "comp-missions",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 3,
   "rect": [
    447,
@@ -53,7 +53,7 @@
  },
  {
   "name": "comp-imp-markers",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 3,
   "rect": [
    105,
@@ -66,7 +66,7 @@
  },
  {
   "name": "comp-damage",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 3,
   "rect": [
    244,
@@ -79,7 +79,7 @@
  },
  {
   "name": "comp-probes",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 3,
   "rect": [
    469,
@@ -92,7 +92,7 @@
  },
  {
   "name": "comp-rings",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 3,
   "rect": [
    92,
@@ -105,7 +105,7 @@
  },
  {
   "name": "comp-dice",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 3,
   "rect": [
    334,
@@ -118,7 +118,7 @@
  },
  {
   "name": "comp-minis",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 3,
   "rect": [
    129,
@@ -131,7 +131,7 @@
  },
  {
   "name": "mk-imperial-loyalty",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 13,
   "rect": [
    257,
@@ -144,7 +144,7 @@
  },
  {
   "name": "mk-subjugation",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 13,
   "rect": [
    257,
@@ -157,7 +157,7 @@
  },
  {
   "name": "mk-captured-ring",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 13,
   "rect": [
    490,
@@ -170,7 +170,7 @@
  },
  {
   "name": "mk-han-carbonite",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 13,
   "rect": [
    479,
@@ -183,7 +183,7 @@
  },
  {
   "name": "mk-rebel-loyalty",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 3,
   "rect": [
    179,
@@ -196,7 +196,7 @@
  },
  {
   "name": "mk-time",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 3,
   "rect": [
    349,
@@ -209,7 +209,7 @@
  },
  {
   "name": "mk-reputation",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 3,
   "rect": [
    412,
@@ -222,7 +222,7 @@
  },
  {
   "name": "mk-destroyed",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 3,
   "rect": [
    214,
@@ -235,7 +235,7 @@
  },
  {
   "name": "mk-sabotage",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 5,
   "rect": [
    405,
@@ -248,7 +248,7 @@
  },
  {
   "name": "mk-tactic-space-back",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 5,
   "rect": [
    327,
@@ -261,7 +261,7 @@
  },
  {
   "name": "mk-tactic-ground-back",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 5,
   "rect": [
    363,
@@ -274,7 +274,7 @@
  },
  {
   "name": "su1",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 4,
   "rect": [
    293,
@@ -287,7 +287,7 @@
  },
  {
   "name": "su2",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 4,
   "rect": [
    313,
@@ -300,7 +300,7 @@
  },
  {
   "name": "su3",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 4,
   "rect": [
    293,
@@ -313,7 +313,7 @@
  },
  {
   "name": "su4",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 4,
   "rect": [
    320,
@@ -326,7 +326,7 @@
  },
  {
   "name": "su5",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 4,
   "rect": [
    298,
@@ -339,7 +339,7 @@
  },
  {
   "name": "su6",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 5,
   "rect": [
    326,
@@ -352,7 +352,7 @@
  },
  {
   "name": "su7a",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 5,
   "rect": [
    326,
@@ -365,7 +365,7 @@
  },
  {
   "name": "su7b",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 5,
   "rect": [
    328,
@@ -378,7 +378,7 @@
  },
  {
   "name": "su8",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 5,
   "rect": [
    336,
@@ -391,7 +391,7 @@
  },
  {
   "name": "su9",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 5,
   "rect": [
    330,
@@ -404,7 +404,7 @@
  },
  {
   "name": "su10",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 5,
   "rect": [
    330,
@@ -417,7 +417,7 @@
  },
  {
   "name": "fig-leia",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 6,
   "rect": [
    350,
@@ -430,7 +430,7 @@
  },
  {
   "name": "fig-vader",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 6,
   "rect": [
    428,
@@ -443,7 +443,7 @@
  },
  {
   "name": "fig-assign",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 6,
   "rect": [
    305,
@@ -456,7 +456,7 @@
  },
  {
   "name": "fig-systems",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 7,
   "rect": [
    357,
@@ -469,7 +469,7 @@
  },
  {
   "name": "fig-activate",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 7,
   "rect": [
    100,
@@ -482,7 +482,7 @@
  },
  {
   "name": "fig-tactic-values",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 7,
   "rect": [
    268,
@@ -495,7 +495,7 @@
  },
  {
   "name": "fig-palpatine",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 8,
   "rect": [
    434,
@@ -508,7 +508,7 @@
  },
  {
   "name": "fig-leader-image",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 8,
   "rect": [
    464,
@@ -521,7 +521,7 @@
  },
  {
   "name": "fig-mission-example",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 9,
   "rect": [
    108,
@@ -534,7 +534,7 @@
  },
  {
   "name": "fig-infiltration",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 9,
   "rect": [
    430,
@@ -547,7 +547,7 @@
  },
  {
   "name": "fig-recruit-track",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 10,
   "rect": [
    224,
@@ -560,7 +560,7 @@
  },
  {
   "name": "fig-build-track",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 10,
   "rect": [
    228,
@@ -573,7 +573,7 @@
  },
  {
   "name": "fig-resource-number",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 10,
   "rect": [
    224,
@@ -586,7 +586,7 @@
  },
  {
   "name": "fig-build-queue",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 10,
   "rect": [
    225,
@@ -599,7 +599,7 @@
  },
  {
   "name": "fig-build-example",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 10,
   "rect": [
    305,
@@ -612,7 +612,7 @@
  },
  {
   "name": "fig-objective",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 11,
   "rect": [
    242,
@@ -625,7 +625,7 @@
  },
  {
   "name": "fig-destroyed",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 11,
   "rect": [
    473,
@@ -638,7 +638,7 @@
  },
  {
   "name": "fig-rebel-base",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 12,
   "rect": [
    180,
@@ -651,7 +651,7 @@
  },
  {
   "name": "fig-sabotage",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 12,
   "rect": [
    450,
@@ -664,7 +664,7 @@
  },
  {
   "name": "fig-utapau",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 13,
   "rect": [
    233,
@@ -677,7 +677,7 @@
  },
  {
   "name": "fig-attack-values",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 14,
   "rect": [
    214,
@@ -690,7 +690,7 @@
  },
  {
   "name": "fig-combat-example",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 15,
   "rect": [
    108,
@@ -703,7 +703,7 @@
  },
  {
   "name": "fig-onslaught",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 15,
   "rect": [
    448,
@@ -716,7 +716,7 @@
  },
  {
   "name": "fig-first-setup",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 16,
   "rect": [
    63,
@@ -729,7 +729,7 @@
  },
  {
   "name": "fig-action-card",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 18,
   "rect": [
    459,
@@ -742,7 +742,7 @@
  },
  {
   "name": "fig-probe-card",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 18,
   "rect": [
    230,
@@ -755,7 +755,7 @@
  },
  {
   "name": "fig-leader-colors",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 19,
   "rect": [
    144,
@@ -768,7 +768,7 @@
  },
  {
   "name": "fig-initiative",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 19,
   "rect": [
    150,
@@ -781,7 +781,7 @@
  },
  {
   "name": "sheet-imperial",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 7,
   "rect": [
    169,
@@ -795,7 +795,7 @@
  },
  {
   "name": "sheet-rebel",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 13,
   "rect": [
    320,
@@ -809,7 +809,7 @@
  },
  {
   "name": "sheet-imperial-team",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 19,
   "rect": [
    140,
@@ -823,7 +823,7 @@
  },
  {
   "name": "unit-tie-fighter",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 7,
   "rect": [
    197.6,
@@ -837,7 +837,7 @@
  },
  {
   "name": "unit-assault-carrier",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 7,
   "rect": [
    197.6,
@@ -851,7 +851,7 @@
  },
  {
   "name": "unit-star-destroyer",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 7,
   "rect": [
    197.6,
@@ -865,7 +865,7 @@
  },
  {
   "name": "unit-super-star-destroyer",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 7,
   "rect": [
    197.6,
@@ -879,7 +879,7 @@
  },
  {
   "name": "unit-death-star",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 7,
   "rect": [
    197.6,
@@ -893,7 +893,7 @@
  },
  {
   "name": "unit-stormtrooper",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 7,
   "rect": [
    323.8,
@@ -907,7 +907,7 @@
  },
  {
   "name": "unit-at-st",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 7,
   "rect": [
    323.8,
@@ -921,7 +921,7 @@
  },
  {
   "name": "unit-at-at",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 7,
   "rect": [
    323.8,
@@ -935,7 +935,7 @@
  },
  {
   "name": "unit-death-star-under-construction",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 7,
   "rect": [
    323.8,
@@ -949,7 +949,7 @@
  },
  {
   "name": "unit-x-wing",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 13,
   "rect": [
    359.4,
@@ -963,7 +963,7 @@
  },
  {
   "name": "unit-y-wing",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 13,
   "rect": [
    359.4,
@@ -977,7 +977,7 @@
  },
  {
   "name": "unit-rebel-transport",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 13,
   "rect": [
    359.4,
@@ -991,7 +991,7 @@
  },
  {
   "name": "unit-corellian-corvette",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 13,
   "rect": [
    359.4,
@@ -1005,7 +1005,7 @@
  },
  {
   "name": "unit-mon-calamari-cruiser",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 13,
   "rect": [
    359.4,
@@ -1019,7 +1019,7 @@
  },
  {
   "name": "unit-rebel-trooper",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 13,
   "rect": [
    529.2,
@@ -1033,7 +1033,7 @@
  },
  {
   "name": "unit-airspeeder",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 13,
   "rect": [
    529.2,
@@ -1047,7 +1047,7 @@
  },
  {
   "name": "unit-shield-generator",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 13,
   "rect": [
    529.2,
@@ -1061,7 +1061,7 @@
  },
  {
   "name": "unit-ion-cannon",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 13,
   "rect": [
    529.2,
@@ -1075,7 +1075,7 @@
  },
  {
   "name": "res-orange-circle",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 13,
   "rect": [
    652.5,
@@ -1088,7 +1088,7 @@
  },
  {
   "name": "res-orange-triangle",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 13,
   "rect": [
    652.5,
@@ -1101,7 +1101,7 @@
  },
  {
   "name": "res-orange-square",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 13,
   "rect": [
    652.5,
@@ -1114,7 +1114,7 @@
  },
  {
   "name": "res-blue-circle",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 13,
   "rect": [
    362.5,
@@ -1127,7 +1127,7 @@
  },
  {
   "name": "res-blue-square",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 13,
   "rect": [
    362.5,
@@ -1140,7 +1140,7 @@
  },
  {
   "name": "res-blue-triangle",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 13,
   "rect": [
    362.5,
@@ -1153,7 +1153,7 @@
  },
  {
   "name": "res-special",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 7,
   "rect": [
    200.5,
@@ -1166,7 +1166,7 @@
  },
  {
   "name": "board",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 10,
   "rect": [
    -983,
@@ -1180,7 +1180,7 @@
  },
  {
   "name": "icon-recruit",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 10,
   "rect": [
    229.8,
@@ -1194,7 +1194,7 @@
  },
  {
   "name": "icon-build",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 10,
   "rect": [
    256.8,
@@ -1208,7 +1208,7 @@
  },
  {
   "name": "icon-recruit-leader",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 4,
   "rect": [
    489.5,
@@ -1222,7 +1222,7 @@
  },
  {
   "name": "icon-project",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 5,
   "rect": [
    533.2,
@@ -1236,7 +1236,7 @@
  },
  {
   "name": "icon-starting",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 5,
   "rect": [
    405.6,
@@ -1250,7 +1250,7 @@
  },
  {
   "name": "icon-restricted",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 7,
   "rect": [
    287.6,
@@ -1264,7 +1264,7 @@
  },
  {
   "name": "icon-capacity",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 7,
   "rect": [
    287.6,
@@ -1278,7 +1278,7 @@
  },
  {
   "name": "icon-immobile",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 7,
   "rect": [
    413.6,
@@ -1292,7 +1292,7 @@
  },
  {
   "name": "stat-black",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 7,
   "rect": [
    226.4,
@@ -1306,7 +1306,7 @@
  },
  {
   "name": "stat-red",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 7,
   "rect": [
    245.2,
@@ -1320,7 +1320,7 @@
  },
  {
   "name": "stat-health-black",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 7,
   "rect": [
    264.2,
@@ -1334,7 +1334,7 @@
  },
  {
   "name": "stat-health-red",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 7,
   "rect": [
    264.2,
@@ -1348,7 +1348,7 @@
  },
  {
   "name": "mk-probe-back",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 3,
   "rect": [
    508,
@@ -1362,7 +1362,7 @@
  },
  {
   "name": "mk-objective-back",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
+  "pdf": "../rulebooks/learn-to-play.pdf",
   "page": 3,
   "rect": [
    497,

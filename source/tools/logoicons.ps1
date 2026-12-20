@@ -1,9 +1,9 @@
 # Makes the tab and home-screen icons from the Star Wars logo: the logo in Star Wars yellow on black.
 # Usage (PowerShell):  .\tools\logoicons.ps1
-# Reads  ..\field-manual\assets\img\star-wars-logo.png   (black letters on transparent)
-# Writes ..\field-manual\assets\img\favicon-sw-32.png, favicon-sw-64.png and apple-touch-icon-sw.png (180 px)
+# Reads  assets\img\star-wars-logo.png   (black letters on transparent)
+# Writes assets\img\favicon-sw-32.png, favicon-sw-64.png and apple-touch-icon-sw.png (180 px)
 Add-Type -AssemblyName System.Drawing
-$img = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "field-manual\assets\img"
+$img = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "assets\img"
 $logo = [System.Drawing.Image]::FromFile((Join-Path $img "star-wars-logo.png"))
 try {
   # recolour: replace the black with Star Wars yellow (#FFE81F) and keep the letters' soft edges

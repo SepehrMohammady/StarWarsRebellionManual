@@ -1,12 +1,6 @@
-# Reference material kept on this PC only (published rulebooks and
-# third-party player aids). The site does not need them to build or run;
-# they are only read when re-cutting pictures (see field-manual-source/README.md).
-/Learn to Play.pdf
-/Rules Reference.pdf
-/Interactive Schematic Player Aid.pdf
-/Logbook.pdf
-/Probe Deck sheet.pdf
-/Battle Mat.jpg
+# The user's own player aids (made by others), kept on this PC only.
+# The site does not need them; source/tools/adjacency.mjs reads the probe deck sheet.
+/player-aids/
 
 # Shared drop folder between the user and Claude; never published
 # (phone photos there can carry location data).
@@ -14,4 +8,4 @@
 
 # Tool installs and temporary files
 node_modules/
-field-manual/zz-test.html
+/zz-test.html

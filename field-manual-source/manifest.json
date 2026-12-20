@@ -39,32 +39,6 @@
   "opts": "alpha,nobg,notext"
  },
  {
-  "name": "comp-destroyed",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
-  "page": 3,
-  "rect": [
-   214,
-   273,
-   313,
-   371
-  ],
-  "scale": 3,
-  "opts": "alpha,nobg,notext"
- },
- {
-  "name": "comp-sheets",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
-  "page": 3,
-  "rect": [
-   316,
-   275,
-   448,
-   373
-  ],
-  "scale": 3,
-  "opts": "alpha,nobg,notext"
- },
- {
   "name": "comp-missions",
   "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
   "page": 3,
@@ -91,19 +65,6 @@
   "opts": "alpha,nobg,notext"
  },
  {
-  "name": "comp-reb-loyalty",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
-  "page": 3,
-  "rect": [
-   179,
-   410,
-   222,
-   450
-  ],
-  "scale": 3,
-  "opts": "alpha,nobg,notext"
- },
- {
   "name": "comp-damage",
   "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
   "page": 3,
@@ -112,32 +73,6 @@
    400,
    325,
    455
-  ],
-  "scale": 3,
-  "opts": "alpha,nobg,notext"
- },
- {
-  "name": "comp-time",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
-  "page": 3,
-  "rect": [
-   349,
-   423,
-   385,
-   457
-  ],
-  "scale": 3,
-  "opts": "alpha,nobg,notext"
- },
- {
-  "name": "comp-reputation",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
-  "page": 3,
-  "rect": [
-   412,
-   422,
-   448,
-   457
   ],
   "scale": 3,
   "opts": "alpha,nobg,notext"
@@ -169,19 +104,6 @@
   "opts": "alpha,nobg,notext"
  },
  {
-  "name": "comp-sabotage",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
-  "page": 3,
-  "rect": [
-   231,
-   504,
-   293,
-   545
-  ],
-  "scale": 3,
-  "opts": "alpha,nobg,notext"
- },
- {
   "name": "comp-dice",
   "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
   "page": 3,
@@ -195,19 +117,6 @@
   "opts": "alpha,nobg,notext"
  },
  {
-  "name": "comp-tactics",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
-  "page": 3,
-  "rect": [
-   463,
-   510,
-   572,
-   597
-  ],
-  "scale": 3,
-  "opts": "alpha,nobg,notext"
- },
- {
   "name": "comp-minis",
   "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
   "page": 3,
@@ -216,19 +125,6 @@
    558,
    405,
    717
-  ],
-  "scale": 3,
-  "opts": "alpha,nobg,notext"
- },
- {
-  "name": "comp-actions",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
-  "page": 3,
-  "rect": [
-   463,
-   618,
-   572,
-   703
   ],
   "scale": 3,
   "opts": "alpha,nobg,notext"
@@ -335,32 +231,6 @@
    371
   ],
   "scale": 2.4,
-  "opts": "alpha,nobg,notext"
- },
- {
-  "name": "mk-damage1",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
-  "page": 5,
-  "rect": [
-   449,
-   84,
-   472,
-   107
-  ],
-  "scale": 5,
-  "opts": "alpha,nobg,notext"
- },
- {
-  "name": "mk-damage2",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
-  "page": 5,
-  "rect": [
-   444,
-   105,
-   477,
-   139
-  ],
-  "scale": 5,
   "opts": "alpha,nobg,notext"
  },
  {
@@ -611,19 +481,6 @@
   "opts": ""
  },
  {
-  "name": "fig-transport",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
-  "page": 7,
-  "rect": [
-   283,
-   407,
-   318,
-   446
-  ],
-  "scale": 5,
-  "opts": ""
- },
- {
   "name": "fig-tactic-values",
   "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
   "page": 7,
@@ -635,19 +492,6 @@
   ],
   "scale": 4,
   "opts": "alpha,nobg"
- },
- {
-  "name": "fig-skill-req",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
-  "page": 8,
-  "rect": [
-   335,
-   240,
-   395,
-   280
-  ],
-  "scale": 5,
-  "opts": ""
  },
  {
   "name": "fig-palpatine",
@@ -663,19 +507,6 @@
   "opts": ""
  },
  {
-  "name": "fig-matching",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
-  "page": 8,
-  "rect": [
-   80,
-   598,
-   238,
-   662
-  ],
-  "scale": 4,
-  "opts": "alpha,nobg,skiptext=Matching|Skill"
- },
- {
   "name": "fig-leader-image",
   "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
   "page": 8,
@@ -687,19 +518,6 @@
   ],
   "scale": 4,
   "opts": ""
- },
- {
-  "name": "fig-starting-icon",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
-  "page": 8,
-  "rect": [
-   236,
-   414,
-   272,
-   432
-  ],
-  "scale": 6,
-  "opts": "alpha,nobg"
  },
  {
   "name": "fig-mission-example",
@@ -858,19 +676,6 @@
   "opts": ""
  },
  {
-  "name": "fig-immobile",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
-  "page": 13,
-  "rect": [
-   526,
-   621,
-   574,
-   671
-  ],
-  "scale": 5,
-  "opts": "alpha,nobg,skiptext=Immobile"
- },
- {
   "name": "fig-attack-values",
   "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
   "page": 14,
@@ -905,19 +710,6 @@
    266,
    510,
    361
-  ],
-  "scale": 5,
-  "opts": ""
- },
- {
-  "name": "fig-defensive",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
-  "page": 15,
-  "rect": [
-   448,
-   371,
-   510,
-   464
   ],
   "scale": 5,
   "opts": ""
@@ -986,20 +778,6 @@
   ],
   "scale": 4,
   "opts": ""
- },
- {
-  "name": "art-battle",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
-  "page": 11,
-  "rect": [
-   152,
-   511,
-   563,
-   721
-  ],
-  "scale": 2.6,
-  "opts": "",
-  "fmt": "jpg"
  },
  {
   "name": "sheet-imperial",
@@ -1401,20 +1179,6 @@
   "fmt": "jpg"
  },
  {
-  "name": "board-small",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
-  "page": 10,
-  "rect": [
-   -983,
-   233,
-   640,
-   1046
-  ],
-  "scale": 1,
-  "opts": "noclip,nomask,only=1205-1232,q=84",
-  "fmt": "jpg"
- },
- {
   "name": "icon-recruit",
   "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
   "page": 10,
@@ -1591,20 +1355,6 @@
    402,
    566,
    482
-  ],
-  "scale": 4,
-  "opts": "alpha,nobg,notext",
-  "fmt": "png"
- },
- {
-  "name": "mk-probe-front",
-  "pdf": "C:/Projects/Star Wars - Rebellion/Learn to Play.pdf",
-  "page": 3,
-  "rect": [
-   469,
-   402,
-   520,
-   476
   ],
   "scale": 4,
   "opts": "alpha,nobg,notext",

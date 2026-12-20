@@ -40,8 +40,8 @@
       var f = flags(), planet = $("#lyPlanet"), m1 = $("#lyMk1"), m2 = $("#lyMk2");
       planet.className = "planet" + (S.type === "dest" ? " destroyed" : S.type === "cor" ? " coruscant" : "");
       m1.hidden = S.loy === "none"; m2.hidden = !S.subj;
-      m1.className = "mk1 " + (S.loy === "reb" ? "mk-reb" : "mk-imp"); m1.textContent = S.loy === "reb" ? "REBEL" : "IMP";
-      m2.className = "mk2 mk-subj"; m2.textContent = "SUBJ";
+      m1.className = "mk1 real"; m1.innerHTML = '<img src="assets/img/' + (S.loy === "reb" ? "mk-rebel-loyalty" : "mk-imperial-loyalty") + '.png" alt="">';
+      m2.className = "mk2 real"; m2.innerHTML = '<img src="assets/img/mk-subjugation.png" alt="">';
       var impSys = S.loy === "imp" || S.subj, rebSys = S.loy === "reb" && !S.subj;
       var pill = impSys ? ['st-imp', L("Imperial system", "Imperial system (منظومهٔ امپراتوری)")] : rebSys ? ['st-reb', L("Rebel system", "Rebel system (منظومهٔ شورشی)")] : ['st-neu', L("Neutral", "Neutral (بی‌طرف)")];
       var sub = S.subj ? (S.loy === "reb" ? L("Subjugated · Rebel loyalty underneath", "Subjugated · Rebel loyalty زیر آن") : L("Subjugated · neutral underneath", "Subjugated · زیرش بی‌طرف")) : "";

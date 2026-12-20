@@ -1,21 +1,5 @@
-<div class="console" id="timeTool">
-        <div class="console-title"><span class="console-kind"><span class="en">Interactive</span><span class="fa">تعاملی</span></span><h4><span class="en">Time track</span><span class="fa"><bdi class="t" data-k="Time track">Time track</bdi></span></h4></div>
-        <div class="track-wrap"><div class="track" id="tTrack"></div></div>
-        <div class="legend">
-          <span><i class="dot" style="background:#D8C7A8;box-shadow:0 0 0 2px #6E5A3A"></i><span class="en">Time marker</span><span class="fa"><bdi class="t" data-k="Time marker">Time marker</bdi></span></span>
-          <span><i class="dot" style="background:var(--c-accent)"></i><span class="en">Reputation marker</span><span class="fa"><bdi class="t" data-k="Reputation marker">Reputation marker</bdi></span></span>
-          <span><svg class="ic" style="color:#E3C35A" aria-hidden="true"><use href="#i-recruit"/></svg><span class="en">Recruit</span><span class="fa"><bdi class="t" data-k="Recruit">Recruit</bdi></span></span>
-          <span><svg class="ic" style="color:var(--c-space)" aria-hidden="true"><use href="#i-build"/></svg><span class="en">Build</span><span class="fa">ساخت</span></span>
-        </div>
-        <div class="toolbar">
-          <button class="btn primary" type="button" id="tAdv"><span class="en">End round: advance time</span><span class="fa">پایان دور: جلو بردن زمان</span></button>
-          <button class="btn" type="button" id="tGain"><span class="en">Rebels gain 1 reputation</span><span class="fa">شورشیان ۱ <bdi class="t" data-k="Reputation">Reputation</bdi></span></button>
-          <button class="btn" type="button" id="tLose"><span class="en">Rebels lose 1 reputation</span><span class="fa">شورشیان ۱ <bdi class="t" data-k="Reputation">Reputation</bdi> از دست می‌دهند</span></button>
-          <button class="btn ghost" type="button" id="tReset"><span class="en">Reset</span><span class="fa">از نو</span></button>
-        </div>
-        <div class="out" id="tOutBox"><div id="tmOut" aria-live="polite"></div></div>
-        <p class="small muted" style="margin-top:.6rem"><span class="en">Icons on spaces 2–8 are read from the rulebook's picture of the track (recruit on 2–5, build on 2, 4, 6 and 8). The picture is too small to read beyond space 8, so follow the icons printed on your board there.</span><span class="fa">نمادهای خانه‌های ۲ تا ۸ از تصویر مسیر در دفترچه خوانده شده‌اند (<bdi class="t" data-k="Recruit">Recruit</bdi> در ۲ تا ۵، ساخت در ۲، ۴، ۶ و ۸). تصویر برای خواندن خانه‌های بعد از ۸ خیلی کوچک است؛ آنجا از نمادهای چاپ‌شده روی صفحهٔ خودتان پیروی کنید.</span></p>
-      </div>
+<figure class="fig plate"><img src="assets/img/track.jpg" alt="Time track" loading="lazy"><figcaption><span class="en">The time track, as printed on the board. The time marker starts on 1 and the reputation marker on 14 (the space with the Rebel emblem).</span><span class="fa">Time track همان‌طور که روی صفحه چاپ شده است. Time marker از خانهٔ ۱ و Reputation marker از خانهٔ ۱۴ (خانه‌ای با نشان شورشیان) شروع می‌کند.</span></figcaption></figure>
+      <div class="figrow"><figure class="fig "><img src="assets/img/mk-time.png" alt="Time marker" loading="lazy" ><figcaption><span class="en">Time marker</span><span class="fa">Time marker</span></figcaption></figure><figure class="fig "><img src="assets/img/mk-reputation.png" alt="Reputation marker" loading="lazy" ><figcaption><span class="en">Reputation marker</span><span class="fa">Reputation marker</span></figcaption></figure></div><a class="toollink" href="play.html"><img class="mk" src="assets/img/mk-imperial-loyalty.png" alt=""><span><b><span class="en">Open the round companion</span><span class="fa">باز کردن همراه دور بازی</span></b><span><span class="en">Moves both markers on the real track and tells you when a side has won.</span><span class="fa">هر دو نشانگر را روی مسیر واقعی جابه‌جا می‌کند و می‌گوید چه زمانی یک طرف برنده شده است.</span></span></span><svg aria-hidden="true" class="flip"><use href="#u-next"/></svg></a>
 
       <h3><span class="en">Reputation</span><span class="fa"><bdi class="t" data-k="Reputation">Reputation</bdi></span></h3>
       <ul class="en">
@@ -30,20 +14,10 @@
       </ul>
 
       <h3><span class="en">Objective cards</span><span class="fa"><bdi class="t" data-k="Objective card">Objective cards</bdi></span></h3>
-      <div class="console">
-        <div class="g2" style="align-items:start">
-          <div class="mock">
-            <div class="mh"><span class="req" style="color:#F0805F">1</span>CRIPPLING BLOW</div>
-            <div class="body"><strong>Combat</strong><br>Play after at least 3-health worth of Imperial ground units have been destroyed in a combat that you initiated.</div>
-            <div class="foot"><span><span class="en">back: stage</span><span class="fa">پشت: مرحلهٔ</span> I</span><span>Rebel objective</span></div>
-          </div>
-          <ol class="callouts">
-            <li><b class="k">1</b><span><span class="en"><strong>Reputation</strong> gained when played (top-left).</span><span class="fa"><strong><bdi class="t" data-k="Reputation">Reputation</bdi></strong>ی که با بازی کردن کارت کسب می‌شود (بالا چپ).</span></span></li>
-            <li><b class="k">2</b><span><span class="en"><strong>Timing</strong> in bold: <em>Combat</em> = play as soon as you fulfil it during a combat (units destroyed outside combat don't count). <em>Start of Refresh Phase</em> = only immediately before Refresh step 1.</span><span class="fa"><strong>زمان‌بندی</strong> با حروف پررنگ: <em>Combat</em> = به محض برآورده شدن در طول نبرد بازی کنید (یگان‌هایی که بیرون از نبرد نابود می‌شوند حساب نیستند). <em>Start of Refresh Phase</em> = فقط درست پیش از مرحلهٔ ۱ <bdi class="t" data-k="Refresh Phase">Refresh Phase</bdi>.</span></span></li>
-            <li><b class="k">3</b><span><span class="en"><strong>Stage</strong> on the back (I, II, III): the deck is stacked so stage I comes first.</span><span class="fa"><strong>مرحله</strong> پشت کارت (I، II، III): دسته طوری چیده شده که مرحلهٔ I اول بیاید.</span></span></li>
-          </ol>
-        </div>
-      </div>
+      <div class="split">
+      <div class="anat" style="justify-self:center"><img src="assets/img/fig-objective.png" alt="Crippling Blow objective card" width="252" height="382" style="width:252px"><span class="dot" style="left:2%;top:8%">1</span><span class="dot" style="left:93%;top:5%">2</span><span class="dot" style="left:93%;top:17%">3</span></div>
+      <ol class="keylist"><li><b class="k">1</b><span><span class="en"><strong>Reputation</strong> gained when the card is played.</span><span class="fa"><strong>Reputation</strong> که با بازی کردن کارت به دست می‌آید.</span></span></li><li><b class="k">2</b><span><span class="en"><strong>Timing</strong> in bold. <em>Combat</em>: play it as soon as you fulfil it during a combat (units destroyed outside combat do not count). <em>Start of Refresh Phase</em>: only immediately before Refresh step 1.</span><span class="fa"><strong>زمان‌بندی</strong> با حروف پررنگ. <em>Combat</em>: به محض برآورده شدن در طول نبرد بازی کنید (یگان‌هایی که بیرون از نبرد نابود می‌شوند حساب نیستند). <em>Start of Refresh Phase</em>: فقط درست پیش از مرحلهٔ ۱ Refresh Phase.</span></span></li><li><b class="k">3</b><span><span class="en"><strong>Requirement.</strong> What must have happened for you to play the card.</span><span class="fa"><strong>شرط.</strong> آنچه باید رخ داده باشد تا بتوانید کارت را بازی کنید.</span></span></li><li><b class="k">+</b><span><span class="en"><strong>Stage</strong> (I, II or III) on the back. The deck is stacked so that stage I cards come first.</span><span class="fa"><strong>مرحله</strong> (I، II یا III) پشت کارت. دسته طوری چیده شده که کارت‌های مرحلهٔ I اول بیایند.</span></span></li></ol>
+    </div>
       <ul class="en">
         <li>Start with 1 objective; draw 1 more each Refresh Phase. No hand limit, and objectives don't count toward the mission limit.</li>
         <li>Play only <strong>one</strong> objective per combat and <strong>one</strong> per Refresh Phase. You are never forced to play one.</li>

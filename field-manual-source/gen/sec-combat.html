@@ -68,7 +68,7 @@
         <li><div><span class="step-t en">Destroy units.</span><span class="step-t fa">نابودی یگان‌ها.</span> <span class="en">A unit with damage ≥ its health is placed on its owner's faction sheet and destroyed at the <strong>end of this step</strong> (space or ground battle). Until then it still attacks this round. Smaller damage is tracked with damage markers under the miniature; they last until the end of the combat.</span><span class="fa">یگانی که آسیبش ≥ <bdi class="t" data-k="Health">Health</bdi> آن است روی <bdi class="t" data-k="Faction sheet">Faction sheet</bdi> صاحبش گذاشته می‌شود و در <strong>پایان همین مرحله</strong> (نبرد فضایی یا زمینی) نابود می‌شود. تا آن موقع در این دور هنوز حمله می‌کند. آسیب کمتر با <bdi class="t" data-k="Damage marker">Damage marker</bdi> زیر مینیاتور ثبت می‌شود و تا پایان نبرد باقی می‌ماند.</span></div></li>
       </ol>
 
-      <div class="console" id="dmgTool">
+      <figure class="fig "><img src="assets/img/fig-attack-values.png" alt="Attack values (black and red) and health value, as printed on the faction sheet." loading="lazy" ><figcaption><span class="en">Attack values (black and red) and health value, as printed on the faction sheet.</span><span class="fa">ارزش‌های حمله (مشکی و قرمز) و Health، همان‌طور که روی Faction sheet چاپ شده است.</span></figcaption></figure><div class="console" id="dmgTool">
         <div class="console-title"><span class="console-kind"><span class="en">Tool</span><span class="fa">ابزار</span></span><h4><span class="en">Which units can this die hit?</span><span class="fa">این تاس به کدام یگان‌ها می‌خورد؟</span></h4></div>
         <div class="ctrl-row"><span class="ctrl-label"><span class="en">Attacker</span><span class="fa">مهاجم</span></span>
           <div class="seg" role="group" aria-label="Attacker"><button type="button" data-dx="att" data-v="emp" aria-pressed="true"><span class="en">Empire</span><span class="fa">امپراتوری</span></button><button type="button" data-dx="att" data-v="reb" aria-pressed="false"><span class="en">Rebels</span><span class="fa">شورشیان</span></button></div>
@@ -123,7 +123,7 @@
 
       <div class="console" id="walk">
         <div class="console-title"><span class="console-kind"><span class="en">Walkthrough</span><span class="fa">گام‌به‌گام</span></span><h4><span class="en">Battle over Yavin</span><span class="fa">نبرد بر فراز <bdi class="t" data-k="Yavin">Yavin</bdi></span></h4></div>
-        <div class="wt">
+        <figure class="fig plate"><img src="assets/img/fig-combat-example.jpg" alt="" loading="lazy" class="zoomable"></figure><div class="wt">
           <div class="wt-board">
             <div class="fleet"><div class="fh"><span><span class="en">Empire · Darth Vader</span><span class="fa">امپراتوری · <bdi class="t" data-k="Darth Vader">Darth Vader</bdi></span></span><span class="tag emp" style="font-size:.65rem">2 / 3</span></div><div id="wtEmp"></div></div>
             <div class="fleet"><div class="fh"><span><span class="en">Dice / cards in play</span><span class="fa">تاس / کارت‌های در جریان</span></span></div><div class="dicebar" id="wtDice"></div></div>
@@ -140,3 +140,4 @@
           </div>
         </div>
       </div>
+<a class="toollink" href="combat.html"><img class="mk" src="assets/img/mk-imperial-loyalty.png" alt=""><span><b><span class="en">Open the battle helper</span><span class="fa">باز کردن دستیار نبرد</span></b><span><span class="en">Enter the units in the system and it works out dice, cards and special cases.</span><span class="fa">یگان‌های منظومه را وارد کنید تا تاس‌ها، کارت‌ها و حالت‌های خاص را حساب کند.</span></span></span><svg aria-hidden="true" class="flip"><use href="#u-next"/></svg></a>

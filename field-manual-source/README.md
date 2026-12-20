@@ -11,11 +11,10 @@ Everything needed to change and rebuild the site in `..\field-manual`.
 | `src/app.js` | Shared shell: top bar, seat (side, players, game type), language, quick reference, and the handling of English game terms inside Farsi text. |
 | `src/data-extra.js` | Game data read from the board: the 32 systems with their resource icons and queue numbers, which systems share a border, what each icon builds, the first-game layout. |
 | `src/app-head.css`, `src/app-tail.css` | Colours, fonts and all new styles. |
-| `gen/` | Rule text, rulings, glossary (`G.js`), unit numbers (`U.js`) and the learning tools carried over from the first single-page guide. Edit these files directly. |
-| `build/build.mjs` | Assembles the site. `build/rules-edits.mjs` holds the per-topic changes that put the original figures into the rule text. |
+| `gen/` | The rules: one file per topic (`sec-<topic>.html`, its final HTML, and `sec-<topic>.head.json`, its title and lead), the situations and glossary sections, the glossary data (`G.js`), unit numbers (`U.js`), the older styles (`old.css`) and the learning tools from the first guide (`oldjs-*.js`). Edit these files directly. |
+| `build/build.mjs` | Assembles the site: the pages, `assets/app.css` and the scripts. It does not touch pictures or fonts. |
 | `manifest.json` | Every picture cut from the rulebook: page, rectangle in points, options. |
 | `iconset.json` | Outlines of the rulebook's own icon font (dice faces, skill icons). |
-| `adjacency.json` | Which systems share a border, computed from `Probe Deck sheet.pdf`. A copy lives in `src/data-extra.js`. |
 | `tools/` | Rebuild and test scripts, and the tools that extract artwork from the PDFs. |
 
 ## Rebuild
@@ -105,6 +104,6 @@ Keep class names specific. A short name used for two different things breaks one
 
 The pages also load the styles carried over from the first guide (`gen/old.css`). An Imperial map marker once picked up the rulings search-box style because its class was called `search`. After adding classes, run `node tools/classclash.mjs .` and check what it lists; most hits are scoped old rules (such as `.target .mk`) that do no harm.
 
-Borders: `node adjacency.mjs "../../Probe Deck sheet.pdf" ../adjacency.json debug.png`, then paste the result into `var ADJ` in `src/data-extra.js`.
+Borders: `node adjacency.mjs "../../Probe Deck sheet.pdf" adjacency.json debug.png` (from `tools`), then paste the result into `var ADJ` in `src/data-extra.js`; the JSON file itself is not kept.
 
 Fonts are the `woff2` files of Saira, IBM Plex Sans and Vazirmatn from the `@fontsource` packages.

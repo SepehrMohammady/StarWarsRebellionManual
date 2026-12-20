@@ -1,18 +1,5 @@
-<div class="tile" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center">
-        <span class="stats" aria-hidden="true"><svg class="res" style="color:var(--space)"><use href="#r-circ"/></svg><span class="sq b">1</span><span class="sq r">2</span><span class="hp r">4</span><span class="cap">6</span></span>
-        <div class="small" style="flex:1 1 280px;min-width:0">
-          <span class="en">Left to right: <strong>resource icon</strong> that builds it · <strong>black attack</strong> dice · <strong>red attack</strong> dice · <strong>health</strong> (the circle's colour decides which hits can damage it) · <strong>transport capacity</strong>.</span>
-          <span class="fa">از چپ به راست: <strong>نماد منبعی</strong> که آن را می‌سازد · تاس‌های <strong>حملهٔ مشکی</strong> · تاس‌های <strong>حملهٔ قرمز</strong> · <strong><bdi class="t" data-k="Health">Health</bdi></strong> (رنگ دایره تعیین می‌کند کدام <bdi class="t" data-k="Hit">Hit</bdi>ها به آن آسیب می‌زنند) · <strong><bdi class="t" data-k="Transport capacity">Transport capacity</bdi></strong>.</span>
-        </div>
-      </div>
-
-      <div class="ctrl-row" style="margin-top:1rem">
-        <div class="seg" role="group" aria-label="Faction filter"><button type="button" data-uf="all" aria-pressed="true"><span class="en">Both</span><span class="fa">هر دو</span></button><button type="button" data-uf="emp" aria-pressed="false"><span class="en">Empire</span><span class="fa">امپراتوری</span></button><button type="button" data-uf="reb" aria-pressed="false"><span class="en">Rebels</span><span class="fa">شورشیان</span></button></div>
-        <div class="seg" role="group" aria-label="Theater filter"><button type="button" data-ut="all" aria-pressed="true"><span class="en">All</span><span class="fa">همه</span></button><button type="button" data-ut="space" aria-pressed="false"><span class="en">Space</span><span class="fa">فضا</span></button><button type="button" data-ut="ground" aria-pressed="false"><span class="en">Ground</span><span class="fa">زمین</span></button></div>
-      </div>
-      <div class="units" id="unitGrid"></div>
-
-      <h3><span class="en">Unit types</span><span class="fa">انواع یگان</span></h3>
+<p><span class="en">Every unit's numbers are printed on the faction sheets. These are the real sheets; the Units page explains each row.</span><span class="fa">اعداد هر یگان روی Faction sheetها چاپ شده است. این‌ها برگه‌های واقعی‌اند؛ صفحهٔ یگان‌ها هر ردیف را توضیح می‌دهد.</span></p>
+      <div class="g2"><img class="sheetimg zoomable" src="assets/img/sheet-imperial.jpg" alt="Galactic Empire faction sheet" loading="lazy"><img class="sheetimg zoomable" src="assets/img/sheet-rebel.jpg" alt="Rebel Alliance faction sheet" loading="lazy"></div><a class="toollink" href="units.html"><img class="mk" src="assets/img/mk-imperial-loyalty.png" alt=""><span><b><span class="en">Open the units page</span><span class="fa">باز کردن صفحهٔ یگان‌ها</span></b><span><span class="en">Each unit with its printed row, what it rolls and what can hurt it.</span><span class="fa">هر یگان با ردیف چاپی‌اش، تاس‌هایی که می‌اندازد و آنچه به آن آسیب می‌زند.</span></span></span><svg aria-hidden="true" class="flip"><use href="#u-next"/></svg></a><h3><span class="en">Unit types</span><span class="fa">انواع یگان</span></h3>
       <div class="tbl rowhead"><table>
         <thead><tr><th><span class="en">Type</span><span class="fa">نوع</span></th><th><span class="en">Definition</span><span class="fa">تعریف</span></th><th><span class="en">Members</span><span class="fa">اعضا</span></th></tr></thead>
         <tbody>
@@ -29,12 +16,12 @@
       <div class="tbl"><table>
         <thead><tr><th><span class="en">Icon</span><span class="fa">نماد</span></th><th><span class="en">Empire builds</span><span class="fa">امپراتوری می‌سازد</span></th><th><span class="en">Rebels build (choose one)</span><span class="fa">شورشیان می‌سازند (یکی را انتخاب کنید)</span></th></tr></thead>
         <tbody>
-          <tr><td><svg class="res" style="color:var(--space)" aria-label="blue triangle"><use href="#r-tri"/></svg></td><td>TIE Fighter</td><td>X-wing · Y-wing · Rebel Transport</td></tr>
-          <tr><td><svg class="res" style="color:var(--space)" aria-label="blue circle"><use href="#r-circ"/></svg></td><td>Assault Carrier</td><td>Corellian Corvette</td></tr>
-          <tr><td><svg class="res" style="color:var(--space)" aria-label="blue square"><use href="#r-sq"/></svg></td><td>Star Destroyer</td><td>Mon Calamari Cruiser</td></tr>
-          <tr><td><svg class="res" style="color:var(--ground)" aria-label="orange triangle"><use href="#r-tri"/></svg></td><td>Stormtrooper</td><td>Rebel Trooper</td></tr>
-          <tr><td><svg class="res" style="color:var(--ground)" aria-label="orange circle"><use href="#r-circ"/></svg></td><td>AT-ST</td><td>Airspeeder</td></tr>
-          <tr><td><svg class="res" style="color:var(--ground)" aria-label="orange square"><use href="#r-sq"/></svg></td><td>AT-AT</td><td>Shield Generator · Ion Cannon</td></tr>
+          <tr><td><img class="res" src="assets/img/res-blue-triangle.png" alt="blue triangle"></td><td>TIE Fighter</td><td>X-wing · Y-wing · Rebel Transport</td></tr>
+          <tr><td><img class="res" src="assets/img/res-blue-circle.png" alt="blue circle"></td><td>Assault Carrier</td><td>Corellian Corvette</td></tr>
+          <tr><td><img class="res" src="assets/img/res-blue-square.png" alt="blue square"></td><td>Star Destroyer</td><td>Mon Calamari Cruiser</td></tr>
+          <tr><td><img class="res" src="assets/img/res-orange-triangle.png" alt="orange triangle"></td><td>Stormtrooper</td><td>Rebel Trooper</td></tr>
+          <tr><td><img class="res" src="assets/img/res-orange-circle.png" alt="orange circle"></td><td>AT-ST</td><td>Airspeeder</td></tr>
+          <tr><td><img class="res" src="assets/img/res-orange-square.png" alt="orange square"></td><td>AT-AT</td><td>Shield Generator · Ion Cannon</td></tr>
         </tbody>
       </table></div>
       <p class="en small muted">Super Star Destroyers, Death Stars and the Death Star Under Construction have a special (teal) icon: they can't be built from resource icons and only arrive through card abilities.</p>

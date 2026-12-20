@@ -1,51 +1,31 @@
-// Assembles the static site.  usage: node build.mjs <scratchpadDir> <outDir>
+// Assembles the static site.  usage: node build.mjs <sourceDir> <outDir>
 import fs from "fs";
 import path from "path";
-import { common, edits, block } from "./rules-edits.mjs";
 
 const [, , S, OUT] = process.argv;
 const SRC = S + "/src", GEN = S + "/gen";
 const rd = (f) => fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n");
 const wr = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
 const bi = (en, fa) => `<span class="en">${en}</span><span class="fa">${fa}</span>`;
+// balanced block finder: returns [start, end) of the element opening at `start`
+const block = (html, start, tag = "div") => {
+  const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, "g");
+  re.lastIndex = start;
+  let depth = 0, m;
+  while ((m = re.exec(html))) {
+    if (m[1]) { depth--; if (depth === 0) return [start, m.index + m[0].length]; }
+    else depth++;
+  }
+  throw new Error("unbalanced block at " + start);
+};
 
 /* ---------- assets ---------- */
-fs.mkdirSync(OUT + "/assets/img", { recursive: true });
-fs.mkdirSync(OUT + "/assets/fonts", { recursive: true });
+// Pictures (assets/img) and fonts (assets/fonts) exist only in the built site; the build leaves them alone.
 fs.mkdirSync(OUT + "/assets/js", { recursive: true });
-// Images and fonts are copied only when their source folders exist. The source kept in the project has
-// neither (they are large and already sit in the built site), so a rebuild leaves them as they are.
-let nImg = 0;
-if (fs.existsSync(S + "/assets")) {
-  for (const f of fs.readdirSync(S + "/assets")) { if (/\.(png|jpg)$/.test(f)) { fs.copyFileSync(S + "/assets/" + f, OUT + "/assets/img/" + f); nImg++; } }
-} else nImg = fs.readdirSync(OUT + "/assets/img").length;
-const FONTS = [
-  ["@fontsource/saira/files/saira-latin-600-normal.woff2"], ["@fontsource/saira/files/saira-latin-700-normal.woff2"],
-  ["@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2"], ["@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-italic.woff2"],
-  ["@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2"], ["@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2"],
-  ["@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2"],
-];
-for (const [f] of FONTS) { const p = S + "/fonts/node_modules/" + f; if (fs.existsSync(p)) fs.copyFileSync(p, OUT + "/assets/fonts/" + path.basename(f)); }
+const nImg = fs.readdirSync(OUT + "/assets/img").length;
 
 /* ---------- css ---------- */
-let old = rd(GEN + "/old.css");
-old = old.slice(old.indexOf("/* ---------- language switching ---------- */"));
-const dropSection = (css, name) => {
-  const a = css.indexOf(`/* ---------- ${name} ---------- */`);
-  if (a < 0) throw new Error("css section not found: " + name);
-  const b = css.indexOf("/* ----------", a + 10);
-  return css.slice(0, a) + css.slice(b);
-};
-for (const n of ["top bar", "layout", "hero"]) old = dropSection(old, n);
-const extra = `
-/* ---------- legacy tool tweaks ---------- */
-.planet .real{clip-path:none;background:none;width:60px;height:54px}
-.planet .real img{width:100%;height:100%;object-fit:contain;display:block}
-.planet .mk1.real{inset-inline-end:-6px;bottom:0} .planet .mk2.real{inset-inline-end:22px;bottom:26px}
-.qunit img.res{width:1.05rem;height:1.05rem}
-.wt .fig{grid-column:1 / -1}
-`;
-wr(OUT + "/assets/app.css", rd(SRC + "/app-head.css") + "\n" + old + extra + rd(SRC + "/app-tail.css"));
+wr(OUT + "/assets/app.css", rd(SRC + "/app-head.css") + "\n" + rd(GEN + "/old.css") + rd(SRC + "/app-tail.css"));
 
 /* ---------- data + icons ---------- */
 const Gsrc = rd(GEN + "/G.js"), Usrc = rd(GEN + "/U.js");
@@ -54,7 +34,7 @@ wr(OUT + "/assets/icons.js", "/* Icon outlines taken from the rulebooks' own ico
 wr(OUT + "/assets/app.js", rd(SRC + "/app.js"));
 
 /* ---------- legacy tools (the learning tools from the first guide) ---------- */
-const legacyBlocks = ["transport-check", "mission-resolver", "damage-explorer", "combat-walkthrough", "loyalty-simulator", "build-queue", "rulings-search", "glossary-table"].map(n => rd(`${GEN}/oldjs-${n}.js`)).join("\n");
+const legacyBlocks = ["transport-check", "damage-explorer", "combat-walkthrough", "loyalty-simulator", "build-queue", "rulings-search", "glossary-table"].map(n => rd(`${GEN}/oldjs-${n}.js`)).join("\n");
 let legacy = `/* Learning tools carried over from the first guide. Each block only runs if its panel is on the page. */
 (function () {
   "use strict";
@@ -63,12 +43,6 @@ let legacy = `/* Learning tools carried over from the first guide. Each block on
 ${legacyBlocks}
 })();
 `;
-const patch = (s, a, b) => { if (!s.includes(a)) throw new Error("legacy patch target missing: " + a.slice(0, 70)); return s.split(a).join(b); };
-legacy = patch(legacy, 'm1.className = "mk1 " + (S.loy === "reb" ? "mk-reb" : "mk-imp"); m1.textContent = S.loy === "reb" ? "REBEL" : "IMP";',
-  'm1.className = "mk1 real"; m1.innerHTML = \'<img src="assets/img/\' + (S.loy === "reb" ? "mk-rebel-loyalty" : "mk-imperial-loyalty") + \'.png" alt="">\';');
-legacy = patch(legacy, 'm2.className = "mk2 mk-subj"; m2.textContent = "SUBJ";', 'm2.className = "mk2 real"; m2.innerHTML = \'<img src="assets/img/mk-subjugation.png" alt="">\';');
-// the die explorer shows each unit's printed attack/health boxes instead of a drawn health chip
-legacy = patch(legacy, `'"><span class="hp ' + (u.hp ? u.hc : "none") + '">' + (u.hp || "–") + "</span><span>"`, `'">' + S0.ustat(u) + "<span>"`);
 wr(OUT + "/assets/js/tools-legacy.js", legacy);
 
 /* ---------- page shell ---------- */
@@ -97,35 +71,27 @@ ${scripts.map(s => `<script src="assets/js/${s}.js"></script>`).join("\n")}
 </html>
 `;
 
-/* ---------- old sections, transformed ---------- */
+/* ---------- rule sections (gen/sec-*.html: each topic's final HTML) ---------- */
 const TOPICS = ["overview", "components", "setup", "round", "leaders", "assignment", "command", "missions", "combat", "units", "systems", "base", "refresh", "victory", "deathstar", "captured", "action", "team", "reference"];
 const sec = {};
-for (const id of [...TOPICS, "situations", "glossary"]) {
-  let h = rd(`${GEN}/sec-${id}.html`);
-  const head = JSON.parse(rd(`${GEN}/sec-${id}.head.json`));
-  h = common(h);
-  if (edits[id]) h = edits[id](h);
-  sec[id] = { h, head };
-}
-// blocks reused on the new tool pages
-const oldBlock = (id, marker) => { const h = common(rd(`${GEN}/sec-${id}.html`)); const i = h.indexOf(marker); if (i < 0) throw new Error("old block missing: " + marker); const [a, b] = block(h, i); return h.slice(a, b); };
+for (const id of [...TOPICS, "situations", "glossary"]) sec[id] = { h: rd(`${GEN}/sec-${id}.html`), head: JSON.parse(rd(`${GEN}/sec-${id}.head.json`)) };
+// tool panels from the rules that the battle helper page shows too ({{old:id}} in src/pages)
+const oldBlock = (id, marker) => { const h = sec[id].h; const i = h.indexOf(marker); if (i < 0) throw new Error("old block missing: " + marker); const [a, b] = block(h, i); return h.slice(a, b); };
 const OLD = {
-  missionTool: oldBlock("missions", '<div class="console" id="missionTool">'),
   dmgTool: oldBlock("combat", '<div class="console" id="dmgTool">'),
   transportTool: oldBlock("command", '<div class="console" id="transportTool">'),
 };
 
 /* ---------- rules.html ---------- */
 {
-  const TITLES_FIX = { setup: { title: bi("Setup", "چیدمان"), lead: bi("Ten steps before the first round.", "ده مرحله پیش از دور اول.") } };
-  const nav = TOPICS.map((id, i) => `<li><a href="#${id}"><span class="n">${String(i + 1).padStart(2, "0")}</span><span>${(TITLES_FIX[id] || sec[id].head).title}</span></a></li>`).join("\n");
+  const nav = TOPICS.map((id, i) => `<li><a href="#${id}"><span class="n">${String(i + 1).padStart(2, "0")}</span><span>${sec[id].head.title}</span></a></li>`).join("\n");
   const arts = TOPICS.map((id, i) => {
-    const hd = TITLES_FIX[id] || sec[id].head;
+    const hd = sec[id].head;
     const prev = TOPICS[i - 1], next = TOPICS[i + 1];
     return `<article class="topic chapter" id="${id}">
 <div class="ch-head"><span class="ch-num">${String(i + 1).padStart(2, "0")}</span><h2>${hd.title}</h2><p>${hd.lead}</p></div>
 ${sec[id].h}
-<div class="topic-nav">${prev ? `<a class="button" href="#${prev}"><svg class="flip" aria-hidden="true"><use href="#u-prev"/></svg>${(TITLES_FIX[prev] || sec[prev].head).title}</a>` : "<span></span>"}${next ? `<a class="button primary" href="#${next}">${(TITLES_FIX[next] || sec[next].head).title}<svg class="flip" aria-hidden="true"><use href="#u-next"/></svg></a>` : ""}</div>
+<div class="topic-nav">${prev ? `<a class="button" href="#${prev}"><svg class="flip" aria-hidden="true"><use href="#u-prev"/></svg>${sec[prev].head.title}</a>` : "<span></span>"}${next ? `<a class="button primary" href="#${next}">${sec[next].head.title}<svg class="flip" aria-hidden="true"><use href="#u-next"/></svg></a>` : ""}</div>
 </article>`;
   }).join("\n");
   const body = `<div class="page-head">

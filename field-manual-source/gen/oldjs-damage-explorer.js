@@ -15,7 +15,7 @@
       $("#dTargets").innerHTML = U.filter(function (u) { return u.f === def && u.th === S.th; }).map(function (u) {
         var yes = S.face !== "spe" && u.hp > 0 && (S.face === "dir" || u.hc === S.col);
         var why = !u.hp ? L("no health", "بدون Health") : "";
-        return '<div class="target ' + (yes ? "yes" : "no") + '"><span class="hp ' + (u.hp ? u.hc : "none") + '">' + (u.hp || "–") + "</span><span>" + esc(u.n) + (why ? ' <span class="muted">(' + why + ")</span>" : "") + '</span><span class="mk">' + (yes ? "✓" : "✗") + "</span></div>";
+        return '<div class="target ' + (yes ? "yes" : "no") + '">' + S0.ustat(u) + "<span>" + esc(u.n) + (why ? ' <span class="muted">(' + why + ")</span>" : "") + '</span><span class="mk">' + (yes ? "✓" : "✗") + "</span></div>";
       }).join("");
     }
     box.addEventListener("click", function (e) {

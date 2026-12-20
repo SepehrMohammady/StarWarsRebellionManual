@@ -657,6 +657,8 @@ html[dir="rtl"] .task.mine{box-shadow:inset -3px 0 0 var(--accent)}
 .ttrack-wrap .ttrack{min-width:620px}
 .meter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-block:.8rem}
 @media (max-width:560px){.meter{grid-template-columns:minmax(0,1fr)}}
+.meter.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:760px){.meter.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .meter > div{border:1px solid var(--c-line);background:var(--c-raised);padding:.6rem .8rem;min-width:0}
 .meter .v{font-family:var(--display);font-size:1.8rem;font-weight:700;line-height:1;display:flex;align-items:center;gap:.5rem}
 .meter .l{font-size:var(--s-xs);color:var(--c-muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.3rem}
@@ -712,7 +714,7 @@ html[data-lang="fa"] .phases button b{font-family:var(--fa);text-transform:none;
 .mpin.sab img{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 8px rgb(255 60 40 / .95))}
 .mpin.probe{width:4.4%}
 .mpin.probe img{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 8px rgb(255 170 60 / .95))}
-.mpin.imp.held{width:4.8%}
+.mpin.imp.held,.mpin.subj.held{width:4.8%}
 .mpin.dest{width:8.2%}
 .mpin.dest img{filter:drop-shadow(0 0 7px rgb(255 96 40 / .95))}
 .mpin.badge{width:auto;aspect-ratio:auto;z-index:3;font:700 .8rem/1 var(--body);letter-spacing:.02em;padding:.32rem .62rem;border-radius:999px;white-space:nowrap;color:#fff;background:#0b0f15;box-shadow:0 0 0 2px #fff,0 0 14px 2px rgb(255 255 255 / .35)}

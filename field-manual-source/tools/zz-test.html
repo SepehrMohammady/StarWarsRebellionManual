@@ -135,6 +135,16 @@ async function run() {
   log(text(d, ".meter .v").indexOf("29") === 0, "galaxy: two probes leave 29", text(d, ".meter .v"));
   click(d, '[data-brush="clue"]'); await wait(30); click(d, '.hs[data-sys="yavin"]'); await wait(60);
   log(qa(d, ".console .syslist .sysitem").length === 4, "galaxy: clue at Yavin leaves Yavin + 3 neighbours", String(qa(d, ".console .syslist .sysitem").length));
+  click(d, "#gxSearchClear"); await wait(40);
+  click(d, '[data-brush="subj"]'); await wait(30); click(d, '.hs[data-sys="naboo"]'); await wait(60);
+  log(text(d, ".meter .v").indexOf("30") === 0 && !!q(d, '.mpin.subj.held img[src$="mk-subjugation.png"]'), "galaxy: a subjugation mark crosses the system off", text(d, ".meter .v"));
+  click(d, '[data-brush="imp"]'); await wait(30); click(d, '.hs[data-sys="naboo"]'); await wait(60);
+  log(qa(d, ".mpin.subj.held").length === 0 && qa(d, ".mpin.imp.held").length === 1 && text(d, ".meter .v").indexOf("30") === 0, "galaxy: Imperial loyalty replaces subjugation on the same system");
+  click(d, '.hs[data-sys="hoth"]'); await wait(60);
+  log(qa(d, ".mpin.imp.held").length === 1 && text(d, ".meter .v").indexOf("30") === 0, "galaxy: a remote system takes no loyalty mark");
+  click(d, '[data-brush="subj"]'); await wait(30); click(d, '.hs[data-sys="hoth"]'); await wait(60);
+  log(text(d, ".meter .v").indexOf("29") === 0, "galaxy: ground units in a remote system cross it off", text(d, ".meter .v"));
+  click(d, "#gxSearchClear"); await wait(40);
   click(d, '#gxModes [data-mode="ctrl"]'); await wait(60);
   click(d, "#gxFirst"); await wait(60);
   click(d, '[data-view="emp"]'); await wait(60);

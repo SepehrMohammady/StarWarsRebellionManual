@@ -4,9 +4,13 @@
   var S = window.SWR, $ = S.$, $$ = S.$$, L = S.L, N = S.N, D = S.D, I = S.IMG;
   var SYS = D.SYSTEMS, byId = {}; SYS.forEach(function (s) { byId[s.id] = s; });
   var FIRST_IMP = ["corellia", "mandalore", "saleucami", "sullust", "mustafar"];
-  var def = function () { return { mode: "info", sel: "", brush: "probe", probe: {}, imp: {}, clue: {}, ctrl: {}, baseOff: false, zoom: false, view: "" }; };
+  /* base search marks: probe = probe card in hand, imp = Imperial loyalty marker, subj = subjugation marker or
+     Imperial ground units (remote systems never get markers), clue = Rebels moved to/from the base there */
+  var def = function () { return { mode: "info", sel: "", brush: "probe", probe: {}, imp: {}, subj: {}, clue: {}, ctrl: {}, baseOff: false, zoom: false, view: "" }; };
   var st = S.store.json("swr.galaxy", null) || def();
-  ["probe", "imp", "clue", "ctrl"].forEach(function (k) { if (!st[k]) st[k] = {}; });
+  ["probe", "imp", "subj", "clue", "ctrl"].forEach(function (k) { if (!st[k]) st[k] = {}; });
+  var held = function (id) { return st.imp[id] || st.subj[id]; };
+  var count = function (o) { return Object.keys(o).filter(function (k) { return o[k]; }).length; };
   if (location.hash === "#probes") st.mode = "search"; else if (location.hash === "#build") st.mode = "ctrl";
   var save = function () { S.store.setJson("swr.galaxy", st); };
   var ctrl = function (id) { return st.ctrl[id] || (id === "coruscant" ? { l: "imp" } : {}); };
@@ -26,7 +30,7 @@
   function candidates() {
     var clues = Object.keys(st.clue).filter(function (k) { return st.clue[k]; });
     return SYS.filter(function (s) {
-      if (s.id === "coruscant" || st.probe[s.id] || st.imp[s.id]) return false;
+      if (s.id === "coruscant" || st.probe[s.id] || held(s.id)) return false;
       return clues.every(function (c) { return c === s.id || byId[c].adj.indexOf(s.id) >= 0; });
     });
   }
@@ -64,9 +68,9 @@
       var cls = "hs", inner = "", pressed = st.sel === s.id;
       if (st.mode === "info" && sel && sel.id !== s.id && sel.adj.indexOf(s.id) < 0) cls += " dim";
       if (st.mode === "search") {
-        var out = s.id === "coruscant" || st.probe[s.id] || st.imp[s.id] || (hasClue && !candIds[s.id]);
+        var out = s.id === "coruscant" || st.probe[s.id] || held(s.id) || (hasClue && !candIds[s.id]);
         if (out) { cls += " dim"; inner = '<span class="x"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#u-x"/></svg></span>'; }
-        else if (hasClue || Object.keys(st.probe).length + Object.keys(st.imp).length > 0) cls += " ok";
+        else if (hasClue || count(st.probe) + count(st.imp) + count(st.subj) > 0) cls += " ok";
       }
       h += '<button type="button" class="' + cls + '" data-sys="' + s.id + '" aria-pressed="' + pressed + '" aria-label="' + s.n + '" style="left:' + s.x + "%;top:" + s.y + '%">' + inner + "</button>";
       /* markers: x in % of the board width, y in % of its height (the board is twice as wide as it is tall) */
@@ -78,6 +82,7 @@
       if (st.mode === "search") {
         if (st.probe[s.id]) h += pin("probe", s.x - 3.3, s.y + 5.6, "mk-probe-back.png");
         if (st.imp[s.id]) h += pin("imp held", s.x + 3.3, s.y + 5.6, "mk-imperial-loyalty.png");
+        else if (st.subj[s.id]) h += pin("subj held", s.x + 3.3, s.y + 5.6, "mk-subjugation.png");
         if (st.clue[s.id]) h += badge("clue", L("base contact", "تماس پایگاه"));
       }
       if (st.mode === "ctrl") {
@@ -99,7 +104,8 @@
       var tg = function (v, pic, en, fa) { return '<button class="tg" type="button" data-brush="' + v + '" aria-pressed="' + (st.brush === v) + '">' + pic + L(en, fa) + "</button>"; };
       h += '<span class="ctrl-label" style="color:var(--muted)">' + L("A tap marks:", "هر ضربه علامت می‌زند:") + "</span>" +
         tg("probe", img("mk-probe-back.png", ""), "Probe card in my hand", "Probe card در دست من") +
-        tg("imp", img("mk-imperial-loyalty.png", ""), "My ground units or loyalty there", "یگان زمینی یا Loyalty من آنجاست") +
+        tg("imp", img("mk-imperial-loyalty.png", ""), "Imperial loyalty there", "Imperial loyalty آنجاست") +
+        tg("subj", img("mk-subjugation.png", ""), "Subjugated, or my ground units there", "Subjugated یا یگان زمینی من آنجاست") +
         tg("clue", img("mk-rebel-loyalty.png", ""), "Rebels moved to/from the base here", "شورشیان اینجا به پایگاه رفت‌وآمد کردند");
     }
     if (st.mode === "ctrl") h += '<button class="button sm" type="button" id="gxFirst">' + L("Load first-game setup", "بارگذاری چیدمان بازی اول") + '</button><button class="button sm ghost" type="button" id="gxCtrlClear">' + L("Clear control", "پاک کردن کنترل") + "</button>";
@@ -126,17 +132,18 @@
   }
 
   function searchPanel() {
-    var cand = candidates(), probes = Object.keys(st.probe).filter(function (k) { return st.probe[k]; }).length, imps = Object.keys(st.imp).filter(function (k) { return st.imp[k]; }).length;
+    var cand = candidates(), probes = count(st.probe), imps = count(st.imp), subjs = count(st.subj);
     var clues = Object.keys(st.clue).filter(function (k) { return st.clue[k]; });
     var h = '<div class="console"><div class="console-title"><span class="console-kind">' + L("Imperial search sheet", "برگهٔ جست‌وجوی امپراتوری") + "</span><h4>" + L("Where can the base still be?", "پایگاه هنوز کجا می‌تواند باشد؟") + '</h4><span class="grow"></span><button class="button sm" type="button" id="gxFirstProbe">' + L("First game: cross off the 5 starting Imperial systems", "بازی اول: خط زدن ۵ منظومهٔ آغازین امپراتوری") + '</button><button class="button sm" type="button" id="gxMoved">' + L("The base moved", "پایگاه جابه‌جا شد") + '</button><button class="button sm ghost" type="button" id="gxSearchClear">' + L("Clear sheet", "پاک کردن برگه") + "</button></div>";
-    h += '<div class="meter"><div><div class="l">' + L("Possible systems", "منظومه‌های ممکن") + '</div><div class="v">' + N(cand.length) + '<span class="small muted" style="font-family:var(--body);font-weight:400"> / ' + N(31) + "</span></div></div>" +
+    h += '<div class="meter four"><div><div class="l">' + L("Possible systems", "منظومه‌های ممکن") + '</div><div class="v">' + N(cand.length) + '<span class="small muted" style="font-family:var(--body);font-weight:400"> / ' + N(31) + "</span></div></div>" +
       '<div><div class="l">' + L("Probe cards marked", "Probe cardهای علامت‌خورده") + '</div><div class="v">' + img("mk-probe-back.png", "mk") + N(probes) + "</div></div>" +
-      '<div><div class="l">' + L("Held by your ground units or loyalty", "در اختیار یگان زمینی یا Loyalty شما") + '</div><div class="v">' + img("mk-imperial-loyalty.png", "mk") + N(imps) + "</div></div></div>";
+      '<div><div class="l">' + L("Imperial loyalty", "Imperial loyalty") + '</div><div class="v">' + img("mk-imperial-loyalty.png", "mk") + N(imps) + "</div></div>" +
+      '<div><div class="l">' + L("Subjugated or ground units", "Subjugated یا یگان زمینی") + '</div><div class="v">' + img("mk-subjugation.png", "mk") + N(subjs) + "</div></div></div>";
     if (clues.length) h += '<div class="alert"><b class="tagx">' + L("Clue", "سرنخ") + "</b><span>" + L("Rebel units moved between the base and ", "یگان‌های شورشی بین پایگاه و این منظومه‌ها جابه‌جا شدند: ") + clues.map(function (c) { return nameTag(byId[c]); }).join(" ") + L(", so the base is in one of those systems or next to it.", "؛ پس پایگاه در یکی از همین‌ها یا کنارشان است.") + "</span></div>";
     h += '<h4 class="sub">' + L("Still possible", "هنوز ممکن") + "</h4>" + (cand.length ? '<div class="syslist">' + cand.map(function (s) { return '<button class="sysitem" type="button" data-sys="' + s.id + '" style="background:var(--c-raised);border-color:var(--c-line);color:var(--c-fg)">' + nameTag(s) + '<span class="tailicons">' + (s.pop ? resIcons(s) : '<span class="small" style="color:var(--c-muted)">Remote</span>') + "</span></button>"; }).join("") + "</div>"
       : '<p class="verdict bad">' + L("No system fits. Check your marks: a clue may be out of date if the base moved.", "هیچ منظومه‌ای جور نیست. علامت‌ها را بررسی کنید: اگر پایگاه جابه‌جا شده باشد ممکن است سرنخی قدیمی باشد.") + "</p>");
     h += '<ul class="small"><li>' + L("A probe card in your hand is a system where the base is <strong>not</strong>. You draw 2 each Refresh Phase.", "هر Probe card در دست شما منظومه‌ای است که پایگاه آنجا <strong>نیست</strong>. در هر Refresh Phase دو کارت می‌کشید.") + "</li><li>" +
-      L("Your <strong>ground units</strong> or <strong>loyalty</strong> in a system would reveal the base there. Ships alone prove nothing.", "<strong>یگان زمینی</strong> یا <strong>Loyalty</strong> شما در یک منظومه پایگاه را آنجا آشکار می‌کند. ناو به تنهایی چیزی را ثابت نمی‌کند.") + "</li><li>" +
+      L("Your <strong>loyalty</strong> or <strong>ground units</strong> in a system would reveal the base there, so it is not in a system with your Imperial loyalty marker or a subjugation marker (a subjugation marker means your ground units are there). Remote systems never get markers: for your ground units in one, use the subjugation mark. Ships alone prove nothing.", "<strong>Loyalty</strong> یا <strong>یگان زمینی</strong> شما در یک منظومه پایگاه را آنجا آشکار می‌کند؛ پس پایگاه در منظومه‌ای که Imperial loyalty marker یا Subjugation marker دارد نیست (Subjugation marker یعنی یگان زمینی شما آنجاست). Remote systemها هرگز marker نمی‌گیرند: برای یگان زمینی شما در یکی از آن‌ها از علامت Subjugated استفاده کنید. ناو به تنهایی چیزی را ثابت نمی‌کند.") + "</li><li>" +
       L("Rebel units can only move between the “Rebel Base” space and the base's system or a system next to it, unless a mission says otherwise.", "یگان‌های شورشی فقط بین Rebel Base space و منظومهٔ پایگاه یا منظومهٔ کنار آن جابه‌جا می‌شوند، مگر Mission چیز دیگری بگوید.") + "</li><li>" +
       L("Coruscant has no probe card, so the base is never there.", "Coruscant هیچ Probe card ندارد، پس پایگاه هرگز آنجا نیست.") + "</li><li>" +
       L("These marks are secret. Keep this screen away from the Rebel player.", "این علامت‌ها محرمانه‌اند. این صفحه را از بازیکن شورشی دور نگه دارید.") + "</li></ul></div>";
@@ -190,14 +197,18 @@
       var id = b.getAttribute("data-sys");
       if (st.mode === "search" && id) {
         if (id === "coruscant") { S.toast(L("Coruscant has no probe card.", "Coruscant هیچ Probe card ندارد.")); return; }
+        if (st.brush === "imp" && !byId[id].pop) { S.toast(L("A remote system never has loyalty. For your ground units there, use the subjugation mark.", "Remote system هرگز Loyalty ندارد. برای یگان زمینی شما آنجا از علامت Subjugated استفاده کنید.")); return; }
         st[st.brush][id] = !st[st.brush][id];
+        /* a system has either an Imperial loyalty marker or a subjugation marker (its reverse side), never both */
+        if (st[st.brush][id] && st.brush === "imp") st.subj[id] = false;
+        if (st[st.brush][id] && st.brush === "subj") st.imp[id] = false;
       } else st.sel = st.sel === id ? "" : id;
     }
     else if (b.hasAttribute("data-brush")) st.brush = b.getAttribute("data-brush");
     else if (b.id === "gxZoom") st.zoom = !st.zoom;
     else if (b.id === "gxFirstProbe") { FIRST_IMP.forEach(function (id) { st.probe[id] = true; }); S.toast(L("5 systems crossed off.", "۵ منظومه خط خورد.")); }
     else if (b.id === "gxMoved") { st.clue = {}; S.toast(L("Clues cleared. Mark the old base's probe card, which the Rebel player hands you.", "سرنخ‌ها پاک شد. Probe card پایگاه قدیم را که بازیکن شورشی به شما می‌دهد علامت بزنید.")); }
-    else if (b.id === "gxSearchClear") { st.probe = {}; st.imp = {}; st.clue = {}; }
+    else if (b.id === "gxSearchClear") { st.probe = {}; st.imp = {}; st.subj = {}; st.clue = {}; }
     else if (b.id === "gxFirst") { loadFirst(); S.toast(L("First-game setup loaded.", "چیدمان بازی اول بارگذاری شد.")); }
     else if (b.id === "gxCtrlClear") { st.ctrl = {}; }
     else if (b.hasAttribute("data-loy")) { var v = b.getAttribute("data-loy"), c = Object.assign({}, ctrl(st.sel)); c.s = v[0] === "s"; c.l = v.replace(/^s/, ""); st.ctrl[st.sel] = c; }

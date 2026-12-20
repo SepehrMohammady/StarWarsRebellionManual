@@ -28,10 +28,11 @@ async function run() {
   /* ---- home ---- */
   d = await load("index.html"); errHook(d);
   log(qa(d, ".mainnav a").length === 10, "home: 10 nav links", String(qa(d, ".mainnav a").length));
-  var ban = q(d, ".art-band img");
-  log(!!ban && ban.complete && ban.naturalWidth > 0 && /hero-vader\.jpg$/.test(ban.currentSrc), "home: Darth Vader banner loads (desktop picture)", ban ? ban.currentSrc.split("/").pop() : "none");
-  var swl = q(d, ".home-title img.swlogo");
-  log(!!swl && swl.complete && swl.naturalWidth > 0 && swl.getBoundingClientRect().width > 100, "home: Star Wars logo above the title (a plain image)", swl ? Math.round(swl.getBoundingClientRect().width) + "px" : "none");
+  var cover = q(d, ".cover"), coverArt = cover ? f.contentWindow.getComputedStyle(cover, "::before").backgroundImage : "", coverImg = new Image();
+  coverImg.src = "assets/img/hero-vader.jpg"; await wait(120);
+  log(!!cover && /hero-vader\.jpg/.test(coverArt) && coverImg.naturalWidth > 0, "home: the cover shows the Darth Vader art (desktop picture)", coverArt.split("/").pop());
+  var swl = q(d, ".cover-title img.cover-logo");
+  log(!!swl && swl.complete && swl.naturalWidth > 0 && swl.getBoundingClientRect().width > 100, "home: the cover shows the yellow Star Wars logo (a plain image)", swl ? Math.round(swl.getBoundingClientRect().width) + "px" : "none");
   /* this test browser runs with file access allowed, so it would not notice a mask image that a normal browser refuses
      when the site is opened from disk: fail on any mask image instead */
   var masked = [];
@@ -330,8 +331,8 @@ async function run() {
   var meaning = q(d, "#glTable tbody tr td:last-child");
   log(!!meaning && meaning.getBoundingClientRect().right <= d.documentElement.clientWidth + 1 && meaning.getBoundingClientRect().width > 250, "phone lookup: glossary meanings get the full width", meaning ? Math.round(meaning.getBoundingClientRect().width) + "px" : "none");
   d = await load("index.html"); errHook(d); await wait(200);
-  var phBan = q(d, ".art-band img");
-  log(!!phBan && phBan.naturalWidth > 0 && /hero-vader-phone\.jpg$/.test(phBan.currentSrc), "phone home: loads the phone banner", phBan ? phBan.currentSrc.split("/").pop() : "none");
+  var phArt = f.contentWindow.getComputedStyle(q(d, ".cover"), "::before").backgroundImage;
+  log(/hero-vader-phone\.jpg/.test(phArt), "phone home: the cover uses the phone cut of the art", phArt.split("/").pop());
   log(f.contentWindow.getComputedStyle(q(d, ".backtop")).visibility === "hidden", "phone: back-to-top is hidden at the top of a page");
   d.documentElement.style.scrollBehavior = "auto";
   f.contentWindow.scrollTo(0, 3000); f.contentWindow.dispatchEvent(new Event("scroll")); await wait(100);

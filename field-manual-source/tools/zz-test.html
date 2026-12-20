@@ -30,6 +30,9 @@ async function run() {
   log(qa(d, ".mainnav a").length === 10, "home: 10 nav links", String(qa(d, ".mainnav a").length));
   var ban = q(d, ".art-band img");
   log(!!ban && ban.complete && ban.naturalWidth > 0 && /hero-vader\.jpg$/.test(ban.currentSrc), "home: Darth Vader banner loads (desktop picture)", ban ? ban.currentSrc.split("/").pop() : "none");
+  var swl = q(d, ".home-title .swlogo"), swlCs = swl ? f.contentWindow.getComputedStyle(swl) : null, swlImg = new Image();
+  swlImg.src = "assets/img/star-wars-logo.png"; await wait(150);
+  log(!!swl && swl.getBoundingClientRect().width > 100 && /star-wars-logo\.png/.test(swlCs.webkitMaskImage || swlCs.maskImage) && swlImg.naturalWidth > 0, "home: Star Wars logo above the title", swl ? Math.round(swl.getBoundingClientRect().width) + "px, image " + swlImg.naturalWidth + "px" : "none");
   click(d, '.seatcard[data-side="emp"]'); await wait(60);
   log(d.documentElement.getAttribute("data-side") === "emp", "home: seat set to Empire");
   click(d, '#optPlayers button[data-v="4"]'); await wait(60);

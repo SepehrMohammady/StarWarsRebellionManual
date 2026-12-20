@@ -86,6 +86,8 @@ The home-page banner is cut from a Darth Vader picture the user supplied: a wide
 .\tools\photo.ps1 -In "..\Temp\art-darth-vader-885523.jpg" -Out "..\field-manual\assets\img\hero-vader-phone.jpg" -Crop 0.36,0,1,0.711 -Width 900 -Quality 82
 ```
 
+`star-wars-logo.png` is the Star Wars logo the user supplied (`Temp\Star_wars2.svg.webp`), trimmed to its letters and saved as black on transparent, 1200 px wide (converted in Edge, which reads WebP, through a canvas). The home title shows it as a CSS mask (`.swlogo`), so it takes the text colour in both themes. The tab icon stays Darth Vader: the wordmark is too wide to read at 16–32 px.
+
 ## Phones
 
 Phone layouts live at the end of `src/app-tail.css` (the PHONES block). A table with long cells picks a phone layout through its wrapper: `<div class="tbl rowhead">` shows the first column as a title above the other two, and `<div class="tbl tailrow">` moves the last column onto its own line (`style="--cols:…"` sets the columns above it). `runtest.ps1` also loads every page 360 px wide, in English and Farsi, and fails if any page scrolls sideways.

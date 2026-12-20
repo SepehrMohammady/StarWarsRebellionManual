@@ -958,6 +958,9 @@ h1 bdi.l,h2 bdi.l,h3 bdi.l,h4 bdi.l,h5 bdi.l,.sysname bdi.l,.card h3 bdi.l{font-
 .ustat.lg{height:2.6rem}
 .targets{grid-template-columns:repeat(auto-fill,minmax(225px,1fr))}
 
+/* home title: the Star Wars logo above "Rebellion Manual". It is a mask, so it takes the text colour in both themes. */
+.swlogo{display:block;width:13rem;max-width:62%;aspect-ratio:1200/519;margin-bottom:.5rem;background:currentColor;-webkit-mask:url("img/star-wars-logo.png") center/contain no-repeat;mask:url("img/star-wars-logo.png") center/contain no-repeat}
+
 /* =====================================================================  PHONES  */
 /* back-to-top appears only once the page has been scrolled (app.js sets .show) */
 .backtop{opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
@@ -973,6 +976,7 @@ h1 bdi.l,h2 bdi.l,h3 bdi.l,h4 bdi.l,h5 bdi.l,.sysname bdi.l,.card h3 bdi.l{font-
 }
 @media (max-width:560px){
   .dock a,.dock button{font-size:.72rem}
+  .swlogo{width:9.5rem}
   /* setup: the ten step numbers share the width instead of running off the edge */
   .wiz-steps{gap:2px}
   .wiz-steps li{flex:1 1 0;min-width:0}

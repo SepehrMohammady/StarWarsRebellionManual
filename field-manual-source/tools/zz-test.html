@@ -227,7 +227,7 @@ async function run() {
   click(d, "#menuBtn"); await wait(40);
   d = await load("rules.html#team"); errHook(d);
   broken = qa(d, ".topic.on img").filter(function (im) { return im.complete && im.naturalWidth === 0; }).map(function (im) { return im.getAttribute("src"); });
-  log(!!q(d, '.topic.on img[src$="sheet-imperial-team.jpg"]') && broken.length === 0, "rules: team topic shows the team-game sheet", broken.join(","));
+  log(!!q(d, '.topic.on img[src$="sheet-imperial-team.jpg"]') && !!q(d, '.topic.on img[src$="sheet-rebel-team.jpg"]') && broken.length === 0, "rules: team topic shows both team-game sheets", broken.join(","));
 
   /* ---- team game turn order ---- */
   localStorage.setItem("swr.profile", JSON.stringify({ side: "both", players: 4, role: "both", mode: "first" }));
@@ -235,13 +235,13 @@ async function run() {
   d = await load("play.html"); errHook(d);
   click(d, '.stage-foot [data-go="1"]'); await wait(60);
   log(qa(d, ".turn").length === 4, "team game: four turn slots", String(qa(d, ".turn").length));
-  log(text(d, ".turn.active h4").indexOf("initiative 1") >= 0, "team game: initiative 1 acts first", text(d, ".turn.active h4"));
+  log(text(d, ".turn.active h4").indexOf("Rebel Admiral (initiative 1)") >= 0, "team game: Rebel Admiral (1) acts first", text(d, ".turn.active h4"));
   click(d, '[data-act="done"]'); await wait(40);
-  log(text(d, ".turn.active h4").indexOf("Admiral") >= 0, "team game: Imperial Admiral (2) acts second", text(d, ".turn.active h4"));
+  log(text(d, ".turn.active h4").indexOf("Imperial Admiral (initiative 2)") >= 0, "team game: Imperial Admiral (2) acts second", text(d, ".turn.active h4"));
   click(d, '[data-act="done"]'); await wait(40);
-  log(text(d, ".turn.active h4").indexOf("General") >= 0, "team game: Imperial General (3) acts third", text(d, ".turn.active h4"));
+  log(text(d, ".turn.active h4").indexOf("Imperial General (initiative 3)") >= 0, "team game: Imperial General (3) acts third", text(d, ".turn.active h4"));
   click(d, '[data-act="done"]'); await wait(40);
-  log(text(d, ".turn.active h4").indexOf("initiative 4") >= 0, "team game: initiative 4 acts last", text(d, ".turn.active h4"));
+  log(text(d, ".turn.active h4").indexOf("Rebel General (initiative 4)") >= 0, "team game: Rebel General (4) acts last", text(d, ".turn.active h4"));
   localStorage.setItem("swr.profile", JSON.stringify({ side: "emp", players: 2, role: "both", mode: "first" }));
   localStorage.removeItem("swr.game");
 

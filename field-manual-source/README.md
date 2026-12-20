@@ -70,6 +70,16 @@ node rotcrop.mjs ltp-p06-127-103x143.png apple-touch-icon.png 0.1796 0.0385 0.62
 
 Icons: `node glyphs.mjs <folder> SWRebellionIcons "<Learn to Play.pdf>" "<Rules Reference.pdf>"`, then `node iconset.mjs <folder> ../iconset.json`.
 
+## Pictures from photos
+
+`tools\photo.ps1` (Windows PowerShell, nothing to install) cuts a picture out of a phone photo or any other image: it stands the photo upright, crops, straightens, turns and resizes it, and saves a new file with **no metadata** (no camera details, no GPS location). The site is published, so never copy a phone photo into it as it is.
+
+Photos are handed over in the `Temp` folder next to this one, which git ignores. Run from this folder:
+
+```
+.\tools\photo.ps1 -In "..\Temp\photo-faction-sheets-team-side.jpg" -Out "..\field-manual\assets\img\sheet-rebel-team.jpg" -Crop 0.0788,0.2332,0.4757,0.8289 -Angle -0.16 -Turn 270 -Width 1386 -Gain 1.08
+```
+
 ## Class names
 
 Keep class names specific. A short name used for two different things breaks one of them: the page button class was once called `b`, the same name as the black-die colour, so black dice looked and behaved like buttons.

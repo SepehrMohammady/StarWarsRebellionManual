@@ -9,10 +9,10 @@
 
   var slots = function () {
     if (S.profile().players > 2) return [
-      { id: "r1", side: "reb", t: ["Rebel role with initiative 1", "نقش شورشی با Initiative 1"] },
+      { id: "r1", side: "reb", t: ["Rebel Admiral (initiative 1)", "Admiral شورشی (Initiative 1)"] },
       { id: "e2", side: "emp", t: ["Imperial Admiral (initiative 2)", "Admiral امپراتوری (Initiative 2)"] },
       { id: "e3", side: "emp", t: ["Imperial General (initiative 3)", "General امپراتوری (Initiative 3)"] },
-      { id: "r4", side: "reb", t: ["Rebel role with initiative 4", "نقش شورشی با Initiative 4"] }];
+      { id: "r4", side: "reb", t: ["Rebel General (initiative 4)", "General شورشی (Initiative 4)"] }];
     return [{ id: "reb", side: "reb", t: ["Rebel player", "بازیکن شورشی"] }, { id: "emp", side: "emp", t: ["Imperial player", "بازیکن امپراتوری"] }];
   };
   var has = function (arr, n) { return arr.indexOf(n) >= 0; };
@@ -87,7 +87,7 @@
       L("Declare the system and move the card's leaders there.", "منظومه را اعلام کنید و رهبران روی کارت را به آنجا ببرید.") + "</li><li>" +
       L("“Resolve”: it just happens. “Attempt”: the opponent may send one leader to oppose; if any enemy leader is there, both sides roll.", "Resolve: فقط اتفاق می‌افتد. Attempt: حریف می‌تواند یک رهبر برای مقابله بفرستد؛ اگر رهبر دشمن آنجا باشد، هر دو طرف تاس می‌اندازند.") + '</li></ol><div class="row"><a class="button primary" href="mission.html">' + L("Open the mission helper", "باز کردن دستیار Mission") + "</a></div>");
     h += det("pass", L("Pass", "پاس"), "<p>" + L("You take no more turns this phase. You can still send leaders from your pool to oppose missions and to join a combat. Missions you did not reveal go back to your hand at the end of the phase.", "تا آخر این فاز نوبتی ندارید. هنوز می‌توانید رهبران Leader Pool را برای مقابله با Mission و پیوستن به نبرد بفرستید. Missionهایی که آشکار نکرده‌اید در پایان فاز به دستتان برمی‌گردند.") + "</p>");
-    h += "</div>" + teamNote("Turns follow the initiative numbers printed beside each role on the faction sheets, 1 to 4. The Imperial sheet shows Admiral 2 and General 3; read the Rebel numbers on the Rebel sheet. With 3 players the Rebel player takes both Rebel turns, using blue and orange leaders separately.", "نوبت‌ها طبق عدد Initiative چاپ‌شده کنار هر نقش روی برگه‌های جناح است، از ۱ تا ۴. برگهٔ امپراتوری Admiral را ۲ و General را ۳ نشان می‌دهد؛ اعداد شورشیان را از روی برگهٔ شورشیان بخوانید. در بازی ۳ نفره بازیکن شورشی هر دو نوبت شورشی را بازی می‌کند و رهبران آبی و نارنجی را جداگانه به کار می‌برد.");
+    h += "</div>" + teamNote("Turns follow the initiative numbers printed beside each role on the faction sheets: 1 Rebel Admiral, 2 Imperial Admiral, 3 Imperial General, 4 Rebel General. With 3 players the Rebel player takes both Rebel turns, using blue and orange leaders separately.", "نوبت‌ها طبق عدد Initiative چاپ‌شده کنار هر نقش روی برگه‌های جناح است: ۱ Admiral شورشی، ۲ Admiral امپراتوری، ۳ General امپراتوری، ۴ General شورشی. در بازی ۳ نفره بازیکن شورشی هر دو نوبت شورشی را بازی می‌کند و رهبران آبی و نارنجی را جداگانه به کار می‌برد.");
     return h;
   }
 
